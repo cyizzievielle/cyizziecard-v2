@@ -2213,9 +2213,9 @@ body.theme-pixel .themeSwatch {
 
 @media (max-width: 620px) {
   .profile {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
   }
 }
 
@@ -4603,20 +4603,21 @@ body.theme-pixel .miniCopyBtn {
   }
 
   .profile {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
     margin-top: 4px;
     width: 100%;
   }
 
   .pp {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
+    margin-top: 2px;
   }
 
   .hero-title {
-    font-size: clamp(23px, 6.5vw, 29px) !important;
+    font-size: clamp(20px, 5.5vw, 27px) !important;
     line-height: 1.15;
     margin: 2px 0 6px;
     letter-spacing: -0.01em;
