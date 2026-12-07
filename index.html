@@ -44,6 +44,7 @@
         <a href="#music" data-nav="music">music</a>
         <a href="#extras" data-nav="extras">extras</a>
         <button class="soundBtn" id="soundBtn" type="button" title="Toggle audio chimes">🔊 sound on</button>
+        <button class="cmdTrigger" id="cmdTrigger" type="button" title="Command Palette (Ctrl+K)">⌘K</button>
       </nav>
 
       <!-- MOBILE ACTIONS -->
@@ -823,6 +824,18 @@
         <button class="npBtn" id="npNext" type="button" title="Next track">⏭</button>
         <button class="npBtn" id="npCollapse" type="button">–</button>
       </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (⌘K) -->
+  <div class="cmdOverlay" id="cmdOverlay" aria-hidden="true">
+    <div class="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmdSearchWrap">
+        <span class="cmdSearchIco">⌘</span>
+        <input id="cmdInput" type="text" placeholder="type a command, theme, or section..." autocomplete="off" />
+        <kbd class="cmdEsc">esc</kbd>
+      </div>
+      <div class="cmdList" id="cmdList"></div>
     </div>
   </div>
 

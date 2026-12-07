@@ -1496,4 +1496,153 @@ window.addEventListener("pointermove", (e) => {
 window.addEventListener("pointerdown", (e) => {
   addFairyDust(e.clientX, e.clientY, 0, 0, true, 12);
 }, { passive: true });
+
+// ===== SENIOR POLISH: CURSOR SPOTLIGHT, SCROLL REVEAL & ⌘K COMMAND PALETTE =====
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".mini, .app").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  });
+}
+
+// Staggered Scroll Reveal
+const revealTargets = document.querySelectorAll(".mini, .sectionDivider, #music");
+if ("IntersectionObserver" in window) {
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealVisible");
+        entry.target.classList.remove("revealReady");
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+
+  revealTargets.forEach((el, idx) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.95) {
+      el.classList.add("revealReady");
+      el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+      revealObs.observe(el);
+    } else {
+      el.classList.add("revealVisible");
+    }
+  });
+}
+
+// ⌘K Command Palette
+const cmdOverlay = document.getElementById("cmdOverlay");
+const cmdTrigger = document.getElementById("cmdTrigger");
+const cmdInput = document.getElementById("cmdInput");
+const cmdListEl = document.getElementById("cmdList");
+
+const cmdActions = [
+  { ico: "▶", label: "Play / Pause Music", group: "audio", run: () => document.getElementById("npPlayBtn")?.click() },
+  { ico: "⏭", label: "Next Track", group: "audio", run: () => document.getElementById("npNext")?.click() },
+  { ico: "🎴", label: "Draw Random CAS Lyric", group: "widget", run: () => document.getElementById("drawLyricBtn")?.click() },
+  { ico: "🫙", label: "Uncork Midnight Thought", group: "widget", run: () => document.getElementById("openThoughtBtn")?.click() },
+  { ico: "♥", label: "Send Love", group: "action", run: () => document.getElementById("loveBtn")?.click() },
+  { ico: "📋", label: "Copy Email (cyizzie@email.com)", group: "action", run: () => document.getElementById("copyBtn")?.click() },
+  { ico: "📼", label: "Theme: CAS Monochrome", group: "theme", run: () => setTheme("monochrome") },
+  { ico: "🍓", label: "Theme: Strawberry Matcha", group: "theme", run: () => setTheme("strawberry-matcha") },
+  { ico: "🌧️", label: "Theme: Rainy City", group: "theme", run: () => setTheme("rainy-city") },
+  { ico: "👾", label: "Theme: Pixel Mode", group: "theme", run: () => setTheme("pixel") },
+  { ico: "🧸", label: "Theme: Kidcore", group: "theme", run: () => setTheme("kidcore") },
+  { ico: "↑", label: "Jump to Top", group: "nav", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
+  { ico: "🔗", label: "Jump to Social Links", group: "nav", run: () => document.getElementById("social")?.scrollIntoView({ behavior: "smooth" }) },
+  { ico: "♪", label: "Jump to Music Gallery", group: "nav", run: () => document.getElementById("music")?.scrollIntoView({ behavior: "smooth" }) },
+  { ico: "✎", label: "Jump to Guest Note", group: "nav", run: () => document.getElementById("extras")?.scrollIntoView({ behavior: "smooth" }) }
+];
+
+let cmdFiltered = cmdActions;
+let cmdSelected = 0;
+
+function renderCmdList() {
+  if (!cmdListEl) return;
+  if (!cmdFiltered.length) {
+    cmdListEl.innerHTML = '<div class="cmdEmpty">no matching commands found</div>';
+    return;
+  }
+  cmdListEl.innerHTML = cmdFiltered.map((c, i) => `
+    <button class="cmdItem ${i === cmdSelected ? "selected" : ""}" type="button" data-cmd-idx="${i}">
+      <span class="cmdItemLeft"><span class="cmdItemIco">${c.ico}</span><span>${c.label}</span></span>
+      <span class="cmdItemGroup">${c.group}</span>
+    </button>
+  `).join("");
+
+  cmdListEl.querySelectorAll(".cmdItem").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.dataset.cmdIdx, 10);
+      runCmdAction(idx);
+    });
+  });
+}
+
+function runCmdAction(idx) {
+  const item = cmdFiltered[idx];
+  if (!item) return;
+  closeCmdPalette();
+  item.run();
+}
+
+function openCmdPalette() {
+  if (!cmdOverlay) return;
+  cmdOverlay.classList.add("open");
+  cmdOverlay.setAttribute("aria-hidden", "false");
+  if (cmdInput) cmdInput.value = "";
+  cmdFiltered = cmdActions;
+  cmdSelected = 0;
+  renderCmdList();
+  setTimeout(() => cmdInput?.focus(), 30);
+}
+
+function closeCmdPalette() {
+  if (!cmdOverlay) return;
+  cmdOverlay.classList.remove("open");
+  cmdOverlay.setAttribute("aria-hidden", "true");
+}
+
+cmdTrigger?.addEventListener("click", openCmdPalette);
+cmdOverlay?.addEventListener("click", (e) => {
+  if (e.target === cmdOverlay) closeCmdPalette();
+});
+
+cmdInput?.addEventListener("input", () => {
+  const q = cmdInput.value.trim().toLowerCase();
+  cmdFiltered = q ? cmdActions.filter((a) => a.label.toLowerCase().includes(q) || a.group.toLowerCase().includes(q)) : cmdActions;
+  cmdSelected = 0;
+  renderCmdList();
+});
+
+window.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (cmdOverlay?.classList.contains("open")) closeCmdPalette();
+    else openCmdPalette();
+    return;
+  }
+  if (!cmdOverlay?.classList.contains("open")) return;
+  if (e.key === "Escape") {
+    closeCmdPalette();
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    if (cmdFiltered.length) {
+      cmdSelected = (cmdSelected + 1) % cmdFiltered.length;
+      renderCmdList();
+    }
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    if (cmdFiltered.length) {
+      cmdSelected = (cmdSelected - 1 + cmdFiltered.length) % cmdFiltered.length;
+      renderCmdList();
+    }
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    runCmdAction(cmdSelected);
+  }
+});
+
 })();
