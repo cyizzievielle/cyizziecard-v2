@@ -1241,23 +1241,8 @@
       box-shadow: 4px 4px 0 #2d2638 !important;
     }
 
-    /* 5. Pixel Theme (retro neon 8-bit) */
     /* 5. Pixel Theme (Lofi Retro 8-Bit Cyber-Night — Soft, Aesthetic, & Easy on the Eyes) */
     body.theme-pixel {
-      --grad-main: linear-gradient(90deg, #00f5ff 0%, #ff00aa 40%, #aaff00 75%, #00f5ff 100%);
-      --glow-1: rgba(0, 245, 255, .22);
-      --glow-2: rgba(255, 0, 170, .22);
-      --glow-3: rgba(170, 255, 0, .18);
-      --bg0: #05000d;
-      --bg1: #080018;
-      --bg2: #0d0005;
-      --card: rgba(0, 245, 255, .04);
-      --line: rgba(0, 245, 255, .18);
-      --pixel-cyan: #00f5ff;
-      --pixel-magenta: #ff00aa;
-      --pixel-lime: #aaff00;
-      --pixel-yellow: #ffee00;
-      --accent: #00f5ff;
       --grad-main: linear-gradient(135deg, #7dd3fc 0%, #c084fc 50%, #6ee7b7 100%);
       --glow-1: rgba(125, 211, 252, .18);
       --glow-2: rgba(192, 132, 252, .15);
@@ -1275,15 +1260,11 @@
       --accent: #38bdf8;
     }
 
-    /* Pixel body font override — Press Start 2P is wide, scale down sizes */
     /* Pixel typography: Keep clean readable system font for body & long texts, use Press Start 2P exclusively for retro headings & tags */
     body.theme-pixel {
-      font-family: 'Press Start 2P', ui-monospace, monospace !important;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
     }
 
-    body.theme-pixel * {
-      font-family: 'Press Start 2P', ui-monospace, monospace !important;
     body.theme-pixel h1,
     body.theme-pixel h2,
     body.theme-pixel .hero-title,
@@ -1294,105 +1275,32 @@
       font-family: 'Press Start 2P', monospace, sans-serif !important;
     }
 
-    /* Scale down font sizes for pixel — bitmap font renders ~1.4x wider */
-    body.theme-pixel .mini p,
-    body.theme-pixel .mini .list,
-    body.theme-pixel .sub {
-      font-size: 9px !important;
-      line-height: 2 !important;
     body.theme-pixel .hero-title {
       font-size: 16px !important;
       line-height: 1.6 !important;
       letter-spacing: .02em !important;
     }
 
-    body.theme-pixel .mini b,
-    body.theme-pixel .appName {
-      font-size: 9px !important;
     @media (max-width: 520px) {
       body.theme-pixel .hero-title {
         font-size: 13px !important;
       }
     }
 
-    body.theme-pixel .appHint,
-    body.theme-pixel .tiny,
-    body.theme-pixel .pill,
-    body.theme-pixel .status,
-    body.theme-pixel .trackItemTitle {
-      font-size: 8px !important;
-      line-height: 1.9 !important;
-    }
-
-    body.theme-pixel .trackItemAlbum,
-    body.theme-pixel .npTitle,
-    body.theme-pixel .npSub {
-      font-size: 7px !important;
-      line-height: 1.9 !important;
-    }
-
-    body.theme-pixel .brandText {
-      font-size: 10px !important;
-    }
-
     body.theme-pixel .brandText small {
-      font-size: 7px !important;
-    }
-
-    body.theme-pixel .hero-title {
-      font-size: 22px !important;
-      line-height: 1.5 !important;
-    }
-
-    body.theme-pixel .btn {
-      font-size: 9px !important;
-    }
-
-    body.theme-pixel .moodBtn {
       font-size: 8px !important;
       letter-spacing: .08em;
     }
 
-    body.theme-pixel nav.navDesk a {
     body.theme-pixel .topline .pill,
     body.theme-pixel .microBadge {
       font-size: 8px !important;
       letter-spacing: .04em;
     }
 
-    body.theme-pixel .mItem {
-      font-size: 9px !important;
-    }
-
-    body.theme-pixel .jarQuote,
-    body.theme-pixel .lyricContent p {
-      font-size: 9px !important;
-      line-height: 2 !important;
-    }
-
-    body.theme-pixel .jarMeta span,
-    body.theme-pixel .lyricMeta span {
-      font-size: 7px !important;
-    }
-
-    body.theme-pixel .sipRow {
-      font-size: 8px !important;
-    }
-
-    body.theme-pixel .sipPreviewCup {
-      font-size: 8px !important;
-    }
-
-    /* Pixel scanline + grid overlay */
     /* Soft retro ambient grid (gentle on eyes, no screen vibration or flickering) */
     body.theme-pixel::before {
       background:
-        linear-gradient(rgba(0, 245, 255, .08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 0, 170, .06) 1px, transparent 1px),
-        repeating-linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .18) 1px, transparent 2px, transparent 4px);
-      background-size: 8px 8px, 8px 8px, 100% 4px;
-      opacity: .7;
-      mix-blend-mode: normal;
         linear-gradient(rgba(125, 211, 252, .035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(192, 132, 252, .035) 1px, transparent 1px);
       background-size: 24px 24px;
