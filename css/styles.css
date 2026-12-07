@@ -1875,6 +1875,7 @@ nav.navDesk a.active {
 .hero {
   margin-top: 18px;
   padding: 24px 28px 26px;
+  overflow: visible !important;
   background:
     radial-gradient(680px 260px at 26% 0%, rgba(255, 255, 255, .06), transparent 72%),
     radial-gradient(500px 220px at 85% 100%, var(--glow-2, rgba(255, 117, 151, .06)), transparent 70%),
