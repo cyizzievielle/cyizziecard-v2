@@ -1849,8 +1849,9 @@ nav.navDesk a.active {
 }
 
 .hero {
-  margin-top: 14px;
-  padding: 18px;
+  margin-top: 16px;
+  padding: 22px 26px 24px;
+  background: radial-gradient(620px 240px at 28% 0%, rgba(255, 255, 255, .045), transparent 70%), var(--card);
 }
 
 .topline {
@@ -1859,7 +1860,7 @@ nav.navDesk a.active {
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap !important;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
   position: relative;
   z-index: 50;
   width: 100%;
@@ -2170,7 +2171,7 @@ body.theme-pixel .themeSwatch {
 
 .profile {
   display: flex;
-  gap: 18px;
+  gap: 24px;
   align-items: center;
   width: 100%;
 }
@@ -2199,13 +2200,13 @@ body.theme-pixel .themeSwatch {
 }
 
 .pp {
-  width: 92px;
-  height: 92px;
+  width: 108px;
+  height: 108px;
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .10);
+  border: 1.5px solid rgba(255, 255, 255, .18);
   background: rgba(255, 255, 255, .03);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .028), 0 18px 50px rgba(0, 0, 0, .45);
   flex: 0 0 auto;
   position: relative;
   animation: floatAvatar 5.5s ease-in-out infinite;
@@ -2251,9 +2252,13 @@ body.theme-pixel .themeSwatch {
 
 .heroSparkle {
   display: inline-block;
-  animation: sparkleGlow 4s ease-in-out infinite;
+  font-size: 18px;
+  vertical-align: middle;
+  margin-left: 4px;
+  opacity: .6;
+  animation: sparkleGlow 4.5s ease-in-out infinite;
   cursor: pointer;
-  transition: transform .25s ease;
+  transition: transform .25s ease, opacity .25s ease;
 }
 
 .heroSparkle:hover {
@@ -2316,24 +2321,26 @@ body:not(.theme-pixel):not(.theme-kidcore) .hero-title .grad {
 }
 
 .status {
-  font-size: 12px;
-  color: rgba(255, 255, 255, .78);
-  padding: 8px 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .76);
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .10);
-  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .025);
+  display: inline-flex;
+  align-items: center;
 }
 
 .cursor {
   display: inline-block;
-  width: 8px;
-  height: 12px;
-  margin-left: 2px;
-  background: #ff7597;
+  width: 1.5px;
+  height: 13px;
+  margin-left: 3px;
+  background: var(--accent, #ffffff);
   border-radius: 2px;
-  transform: translateY(2px);
-  box-shadow: 0 0 8px rgba(255, 117, 151, .55);
-  animation: blink 1s infinite;
+  opacity: .85;
+  animation: blink 1.05s steps(1) infinite;
 }
 
 @keyframes blink {
@@ -2384,7 +2391,9 @@ body:not(.theme-pixel):not(.theme-kidcore) .hero-title .grad {
   .actions .actionMeta {
     flex-basis: 100%;
     width: 100%;
-    margin-top: 4px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .06);
   }
 }
 
