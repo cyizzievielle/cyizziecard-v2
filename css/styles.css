@@ -5215,3 +5215,82 @@ body.theme-pixel .sectionIdx {
     padding: 16px 14px !important;
   }
 }
+
+/* ==========================================================================
+   Kidcore Light-Theme Contrast Fixes (Dark Ink on Pastel/White Cards)
+   ========================================================================== */
+body.theme-kidcore .comfortItem {
+  background: #fff9fb !important;
+  border: 1.5px solid #2d2638 !important;
+  color: #1e1b2e !important;
+  font-weight: 600 !important;
+}
+
+body.theme-kidcore .comfortItem.checked {
+  background: #ffe8ef !important;
+  border-color: #2d2638 !important;
+  color: #1e1b2e !important;
+}
+
+body.theme-kidcore .comfortCheck {
+  border-color: #2d2638 !important;
+  color: #2d2638 !important;
+}
+
+body.theme-kidcore .comfortItem.checked .comfortCheck {
+  background: #ff4d6d !important;
+  border-color: #2d2638 !important;
+  color: #ffffff !important;
+}
+
+body.theme-kidcore .aboutQuoteBox {
+  background: #fff9fb !important;
+  border: 1.5px solid #2d2638 !important;
+  border-left: 4px solid #ff4d6d !important;
+}
+
+body.theme-kidcore .aboutQuoteText {
+  color: #1e1b2e !important;
+}
+
+body.theme-kidcore .aboutMetaPill {
+  background: #f4f1ff !important;
+  border: 1.5px solid #2d2638 !important;
+  color: #1e1b2e !important;
+  font-weight: 600 !important;
+}
+
+body.theme-kidcore .microBadge {
+  background: #fff4d6 !important;
+  border: 1.5px solid #2d2638 !important;
+  color: #1e1b2e !important;
+  font-weight: 700 !important;
+}
+
+body.theme-kidcore .casFavPrompt {
+  color: #5e5468 !important;
+}
+
+body.theme-kidcore .brandText small {
+  color: #5e5468 !important;
+}
+
+body.theme-kidcore .cardHeaderTitle {
+  color: #1e1b2e !important;
+}
+
+body.theme-kidcore .savedNoteLabel,
+body.theme-kidcore .contactRowSub {
+  color: #5e5468 !important;
+}
+
+body.theme-kidcore .savedNoteContent,
+body.theme-kidcore .contactRowVal,
+body.theme-kidcore #noteInput {
+  color: #1e1b2e !important;
+}
+
+body.theme-kidcore #noteInput::placeholder,
+body.theme-kidcore .savedNoteContent.empty {
+  color: #716680 !important;
+}
