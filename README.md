@@ -130,7 +130,11 @@ cyizziecard-v2/
 │       ├── 64062b97f9425c685baeab89ed2e4ffe.jpg
 │       ├── pp.jpg
 │       └── pp2.jpg
-├── index.html              # Core application (Semantic HTML, Noir CSS & Engine)
+├── css/
+│   └── styles.css          # Modular design system, 5 themes & responsive rules
+├── js/
+│   └── app.js              # Scoped ES6+ engine (audio, lyrics, themes, particles)
+├── index.html              # Semantic HTML5 entry point & SEO/OpenGraph metadata
 └── README.md               # Documentation
 ```
 

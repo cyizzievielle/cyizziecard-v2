@@ -1,0 +1,1481 @@
+/**
+ * cyizziecard v2 — Application Engine
+ * Handles themes, audio player, CAS lyric deck, sip lab, midnight jar, and canvas particles.
+ */
+(() => {
+  "use strict";
+
+// ===== EDIT THESE =====
+const EMAIL = "cyizzie@email.com";
+const USERNAME = "cyizzie";
+const DISCORD_USER_ID = "776022128092774410";
+const DISCORD_PROFILE_URL = `https://discord.com/users/${DISCORD_USER_ID}`;
+
+// ganti kalau mau:
+const DISCORD_INVITE = DISCORD_PROFILE_URL;
+const WEBSITE_URL = "https://littlethingsbycisa.tech";
+const PORTFOLIO_URL = "https://cyizzievielle.github.io/cyizzie-portofolio/index.html";
+// ======================
+
+// year + email
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("emailText").textContent = EMAIL;
+document.getElementById("emailText2").textContent = EMAIL;
+
+// toast
+const toast = document.getElementById("toast");
+let toastT;
+const showToast = (msg) => {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toast.classList.remove("show"), 1200);
+};
+
+// copy email
+document.getElementById("copyBtn")?.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(EMAIL); showToast("copied ✓"); }
+  catch (e) { showToast("copy failed"); }
+});
+
+// copy username
+document.getElementById("copyUserBtn")?.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(USERNAME); showToast("username copied ✓"); }
+  catch (e) { showToast("copy failed"); }
+});
+
+// share
+document.getElementById("shareBtn")?.addEventListener("click", async () => {
+  try {
+    const url = location.href;
+    if (navigator.share) {
+      await navigator.share({ title: document.title, url });
+      showToast("shared ✓");
+    } else {
+      await navigator.clipboard.writeText(url);
+      showToast("link copied ✓");
+    }
+  } catch (e) {
+    showToast("share canceled");
+  }
+});
+
+// ===== THEME ARCHIVE (Gen-Z Aesthetic Switcher) =====
+const themePicker = document.getElementById("themePicker");
+const moodBtn = document.getElementById("moodBtn");
+const themeTriggerDot = document.getElementById("themeTriggerDot");
+const themeTriggerText = document.getElementById("themeTriggerText");
+const themeTriggerIcon = document.getElementById("themeTriggerIcon");
+const themeOptions = document.querySelectorAll(".themeOption");
+const mMoodBtn = document.getElementById("mMoodBtn");
+
+const themes = ["monochrome", "strawberry-matcha", "rainy-city", "pixel", "kidcore"];
+const themeMeta = {
+  "strawberry-matcha": {
+    label: "strawberry matcha 🍓🍵",
+    shortName: "strawberry matcha",
+    mobileIcon: "🍓",
+    triggerIcon: "🍓🍵",
+    pillText: "calm nights • matcha",
+    toast: "theme: strawberry matcha 🍓🍵",
+    accent: "#ff7597",
+    sip: {
+      title: "sip lab 🍓🍵",
+      drink: "strawberry matcha mix",
+      slider1: "🍓 Sweetness",
+      slider2: "🍵 Matcha",
+      color1: "#ff7597",
+      color2: "#88c278",
+      glowColor1: "rgba(255, 117, 151",
+      glowColor2: "rgba(136, 194, 120",
+      emojis: ["🥤", "🍓", "🍵", "✨", "🫧"],
+      toast: "delicious strawberry matcha sip! 🍓🍵"
+    }
+  },
+  "monochrome": {
+    label: "midnight monochrome 📼🖤",
+    shortName: "CAS monochrome",
+    mobileIcon: "📼",
+    triggerIcon: "📼🖤",
+    pillText: "calm nights • noir",
+    toast: "theme: CAS noir monochrome 📼🖤",
+    accent: "#ffffff",
+    sip: {
+      title: "midnight brew 📼☕",
+      drink: "noir espresso latte",
+      slider1: "☕ Espresso Roast",
+      slider2: "🥛 Steamed Milk",
+      color1: "#ffffff",
+      color2: "#555555",
+      glowColor1: "rgba(255, 255, 255",
+      glowColor2: "rgba(160, 160, 160",
+      emojis: ["☕", "📼", "🖤", "✨", "☁️"],
+      toast: "warm midnight coffee sip... ☕🖤"
+    }
+  },
+  "rainy-city": {
+    label: "rainy city 🌧️🏙️",
+    shortName: "rainy city",
+    mobileIcon: "🌧️",
+    triggerIcon: "🌧️🏙️",
+    pillText: "calm nights • rain",
+    toast: "theme: rainy city 🌧️🏙️",
+    accent: "#38bdf8",
+    sip: {
+      title: "rainy cafe 🌧️🫖",
+      drink: "blue mist earl grey",
+      slider1: "🌧️ Blue Mist Tea",
+      slider2: "🫖 Lavender Steam",
+      color1: "#38bdf8",
+      color2: "#818cf8",
+      glowColor1: "rgba(56, 189, 248",
+      glowColor2: "rgba(129, 140, 248",
+      emojis: ["🌧️", "🫖", "🏙️", "💧", "☕"],
+      toast: "comforting rainy cafe sip 🌧️🫖"
+    }
+  },
+  "pixel": {
+    label: "pixel mode 👾",
+    shortName: "pixel mode",
+    mobileIcon: "👾",
+    triggerIcon: "👾🕹️",
+    pillText: "calm nights • 8-bit",
+    pillText: "calm nights • 8-bit lofi",
+    toast: "theme: pixel mode 👾🕹️",
+    accent: "#00f5ff",
+    accent: "#38bdf8",
+    sip: {
+      title: "potion lab 👾🧪",
+      drink: "8-bit mana elixir",
+      slider1: "💖 HP Elixir",
+      slider2: "⚡ Mana Surge",
+      color1: "#ff007f",
+      color2: "#00f5ff",
+      glowColor1: "rgba(255, 0, 127",
+      glowColor2: "rgba(0, 245, 255",
+      emojis: ["🧪", "👾", "💖", "⚡", "🕹️"],
+      color1: "#c084fc",
+      color2: "#38bdf8",
+      glowColor1: "rgba(192, 132, 252",
+      glowColor2: "rgba(56, 189, 248",
+      emojis: ["🧪", "👾", "✨", "⚡", "🕹️"],
+      toast: "8-bit mana potion consumed! +100 HP 👾🧪"
+    }
+  },
+  "kidcore": {
+    label: "kidcore 🧸🌈",
+    shortName: "kidcore",
+    mobileIcon: "🧸",
+    triggerIcon: "🧸🌈",
+    pillText: "calm nights • retro",
+    toast: "theme: kidcore 🧸🌈",
+    accent: "#ffd166",
+    sip: {
+      title: "bubble juice 🧸🧃",
+      drink: "rainbow gummy fizz",
+      slider1: "🍬 Bubblegum Pop",
+      slider2: "🍋 Fizzy Soda",
+      color1: "#ff4d6d",
+      color2: "#ffd166",
+      glowColor1: "rgba(255, 77, 109",
+      glowColor2: "rgba(255, 209, 102",
+      emojis: ["🧃", "🧸", "🌈", "🍬", "⭐"],
+      toast: "fizzy bubblegum sip! 🧸🧃"
+    }
+  }
+};
+
+let activeThemeKey = "monochrome";
+
+// Sip Lab Elements
+const strawSlider = document.getElementById("strawSlider");
+const matchaSlider = document.getElementById("matchaSlider");
+const strawVal = document.getElementById("strawVal");
+const matchaVal = document.getElementById("matchaVal");
+const sipCup = document.getElementById("sipCup");
+const sipBtn = document.getElementById("sipBtn");
+const sipLabTitle = document.getElementById("sipLabTitle");
+const slider1Label = document.getElementById("slider1Label");
+const slider2Label = document.getElementById("slider2Label");
+
+function updateSipLab() {
+  if (!strawSlider || !matchaSlider || !sipCup) return;
+  const s = parseInt(strawSlider.value, 10);
+  const m = parseInt(matchaSlider.value, 10);
+  if (strawVal) strawVal.textContent = `${s}%`;
+  if (matchaVal) matchaVal.textContent = `${m}%`;
+  sipCup.style.setProperty("--straw-pct", `${s}%`);
+
+  const info = themeMeta[activeThemeKey] || themeMeta["monochrome"];
+  if (info && info.sip) {
+    sipCup.style.background = `linear-gradient(90deg, ${info.sip.color1} ${s}%, ${info.sip.color2} ${s}%)`;
+    const glow1 = (s / 100 * 0.38).toFixed(2);
+    const glow2 = (m / 100 * 0.35).toFixed(2);
+    document.body.style.setProperty("--glow-1", `${info.sip.glowColor1}, ${glow1})`);
+    document.body.style.setProperty("--glow-2", `${info.sip.glowColor2}, ${glow2})`);
+  }
+}
+
+function updateSipLabTheme(theme) {
+  const info = themeMeta[theme] || themeMeta["monochrome"];
+  if (!info || !info.sip) return;
+  if (sipLabTitle) sipLabTitle.textContent = info.sip.title;
+  if (sipCup) {
+    sipCup.textContent = info.sip.drink;
+    sipCup.style.background = `linear-gradient(90deg, ${info.sip.color1} var(--straw-pct, 50%), ${info.sip.color2} var(--straw-pct, 50%))`;
+  }
+  if (slider1Label) slider1Label.textContent = info.sip.slider1;
+  if (slider2Label) slider2Label.textContent = info.sip.slider2;
+  if (strawSlider) strawSlider.style.accentColor = info.sip.color1;
+  if (matchaSlider) matchaSlider.style.accentColor = info.sip.color2;
+  updateSipLab();
+}
+
+strawSlider?.addEventListener("input", updateSipLab);
+matchaSlider?.addEventListener("input", updateSipLab);
+
+sipBtn?.addEventListener("click", () => {
+  if (!sipCup) return;
+  sipCup.classList.add("sipped");
+  setTimeout(() => sipCup.classList.remove("sipped"), 300);
+  const rect = sipBtn.getBoundingClientRect();
+  const info = themeMeta[activeThemeKey] || themeMeta["monochrome"];
+  const emojis = info?.sip?.emojis || ["☕", "📼", "🖤", "✨", "☁️"];
+  spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, emojis);
+  playChord();
+  showToast(info?.sip?.toast || "warm midnight coffee sip... ☕🖤");
+});
+
+function setTheme(theme) {
+  if (!themeMeta[theme]) theme = "monochrome";
+  activeThemeKey = theme;
+  document.body.classList.remove(
+    "theme-strawberry-matcha", "theme-monochrome", "theme-rainy-city",
+    "theme-pixel", "theme-kidcore", "mood-green"
+  );
+  document.body.classList.add(`theme-${theme}`);
+  document.body.style.removeProperty("--glow-1");
+  document.body.style.removeProperty("--glow-2");
+  localStorage.setItem("cy_theme_v2", theme);
+  localStorage.setItem("cy_theme", theme);
+
+  const info = themeMeta[theme];
+  if (themeTriggerText) themeTriggerText.textContent = info.shortName;
+  if (themeTriggerIcon) themeTriggerIcon.textContent = info.triggerIcon || info.mobileIcon;
+  if (themeTriggerDot) {
+    themeTriggerDot.style.background = info.accent;
+    themeTriggerDot.style.boxShadow = `0 0 10px ${info.accent}`;
+  }
+  if (mMoodBtn) mMoodBtn.textContent = info.mobileIcon;
+
+  const livePill = document.querySelector(".topline .pill");
+  if (livePill) {
+    livePill.innerHTML = `<span class="live"></span> ${info.pillText}`;
+  }
+
+  // Update active state in dropdown
+  themeOptions.forEach(opt => {
+    const optTheme = opt.getAttribute("data-theme");
+    opt.classList.toggle("active", optTheme === theme);
+  });
+
+  // Pixel theme extras
+  const isPixel = theme === "pixel";
+  const pixelDot = document.getElementById("pixelModeDot");
+  const pixelWm = document.getElementById("pixelWatermark");
+  if (pixelDot) pixelDot.style.display = isPixel ? "inline-block" : "none";
+  if (pixelWm) pixelWm.style.display = isPixel ? "block" : "none";
+
+  // Update Sip Lab per theme
+  updateSipLabTheme(theme);
+
+  // Close dropdown if open
+  themePicker?.classList.remove("open");
+}
+
+let savedTheme = localStorage.getItem("cy_theme_v2") || localStorage.getItem("cy_theme");
+if (!savedTheme || savedTheme === "strawberry-matcha" || !themeMeta[savedTheme]) {
+  savedTheme = "monochrome";
+  localStorage.setItem("cy_theme_v2", "monochrome");
+}
+setTheme(savedTheme);
+
+// Toggle dropdown
+moodBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  themePicker?.classList.toggle("open");
+});
+
+// Mobile mood button toggles dropdown too
+mMoodBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  themePicker?.classList.toggle("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Select theme from dropdown
+themeOptions.forEach(opt => {
+  opt.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const theme = opt.getAttribute("data-theme");
+    setTheme(theme);
+    showToast(themeMeta[theme].toast);
+  });
+  opt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      opt.click();
+    }
+  });
+});
+
+// Close on click outside & Escape
+document.addEventListener("click", (e) => {
+  if (!themePicker?.contains(e.target)) {
+    themePicker?.classList.remove("open");
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    themePicker?.classList.remove("open");
+  }
+});
+
+// typewriter (cool, minimal, cas vibe)
+const lines = [
+  "userwholovecas.",
+  "quiet logs.",
+  "calm nights.",
+  "minimal noise.",
+  "listening to cas.",
+  "midnight atmosphere.",
+  "stay gentle."
+];
+const typeEl = document.getElementById("typeText");
+let li = 0, ci = 0, deleting = false;
+function tick() {
+  const current = lines[li];
+  if (!deleting) {
+    typeEl.textContent = current.slice(0, ci++);
+    if (ci > current.length) {
+      deleting = true;
+      setTimeout(tick, 900);
+      return;
+    }
+  } else {
+    typeEl.textContent = current.slice(0, ci--);
+    if (ci < 0) {
+      deleting = false;
+      li = (li + 1) % lines.length;
+      ci = 0;
+    }
+  }
+  setTimeout(tick, deleting ? 26 : 40);
+}
+tick();
+
+// live clock with seconds & timezone
+const clockEl = document.getElementById("clock");
+const pad = (n) => String(n).padStart(2, "0");
+function updateClock() {
+  const d = new Date();
+  clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} WIB 🌙`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// guest note (localStorage)
+const noteInput = document.getElementById("noteInput");
+const noteSaved = document.getElementById("noteSaved");
+const clearNoteBtn = document.getElementById("clearNoteBtn");
+
+function renderSavedNote(text) {
+  if (!noteSaved) return;
+  if (text) {
+    noteSaved.textContent = `“${text}”`;
+    noteSaved.classList.remove("empty");
+    if (clearNoteBtn) clearNoteBtn.style.display = "inline-flex";
+  } else {
+    noteSaved.textContent = "no notes pinned yet • write something soft 🌙";
+    noteSaved.classList.add("empty");
+    if (clearNoteBtn) clearNoteBtn.style.display = "none";
+  }
+}
+
+const savedNote = localStorage.getItem("cy_note") || "";
+renderSavedNote(savedNote);
+
+function saveCurrentNote() {
+  if (!noteInput) return;
+  const v = noteInput.value.trim();
+  if (!v) { showToast("write a note first"); return; }
+  localStorage.setItem("cy_note", v);
+  renderSavedNote(v);
+  noteInput.value = "";
+  showToast("note pinned ✓");
+  playChord();
+}
+
+document.getElementById("saveNoteBtn")?.addEventListener("click", saveCurrentNote);
+noteInput?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    saveCurrentNote();
+  }
+});
+
+clearNoteBtn?.addEventListener("click", () => {
+  localStorage.removeItem("cy_note");
+  renderSavedNote("");
+  showToast("note cleared");
+  playPop();
+});
+
+// Contact interactive copy clicks
+document.getElementById("copyContactEmailBtn")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    showToast("email copied ✓");
+    playPop();
+  } catch (e) {
+    showToast("copy failed");
+  }
+});
+
+document.getElementById("copyContactDiscordBtn")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("776022128092774410");
+    showToast("discord ID copied ✓");
+    playPop();
+  } catch (e) {
+    showToast("copy failed");
+  }
+});
+
+// scroll progress + top button
+const topBtn = document.getElementById("topBtn");
+const updateProgress = () => {
+  const doc = document.documentElement;
+  const scrolled = doc.scrollTop;
+  const height = doc.scrollHeight - doc.clientHeight;
+  const p = height > 0 ? (scrolled / height) * 100 : 0;
+  document.documentElement.style.setProperty("--progress", p + "%");
+  topBtn.classList.toggle("show", scrolled > 420);
+};
+window.addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// ===== NAV HIGHLIGHT (SYNC DESKTOP + MOBILE) =====
+const navAll = Array.from(document.querySelectorAll("[data-nav]"));
+const secIds = ["top", "social", "music", "extras"];
+const secEls = secIds.map(id => document.getElementById(id)).filter(Boolean);
+
+function setActiveAll(id) {
+  navAll.forEach(a => a.classList.toggle("active", a.dataset.nav === id));
+}
+
+const io = new IntersectionObserver((entries) => {
+  const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+  if (visible[0]) setActiveAll(visible[0].target.id);
+}, { threshold: [0.2, 0.35, 0.5] });
+secEls.forEach(el => io.observe(el));
+setActiveAll("top");
+
+// ===== NOW PLAYING & ALBUM GALLERY DATA =====
+const trackList = [
+  {
+    title: "Keep On Loving You",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2015",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023c7b93e728351de613fe816b",
+    spotifyId: "5VYBergVrUDcb8QyEg70cF",
+    audio: "assets/audio/keep_on_loving_you.mp3"
+  },
+  {
+    title: "Apocalypse",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2017",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b701428ed4c6e053902174a",
+    spotifyId: "0yc6Gst2xkRu0eMLeRMGCX",
+    audio: "assets/audio/apocalypse.mp3"
+  },
+  {
+    title: "Touch",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7",
+    spotifyId: "1v7ptGUBS2DbbRmfIG0hU2",
+    audio: "assets/audio/touch.mp3"
+  },
+  {
+    title: "K.",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2017",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dfed999f959177dfc4f33cdc",
+    spotifyId: "2xGjfbXZnI8uQDhukoQURQ",
+    audio: "assets/audio/k.mp3"
+  },
+  {
+    title: "Sunsetz",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2017",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b701428ed4c6e053902174a",
+    spotifyId: "1OJhOioMqidSWYx0O30hBS",
+    audio: "assets/audio/sunsetz.mp3"
+  },
+  {
+    title: "Sweet",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2017",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b701428ed4c6e053902174a",
+    spotifyId: "4VxgNjIxoyvvYDqBVyP53n",
+    audio: "assets/audio/sweet.mp3"
+  },
+  {
+    title: "Each Time You Fall In Love",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2017",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b701428ed4c6e053902174a",
+    spotifyId: "6YbqjyoqQx9p13IndkOzeP",
+    audio: "assets/audio/each_time_you_fall_in_love.mp3"
+  },
+  {
+    title: "Heavenly",
+    artist: "Cigarettes After Sex",
+    album: "Cigarettes After Sex",
+    year: "2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7",
+    spotifyId: "1HxY20WxyNEiuJPC9M0Iis",
+    audio: "assets/audio/heavenly.mp3"
+  }
+];
+
+const nowBar = document.getElementById("nowBar");
+const npCoverImg = document.getElementById("npCoverImg");
+const npAlbum = document.getElementById("npAlbum");
+const npSub = document.getElementById("npSub");
+const npCollapse = document.getElementById("npCollapse");
+const npNext = document.getElementById("npNext");
+const npPlayBtn = document.getElementById("npPlayBtn");
+
+const activeCoverImg = document.getElementById("activeCoverImg");
+const activeAlbumBadge = document.getElementById("activeAlbumBadge");
+const activeTitle = document.getElementById("activeTitle");
+const activeArtist = document.getElementById("activeArtist");
+const openSpotifyBtn = document.getElementById("openSpotifyBtn");
+const mainSpotifyIframe = document.getElementById("mainSpotifyIframe");
+const playNowBtn = document.getElementById("playNowBtn");
+const tracklistGrid = document.getElementById("tracklistGrid");
+
+// Audio Player Engine state
+const bgAudio = document.getElementById("bgAudio");
+let isPlaying = false;
+
+let currentTrackIdx = parseInt(localStorage.getItem("cy_track") || "0", 10) || 0;
+
+if (bgAudio && trackList[currentTrackIdx]) {
+  bgAudio.src = trackList[currentTrackIdx].audio || "assets/audio/music.mp3";
+}
+
+function renderTracklist() {
+  if (!tracklistGrid) return;
+  tracklistGrid.innerHTML = trackList.map((t, idx) => `
+    <div class="trackItem ${idx === currentTrackIdx ? 'active' : ''}" data-idx="${idx}">
+      <div class="trackThumb">
+        <img src="${t.cover}" alt="${t.title}" loading="lazy" onerror="this.onerror=null; this.src='assets/images/pp.jpg';" />
+      </div>
+      <div class="trackMeta">
+        <div class="trackItemTitle">${t.title}</div>
+        <div class="trackItemAlbum">${t.album} • ${t.year}</div>
+      </div>
+      <div class="trackPlayIndicator">${idx === currentTrackIdx ? '▶' : '♫'}</div>
+    </div>
+  `).join("");
+
+  tracklistGrid.querySelectorAll(".trackItem").forEach(item => {
+    item.addEventListener("click", () => {
+      const idx = parseInt(item.dataset.idx, 10);
+      selectTrack(idx);
+      playAudioTrack(true);
+      playPop();
+    });
+  });
+}
+
+function selectTrack(idx, showNotification = true) {
+  currentTrackIdx = idx % trackList.length;
+  const t = trackList[currentTrackIdx];
+  localStorage.setItem("cy_track", String(currentTrackIdx));
+
+  // Update Now Playing Bar (Disc Cover, Song Title on top, Artist + Year below)
+  if (npCoverImg) npCoverImg.src = t.cover;
+  if (npAlbum) npAlbum.textContent = t.title;
+  if (npSub) npSub.textContent = `${t.artist} • ${t.year}`;
+
+  // Update Active Spotlight in Music Section
+  if (activeCoverImg) activeCoverImg.src = t.cover;
+  if (activeAlbumBadge) activeAlbumBadge.textContent = `${t.album} • ${t.year}`;
+  if (activeTitle) activeTitle.textContent = t.title;
+  if (activeArtist) activeArtist.textContent = t.artist;
+  if (openSpotifyBtn) openSpotifyBtn.href = `https://open.spotify.com/track/${t.spotifyId}`;
+  if (mainSpotifyIframe) mainSpotifyIframe.src = `https://open.spotify.com/embed/track/${t.spotifyId}`;
+
+  // Update Active Highlight in Tracklist
+  if (tracklistGrid) {
+    tracklistGrid.querySelectorAll(".trackItem").forEach((item, i) => {
+      const isActive = i === currentTrackIdx;
+      item.classList.toggle("active", isActive);
+      const ind = item.querySelector(".trackPlayIndicator");
+      if (ind) ind.textContent = isActive ? '▶' : '♫';
+    });
+  }
+
+  if (showNotification) {
+    showToast(`track: ${t.title} ♫`);
+  }
+
+  if (isPlaying) {
+    playAudioTrack(true);
+  }
+}
+
+renderTracklist();
+selectTrack(currentTrackIdx, false);
+
+// Sync UI states with native audio events
+bgAudio?.addEventListener("play", () => {
+  isPlaying = true;
+  nowBar?.classList.remove("paused");
+  if (npPlayBtn) npPlayBtn.textContent = "⏸";
+});
+
+bgAudio?.addEventListener("pause", () => {
+  isPlaying = false;
+  nowBar?.classList.add("paused");
+  if (npPlayBtn) npPlayBtn.textContent = "▶";
+});
+
+function playAudioTrack(showNotice = true) {
+  if (!bgAudio) return;
+  const t = trackList[currentTrackIdx];
+  const targetAudio = t.audio || `assets/audio/${t.title.toLowerCase().replace(/[^a-z0-9]/g, "_")}.mp3`;
+
+  if (!bgAudio.src || !bgAudio.src.endsWith(targetAudio)) {
+    bgAudio.src = targetAudio;
+  }
+
+  const p = bgAudio.play();
+  if (p !== undefined) {
+    p.then(() => {
+      if (showNotice) showToast(`playing: ${t.title} ♫`);
+    }).catch((err) => {
+      console.warn("Primary audio failed, fallback to music.mp3:", err);
+      if (!bgAudio.src.endsWith("assets/audio/music.mp3")) {
+        bgAudio.src = "assets/audio/music.mp3";
+        bgAudio.play().then(() => {
+          if (showNotice) showToast(`playing: ${t.title} ♫`);
+        }).catch(() => {
+          // Online backup stream
+          bgAudio.src = "https://archive.org/download/apocalypse-cigarettes-after-sex/Cigarettes%20After%20Sex%20-%20Apocalypse.mp3";
+          bgAudio.play().then(() => {
+            if (showNotice) showToast(`playing: ${t.title} ♫`);
+          }).catch(() => {
+            handleNoAudio();
+          });
+        });
+      } else {
+        handleNoAudio();
+      }
+    });
+  }
+}
+
+function handleNoAudio() {
+  isPlaying = false;
+  nowBar?.classList.add("paused");
+  if (npPlayBtn) npPlayBtn.textContent = "▶";
+  showToast("Gagal memutar audio ♫");
+}
+
+function pauseAudioTrack() {
+  if (!bgAudio) return;
+  bgAudio.pause();
+}
+
+// Play / Pause toggle
+npPlayBtn?.addEventListener("click", () => {
+  if (!bgAudio.paused && isPlaying) {
+    pauseAudioTrack();
+    showToast("paused");
+  } else {
+    playAudioTrack(true);
+  }
+  playPop();
+});
+
+// Hero "play music" button
+document.getElementById("heroPlayBtn")?.addEventListener("click", () => {
+  playAudioTrack(true);
+  playPop();
+});
+
+// Music section "▶ listen here" button
+playNowBtn?.addEventListener("click", () => {
+  playAudioTrack(true);
+  playPop();
+});
+
+// Clicking Now Playing info scrolls to Spotify music section
+document.getElementById("npNowLeft")?.addEventListener("click", () => {
+  mainSpotifyIframe?.scrollIntoView({ behavior: "smooth", block: "center" });
+  showToast(`Cigarettes After Sex — ${trackList[currentTrackIdx].title} ♫`);
+});
+
+// Auto next track when song finishes
+bgAudio?.addEventListener("ended", () => {
+  selectTrack(currentTrackIdx + 1);
+  playAudioTrack(true);
+});
+
+npNext?.addEventListener("click", () => {
+  selectTrack(currentTrackIdx + 1);
+  if (isPlaying) {
+    playAudioTrack(true);
+  } else {
+    playChord();
+  }
+});
+
+const collapsed = localStorage.getItem("cy_np_collapsed") === "1";
+if (collapsed) {
+  nowBar.classList.add("collapsed");
+  npCollapse.textContent = "+";
+}
+npCollapse.addEventListener("click", () => {
+  nowBar.classList.toggle("collapsed");
+  const isC = nowBar.classList.contains("collapsed");
+  localStorage.setItem("cy_np_collapsed", isC ? "1" : "0");
+  npCollapse.textContent = isC ? "+" : "–";
+  playPop();
+});
+
+// ===== MOBILE RIGHT DRAWER (SINGLE) =====
+const mDrawerEl = document.getElementById("mDrawer");
+const mBackdropEl = document.getElementById("mBackdrop");
+const mCloseEl = document.getElementById("mClose");
+const mMenuBtnEl = document.getElementById("mMenuBtn");
+
+function openDrawer() {
+  if (!mDrawerEl) return;
+  mDrawerEl.classList.add("open");
+  mDrawerEl.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  playPop();
+}
+function closeDrawer() {
+  if (!mDrawerEl) return;
+  mDrawerEl.classList.remove("open");
+  mDrawerEl.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+mMenuBtnEl?.addEventListener("click", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  mDrawerEl?.classList.contains("open") ? closeDrawer() : openDrawer();
+});
+mBackdropEl?.addEventListener("click", closeDrawer);
+mCloseEl?.addEventListener("click", closeDrawer);
+
+document.querySelectorAll(".mSheet a").forEach(a => {
+  a.addEventListener("click", closeDrawer);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mDrawerEl?.classList.contains("open")) closeDrawer();
+});
+
+document.getElementById("mCtaBtn")?.addEventListener("click", () => {
+  closeDrawer();
+  window.open(DISCORD_INVITE, "_blank", "noopener");
+});
+
+document.getElementById("mGlobeBtn")?.addEventListener("click", () => {
+  window.open(WEBSITE_URL, "_blank", "noopener");
+});
+
+// ===== WEB AUDIO CHIMES (Pure native synth, zero external deps) =====
+let soundEnabled = localStorage.getItem("cy_sound") !== "0";
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+function playChime(freq = 528, duration = 0.28, gainVal = 0.05) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch (e) { }
+}
+
+function playChord() {
+  playChime(659.25, 0.35, 0.05); // E5
+  setTimeout(() => playChime(830.61, 0.4, 0.05), 65); // G#5
+  setTimeout(() => playChime(987.77, 0.5, 0.04), 130); // B5
+}
+
+function playPop() {
+  playChime(784, 0.16, 0.04);
+}
+
+const soundBtn = document.getElementById("soundBtn");
+const mSoundBtn = document.getElementById("mSoundBtn");
+
+function setSoundState(enabled) {
+  soundEnabled = enabled;
+  localStorage.setItem("cy_sound", enabled ? "1" : "0");
+  if (soundBtn) soundBtn.textContent = enabled ? "🔊 sound on" : "🔇 muted";
+  if (mSoundBtn) mSoundBtn.textContent = enabled ? "🔊" : "🔇";
+  showToast(enabled ? "sound enabled ♫" : "sound muted");
+  if (enabled) playChord();
+}
+setSoundState(soundEnabled);
+
+soundBtn?.addEventListener("click", () => setSoundState(!soundEnabled));
+mSoundBtn?.addEventListener("click", () => setSoundState(!soundEnabled));
+
+// ===== FLOATING EMOJI CLICK REACTION =====
+function spawnFloatingEmoji(x, y, emojiList) {
+  const emojis = emojiList || ["🍓", "🍵", "✨", "🌸", "💖"];
+  const count = 3 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("span");
+    el.className = "floating-reaction";
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.setProperty("--dx", `${(Math.random() - 0.5) * 80}px`);
+    el.style.setProperty("--rot", `${(Math.random() - 0.5) * 60}deg`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1250);
+  }
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("input, textarea, button, a")) return;
+  spawnFloatingEmoji(e.clientX, e.clientY);
+  playPop();
+});
+
+// ===== AVATAR & SPARKLE INTERACTIVE CELEBRATION =====
+const avatarEl = document.querySelector(".pp");
+avatarEl?.addEventListener("click", (e) => {
+  const rect = avatarEl.getBoundingClientRect();
+  const emojis = activeThemeKey === "monochrome"
+    ? ["🖤", "📼", "✨", "☁️", "🤍"]
+    : ["💖", "🍓", "🍵", "✨", "🌸"];
+  spawnFloatingEmoji(rect.left + rect.width / 2, rect.top + rect.height / 2, emojis);
+  playChord();
+  showToast(activeThemeKey === "monochrome"
+    ? "cyizzie: calm nights, minimal noise • CAS vibe 📼🖤"
+    : "cyizzie: thanks for dropping by my quiet corner 🍓🍵✨");
+});
+
+const heroSparkleEl = document.querySelector(".heroSparkle");
+heroSparkleEl?.addEventListener("click", () => {
+  const rect = heroSparkleEl.getBoundingClientRect();
+  const emojis = activeThemeKey === "monochrome" 
+    ? ["✨", "⟡", "⭐", "🖤", "☁️"] 
+    : ["✨", "⟡", "⭐", "🌸", "🍓"];
+  spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, emojis);
+  playChime(987.77, 0.45, 0.05);
+});
+
+// ===== CAS LYRIC DECK =====
+const casLyrics = [
+  {
+    lyric: "Wish I was good, wish that I could<br />Give you my love now",
+    song: "Cry",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  },
+  {
+    lyric: "Come to me now<br />Don't let me go<br />Stay by my side",
+    song: "Don't Let Me Go",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  },
+  {
+    lyric: "and last night I could hear the waves<br />As I heard you say, “all that I want is to be yours”",
+    song: "Falling In Love",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  },
+  {
+    lyric: "and when you say you want it all<br />I know you want it all<br />Baby, take it all from me",
+    song: "Tejano Blue",
+    album: "X's • 2024",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a75692c013a4888b0c51a78d"
+  },
+  {
+    lyric: "Well, I never wanted to be with you,<br />But I think I’m falling so what can I do?",
+    song: "Bubblegum",
+    album: "Bubblegum • 2023",
+    cover: "https://cdn.prod.website-files.com/64a7cb363036f38e45836eb8/6a0ad31458ed3d07c39e5c67_new%20song%20%E2%80%9CTwizzler%E2%80%9D%20out%20tomorrow%205-19%20at%20midnight%20PST.%20obsessed%20with%20you%F0%9F%96%A4%E2%80%A6.jpg"
+  },
+  {
+    lyric: "You’ve been on my mind so long I can’t deal with it",
+    song: "Pistol",
+    album: "Pistol • 2022",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff2267bd3886891025bf1c09"
+  },
+  {
+    lyric: "Everything is wrong, but it’s alright<br />You’re the only good thing in my life",
+    song: "You're The Only Good Thing In My Life",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  },
+  {
+    lyric: "Could you love me instead of all the boyfriends you get?<br />Know I’d make you forget about all of those rich fuckboys",
+    song: "Kiss It Off Me",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  }
+];
+let lyricIdx = 0;
+const lyricCard = document.getElementById("lyricCard");
+const lyricCoverImg = document.getElementById("lyricCoverImg");
+const lyricQuote = document.getElementById("lyricQuote");
+const lyricSong = document.getElementById("lyricSong");
+const drawLyricBtn = document.getElementById("drawLyricBtn");
+
+function drawNextLyric() {
+  lyricIdx = (lyricIdx + 1 + Math.floor(Math.random() * (casLyrics.length - 1))) % casLyrics.length;
+  const cur = casLyrics[lyricIdx];
+  lyricCard.classList.remove("shimmer");
+  void lyricCard.offsetWidth;
+  lyricCard.classList.add("shimmer");
+  if (lyricCoverImg) lyricCoverImg.src = cur.cover;
+  if (lyricQuote) lyricQuote.innerHTML = `“${cur.lyric}”`;
+  if (lyricSong) lyricSong.textContent = `— ${cur.song}`;
+  const rect = drawLyricBtn ? drawLyricBtn.getBoundingClientRect() : lyricCard.getBoundingClientRect();
+  const lyricEmojis = activeThemeKey === "monochrome"
+    ? ["🎴", "♪", "🖤", "✨", "☁️"]
+    : ["🎴", "♪", "🌸", "✨", "🍓"];
+  spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, lyricEmojis);
+  showToast(`new lyric: ${cur.song} 🎴`);
+  playChord();
+}
+
+drawLyricBtn?.addEventListener("click", drawNextLyric);
+lyricCard?.addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  drawNextLyric();
+});
+
+// ===== FAVORITES CAS INTERACTIVE CHIPS =====
+document.querySelectorAll(".casSongTag").forEach(tag => {
+  tag.addEventListener("click", () => {
+    const songName = tag.dataset.song;
+    document.querySelectorAll(".casSongTag").forEach(t => t.classList.remove("active"));
+    tag.classList.add("active");
+
+    // Find and display matching lyric in casLyrics
+    const foundIdx = casLyrics.findIndex(c => c.song.toLowerCase() === songName.toLowerCase() || c.song.toLowerCase().includes(songName.toLowerCase()));
+    if (foundIdx !== -1) {
+      lyricIdx = foundIdx;
+      const cur = casLyrics[lyricIdx];
+      if (lyricCard) {
+        lyricCard.classList.remove("shimmer");
+        void lyricCard.offsetWidth;
+        lyricCard.classList.add("shimmer");
+      }
+      if (lyricCoverImg) lyricCoverImg.src = cur.cover;
+      if (lyricQuote) lyricQuote.innerHTML = `“${cur.lyric}”`;
+      if (lyricSong) lyricSong.textContent = `— ${cur.song}`;
+    }
+
+    const rect = tag.getBoundingClientRect();
+    const tagEmojis = activeThemeKey === "monochrome"
+      ? ["♪", "🖤", "✨", "☁️"]
+      : ["♪", "💖", "✨", "🌸"];
+    spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, tagEmojis);
+    playChime(659.25, 0.4, 0.04);
+    showToast(`CAS — ${songName} ♫`);
+  });
+});
+
+// ===== COMFORT LIST INTERACTIVE CHECKLIST =====
+document.querySelectorAll(".comfortItem").forEach(item => {
+  item.addEventListener("click", () => {
+    const isChecked = item.classList.toggle("checked");
+    const rect = item.getBoundingClientRect();
+    if (isChecked) {
+      const checkEmojis = activeThemeKey === "monochrome"
+        ? ["🤍", "✨", "☁️"]
+        : ["🤍", "✨", "🌸", "🫧"];
+      spawnFloatingEmoji(rect.left + rect.width / 2, rect.top, checkEmojis);
+      playChime(784.0, 0.35, 0.03); // G5 chime
+      showToast("checked ✓");
+    } else {
+      playChime(523.25, 0.25, 0.02); // C5 soft chime
+    }
+  });
+});
+
+// ===== JAR OF MIDNIGHT THOUGHTS =====
+const midnightThoughts = [
+  { quote: "“sometimes the quietest nights hold the warmest memories.”", mood: "02:14 AM vibe" },
+  { quote: "“listening to Apocalypse on repeat with the lights low, letting the ceiling swallow the noise.”", mood: "headphones in silence" },
+  { quote: "“hoping tomorrow brings warm matcha, soft wind, and someone who understands without words.”", mood: "quiet wish" },
+  { quote: "“it’s okay to disappear for a little while to find your own peace.”", mood: "gentle reminder" },
+  { quote: "“cold breeze through the window, warm oversized hoodie, and Cigarettes After Sex playing softly.”", mood: "room atmosphere" },
+  { quote: "“some songs feel like places we can never go back to, but visit every night anyway.”", mood: "late night nostalgia" },
+  { quote: "“sweet strawberry milk on tired lips, sleepy eyes, and a heart that still cares.”", mood: "strawberry matcha hour" },
+  { quote: "“nothing to explain, nothing to prove. just existing quietly in this little corner.”", mood: "peaceful solitude" },
+  { quote: "“you don’t have to have it all figured out tonight. just rest.”", mood: "soft comfort" },
+  { quote: "“staring at the city lights wondering if someone somewhere is listening to the same song.”", mood: "midnight frequency" },
+  { quote: "“the best kind of love is the one that lets you be entirely silent without feeling lonely.”", mood: "CAS frequency" },
+  { quote: "“rain taps against the glass like a metronome for overthinking, so let the music take over.”", mood: "rainy night" }
+];
+
+let lastThoughtIdx = -1;
+const openThoughtBtn = document.getElementById("openThoughtBtn");
+const jarBottle = document.getElementById("jarBottle");
+const jarQuoteText = document.getElementById("jarQuoteText");
+const jarMoodBadge = document.getElementById("jarMoodBadge");
+
+function openMidnightThought() {
+  if (!jarQuoteText) return;
+  let nextIdx;
+  do {
+    nextIdx = Math.floor(Math.random() * midnightThoughts.length);
+  } while (nextIdx === lastThoughtIdx && midnightThoughts.length > 1);
+  lastThoughtIdx = nextIdx;
+  const t = midnightThoughts[nextIdx];
+
+  // Bottle shake & sparkle
+  if (jarBottle) {
+    jarBottle.classList.remove("shake");
+    void jarBottle.offsetWidth;
+    jarBottle.classList.add("shake");
+    const rect = jarBottle.getBoundingClientRect();
+    spawnFloatingEmoji(rect.left + rect.width / 2, rect.top + rect.height / 2, ["✨", "🌙", "⭐", "🫙", "🍵"]);
+  }
+
+  playChord();
+
+  // Smooth fade transition
+  jarQuoteText.classList.add("fading");
+  setTimeout(() => {
+    jarQuoteText.textContent = t.quote;
+    if (jarMoodBadge) jarMoodBadge.textContent = t.mood;
+    jarQuoteText.classList.remove("fading");
+  }, 180);
+
+  showToast("uncorked a midnight thought 🌙✨");
+}
+
+openThoughtBtn?.addEventListener("click", openMidnightThought);
+jarBottle?.addEventListener("click", openMidnightThought);
+
+// ===== LOVE REACTION COUNTER =====
+const loveBtn = document.getElementById("loveBtn");
+const loveCount = document.getElementById("loveCount");
+let storedLoves = parseInt(localStorage.getItem("cy_loves_v2") || localStorage.getItem("cy_loves") || "108", 10);
+// Set to 100-an (default 108) if it was previously over-incremented or outside 100-an
+if (isNaN(storedLoves) || storedLoves > 250 || storedLoves < 100) {
+  storedLoves = 108;
+  localStorage.setItem("cy_loves_v2", "108");
+}
+let loves = storedLoves;
+loveCount.textContent = loves;
+
+function handleLoveReaction(x, y) {
+  loves++;
+  localStorage.setItem("cy_loves_v2", String(loves));
+  localStorage.setItem("cy_loves", String(loves));
+  loveCount.textContent = loves;
+  const rect = loveBtn.getBoundingClientRect();
+  const spawnX = typeof x === "number" ? x : (rect.left + rect.width / 2);
+  const spawnY = typeof y === "number" ? y : rect.top;
+  spawnFloatingEmoji(spawnX, spawnY, ["💖", "🍓", "✨", "🌸"]);
+  playPop();
+  showToast("love sent! 💖");
+}
+
+let lastLoveTouch = 0;
+// Prevent iOS double-tap zoom gesture during rapid multi-clicking
+loveBtn?.addEventListener("touchend", (e) => {
+  const now = Date.now();
+  if (now - lastLoveTouch < 450) {
+    e.preventDefault(); // Stop iOS double-tap to zoom
+    const touch = e.changedTouches ? e.changedTouches[0] : null;
+    handleLoveReaction(touch ? touch.clientX : null, touch ? touch.clientY : null);
+  }
+  lastLoveTouch = now;
+}, { passive: false });
+
+loveBtn?.addEventListener("click", (e) => {
+  // If touchend already handled this within 450ms, avoid double firing
+  if (Date.now() - lastLoveTouch < 450) return;
+  handleLoveReaction(e.clientX, e.clientY);
+});
+
+// ===== AMBIENT CANVAS PARTICLES (Strawberry petals & Matcha leaves) =====
+const canvas = document.getElementById("ambientCanvas");
+const ctx = canvas?.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  if (!canvas) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+class AmbientParticle {
+  constructor() {
+    this.reset(true);
+  }
+  reset(init = false) {
+    const isPixel = document.body.classList.contains("theme-pixel");
+    const isRain = document.body.classList.contains("theme-rainy-city");
+    const isMono = document.body.classList.contains("theme-monochrome");
+    const isKid = document.body.classList.contains("theme-kidcore");
+
+    this.x = Math.random() * (canvas?.width || window.innerWidth);
+    this.y = init ? Math.random() * (canvas?.height || window.innerHeight) : -20;
+
+    if (isPixel) {
+      this.size = (Math.floor(Math.random() * 4) + 3) * 2;
+      this.speedY = Math.random() * 0.6 + 0.3;
+      this.speedX = (Math.random() < 0.5 ? -1 : 1) * (Math.floor(Math.random() * 3) * 0.5);
+    } else if (isRain) {
+      this.size = Math.random() * 4 + 4;
+      this.speedY = Math.random() * 2.5 + 2.2;
+      this.speedX = -0.5 + (Math.random() - 0.5) * 0.3; // wind tilt
+    } else if (isMono) {
+      this.size = Math.random() * 4 + 2.5;
+      this.speedY = Math.random() * 0.35 + 0.15;
+      this.speedX = (Math.random() - 0.5) * 0.25;
+    } else if (isKid) {
+      this.size = Math.random() * 5 + 3.5;
+      this.speedY = Math.random() * 0.45 + 0.25;
+      this.speedX = (Math.random() - 0.5) * 0.45;
+    } else {
+      this.size = Math.random() * 5 + 3;
+      this.speedY = Math.random() * 0.4 + 0.25;
+      this.speedX = (Math.random() - 0.5) * 0.35;
+    }
+
+    this.rot = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random() - 0.5) * 0.02;
+    this.type = Math.floor(Math.random() * 5);
+    this.opacity = isPixel ? Math.random() * 0.55 + 0.25 : (isKid ? Math.random() * 0.35 + 0.5 : Math.random() * 0.4 + 0.2);
+    this.opacity = isPixel ? Math.random() * 0.35 + 0.15 : (isKid ? Math.random() * 0.35 + 0.5 : Math.random() * 0.4 + 0.2);
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    this.rot += this.rotSpeed;
+
+    if (canvas && (this.y > canvas.height + 25 || this.x < -30 || this.x > canvas.width + 30)) {
+      this.reset();
+    }
+  }
+  draw() {
+    if (!ctx) return;
+    const isPixel = document.body.classList.contains("theme-pixel");
+    const isRain = document.body.classList.contains("theme-rainy-city");
+    const isMono = document.body.classList.contains("theme-monochrome");
+    const isKid = document.body.classList.contains("theme-kidcore");
+
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(isPixel || isRain ? 0 : this.rot);
+    ctx.globalAlpha = this.opacity;
+
+    if (isPixel) {
+      // Soft lofi pixel stars (gentle on eyes)
+      const pixelColors = ["#7dd3fc", "#c084fc", "#6ee7b7", "#38bdf8", "#e0f2fe"];
+      ctx.fillStyle = pixelColors[this.type % pixelColors.length];
+      const ps = Math.max(2, Math.round(this.size * 0.45));
+      ctx.fillRect(-ps / 2, -ps / 2, ps, ps);
+    } else if (isRain) {
+      // Sleek neon rain streaks
+      ctx.fillStyle = this.type % 2 === 0 ? "rgba(56, 189, 248, 0.85)" : "rgba(147, 197, 253, 0.75)";
+      const rh = this.size * 2.8;
+      ctx.fillRect(-0.75, -rh / 2, 1.5, rh);
+    } else if (isMono) {
+      // CAS monochrome film stardust & bokeh
+      const monoColors = ["#ffffff", "#e5e5e5", "#a3a3a3", "#737373"];
+      ctx.fillStyle = monoColors[this.type % monoColors.length];
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (isKid) {
+      // Playful pastel confetti & candy stars
+      const kidColors = ["#ffd166", "#ff6b8b", "#06d6a0", "#4cc9f0", "#b5179e"];
+      ctx.fillStyle = kidColors[this.type % kidColors.length];
+      if (this.type % 2 === 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Little star diamond
+        const s = this.size * 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.lineTo(s * 0.7, 0);
+        ctx.lineTo(0, s);
+        ctx.lineTo(-s * 0.7, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (this.type === 0) {
+      // Strawberry petal
+      ctx.fillStyle = "#ff7597";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.size * 1.25, this.size * 0.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (this.type === 1) {
+      // Matcha leaf
+      ctx.fillStyle = "#88c278";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.size * 1.15, this.size * 0.55, Math.PI / 4, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Shimmering star dust
+      ctx.fillStyle = "#ffadc2";
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 38; i++) {
+  particles.push(new AmbientParticle());
+}
+
+function animateParticles() {
+  if (ctx && canvas) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let p of particles) {
+      p.update();
+      p.draw();
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ===== FAIRY DUST CURSOR TRAIL ENGINE =====
+const fairyCanvas = document.getElementById("fairyCanvas");
+const fairyCtx = fairyCanvas?.getContext("2d");
+let fairyParticles = [];
+let lastMouseX = null;
+let lastMouseY = null;
+let isFairyLoopRunning = false;
+
+function resizeFairyCanvas() {
+  if (!fairyCanvas) return;
+  fairyCanvas.width = window.innerWidth;
+  fairyCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeFairyCanvas);
+resizeFairyCanvas();
+
+function getThemeFairyColors() {
+  if (document.body.classList.contains("theme-monochrome")) {
+    return ["#ffffff", "#f5f5f5", "#e5e5e5", "#d4d4d4", "#a3a3a3"];
+  }
+  if (document.body.classList.contains("theme-rainy-city")) {
+    return ["#38bdf8", "#818cf8", "#60a5fa", "#e0f2fe", "#ffffff"];
+  }
+  if (document.body.classList.contains("theme-pixel")) {
+    return ["#00f5ff", "#ff00aa", "#aaff00", "#ffee00"];
+    return ["#7dd3fc", "#c084fc", "#6ee7b7", "#38bdf8", "#e0f2fe"];
+  }
+  if (document.body.classList.contains("theme-kidcore")) {
+    return ["#ffd166", "#ff4d6d", "#00c48c", "#ff8fab", "#7209b7", "#4cc9f0"];
+  }
+  // Default: Strawberry Matcha fairy dust
+  return ["#ff7597", "#ffadc2", "#b4e2a8", "#88c278", "#fff0f3", "#ffd166"];
+}
+
+class FairySparkle {
+  constructor(x, y, vx = 0, vy = 0, isBurst = false) {
+    this.x = x + (Math.random() - 0.5) * (isBurst ? 14 : 6);
+    this.y = y + (Math.random() - 0.5) * (isBurst ? 14 : 6);
+    const speed = isBurst ? Math.random() * 2.8 + 1.2 : Math.random() * 0.9 + 0.3;
+    const angle = isBurst ? Math.random() * Math.PI * 2 : Math.PI / 2 + (Math.random() - 0.5) * 1.2;
+    this.vx = Math.cos(angle) * speed + vx * 0.15;
+    this.vy = Math.sin(angle) * speed + vy * 0.15 + (isBurst ? 0 : 0.45);
+    this.gravity = 0.04;
+    this.friction = 0.985;
+    this.size = Math.random() * (isBurst ? 7 : 5.5) + 3;
+    this.life = 1.0;
+    this.decay = Math.random() * 0.025 + 0.018;
+    this.rot = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random() - 0.5) * 0.12;
+    this.type = Math.floor(Math.random() * 4); // 0: 4-pt fairy star, 1: diamond star, 2: circle glow, 3: cross
+    const colors = getThemeFairyColors();
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+    this.twinkleRate = Math.random() * 0.2 + 0.1;
+    this.twinklePhase = Math.random() * Math.PI * 2;
+  }
+
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += this.gravity;
+    this.vx *= this.friction;
+    this.rot += this.rotSpeed;
+    this.life -= this.decay;
+    this.twinklePhase += this.twinkleRate;
+  }
+
+  draw(c) {
+    if (this.life <= 0) return;
+    c.save();
+    c.translate(this.x, this.y);
+    c.rotate(this.rot);
+
+    const twinkle = 0.75 + Math.sin(this.twinklePhase) * 0.25;
+    const alpha = Math.max(0, this.life * twinkle);
+    c.globalAlpha = alpha;
+    c.fillStyle = this.color;
+    c.shadowColor = this.color;
+    c.shadowBlur = 8 * alpha;
+
+    const isPixel = document.body.classList.contains("theme-pixel");
+    if (isPixel) {
+      const s = Math.round(this.size * alpha);
+      c.fillRect(-s / 2, -s / 2, s, s);
+      c.restore();
+      return;
+    }
+
+    const curSize = this.size * alpha;
+
+    if (this.type === 0 || this.type === 1) {
+      // 4-point fairy star (iconic pinched star)
+      c.beginPath();
+      const rOuter = curSize * (this.type === 0 ? 1.3 : 1.0);
+      const rInner = curSize * 0.22;
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        const xo = Math.cos(a) * rOuter;
+        const yo = Math.sin(a) * rOuter;
+        const mi = a + Math.PI / 4;
+        const xi = Math.cos(mi) * rInner;
+        const yi = Math.sin(mi) * rInner;
+        if (i === 0) c.moveTo(xo, yo);
+        else c.lineTo(xo, yo);
+        c.lineTo(xi, yi);
+      }
+      c.closePath();
+      c.fill();
+    } else if (this.type === 2) {
+      // Circular fairy glow dot
+      c.beginPath();
+      c.arc(0, 0, curSize * 0.65, 0, Math.PI * 2);
+      c.fill();
+    } else {
+      // Delicate cross sparkle
+      c.fillRect(-curSize * 0.7, -curSize * 0.15, curSize * 1.4, curSize * 0.3);
+      c.fillRect(-curSize * 0.15, -curSize * 0.7, curSize * 0.3, curSize * 1.4);
+    }
+
+    c.restore();
+  }
+}
+
+function addFairyDust(x, y, vx = 0, vy = 0, isBurst = false, count = 2) {
+  if (!fairyCanvas) return;
+  for (let i = 0; i < count; i++) {
+    fairyParticles.push(new FairySparkle(x, y, vx, vy, isBurst));
+  }
+  if (fairyParticles.length > 120) {
+    fairyParticles.splice(0, fairyParticles.length - 120);
+  }
+  startFairyLoop();
+}
+
+function renderFairyDust() {
+  if (!fairyCtx || !fairyCanvas) return;
+  fairyCtx.clearRect(0, 0, fairyCanvas.width, fairyCanvas.height);
+
+  for (let i = fairyParticles.length - 1; i >= 0; i--) {
+    const p = fairyParticles[i];
+    p.update();
+    p.draw(fairyCtx);
+    if (p.life <= 0) {
+      fairyParticles.splice(i, 1);
+    }
+  }
+
+  if (fairyParticles.length > 0) {
+    requestAnimationFrame(renderFairyDust);
+  } else {
+    isFairyLoopRunning = false;
+  }
+}
+
+function startFairyLoop() {
+  if (!isFairyLoopRunning) {
+    isFairyLoopRunning = true;
+    requestAnimationFrame(renderFairyDust);
+  }
+}
+
+window.addEventListener("pointermove", (e) => {
+  const x = e.clientX;
+  const y = e.clientY;
+  if (lastMouseX !== null && lastMouseY !== null) {
+    const dx = x - lastMouseX;
+    const dy = y - lastMouseY;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 4) {
+      const count = Math.min(4, Math.max(1, Math.floor(dist / 8)));
+      addFairyDust(x, y, dx * 0.2, dy * 0.2, false, count);
+    }
+  } else {
+    addFairyDust(x, y, 0, 0, false, 2);
+  }
+  lastMouseX = x;
+  lastMouseY = y;
+}, { passive: true });
+
+window.addEventListener("pointerdown", (e) => {
+  addFairyDust(e.clientX, e.clientY, 0, 0, true, 12);
+}, { passive: true });
+})();
