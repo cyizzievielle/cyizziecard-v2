@@ -92,7 +92,7 @@ body.theme-monochrome .card::after {
 
 body.theme-monochrome header {
   border: 1px solid rgba(255, 255, 255, .09) !important;
-  background: rgba(18, 18, 22, .76) !important;
+  background: rgba(11, 11, 14, .95) !important;
   box-shadow: 0 14px 48px rgba(0, 0, 0, .42) !important;
 }
 
@@ -1685,7 +1685,7 @@ body::before {
 header {
   position: sticky;
   top: 10px;
-  z-index: 100;
+  z-index: 200;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1693,7 +1693,7 @@ header {
   padding: 7px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 180, 202, .11);
-  background: rgba(14, 20, 16, .74);
+  background: rgba(14, 20, 16, .93);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   box-shadow: 0 12px 42px rgba(0, 0, 0, .30);
