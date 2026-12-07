@@ -1700,4 +1700,33 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
+
+// ===== 3D PERSPECTIVE TILT + SOFT GLARE (.pp & .trackCoverBox) =====
+if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  function attach3DTilt(el, maxDeg = 12) {
+    if (!el) return;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = ((0.5 - py) * 2 * maxDeg).toFixed(2);
+      const ry = ((px - 0.5) * 2 * maxDeg).toFixed(2);
+      el.classList.add("is-tilting");
+      el.style.setProperty("--rx", `${rx}deg`);
+      el.style.setProperty("--ry", `${ry}deg`);
+      el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+    }, { passive: true });
+
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("is-tilting");
+      el.style.removeProperty("--rx");
+      el.style.removeProperty("--ry");
+    });
+  }
+
+  attach3DTilt(document.querySelector(".pp"), 13);
+  attach3DTilt(document.querySelector(".trackCoverBox"), 14);
+}
+
 })();

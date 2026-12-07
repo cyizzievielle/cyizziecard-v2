@@ -5622,3 +5622,54 @@ body.theme-kidcore .cmdTrigger {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* ==========================================================================
+   3D Perspective Tilt + Soft Glare (.pp & .trackCoverBox)
+   ========================================================================== */
+@media (pointer: fine) {
+  .pp,
+  .trackCoverBox {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .pp.is-tilting {
+    animation: none !important;
+    transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.07) !important;
+    transition: transform .08s ease-out, box-shadow .25s ease !important;
+  }
+
+  .trackCoverBox.is-tilting {
+    transform: perspective(650px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.05);
+    transition: transform .08s ease-out;
+  }
+
+  .trackCoverBox:not(.is-tilting) {
+    transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .pp::after,
+  .trackCoverBox::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .28), transparent 62%);
+    transition: opacity .28s ease;
+    z-index: 5;
+  }
+
+  .pp::after {
+    border-radius: 999px;
+  }
+
+  .trackCoverBox::after {
+    border-radius: 14px;
+  }
+
+  .pp.is-tilting::after,
+  .trackCoverBox.is-tilting::after {
+    opacity: 1;
+  }
+}
