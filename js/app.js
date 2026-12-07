@@ -918,6 +918,24 @@ heroSparkleEl?.addEventListener("click", () => {
 // ===== CAS LYRIC DECK =====
 const casLyrics = [
   {
+    lyric: "It's leading me on, every time we touch<br />Leading me on, every time it hurts",
+    song: "Touch",
+    album: "Cry • 2019",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7"
+  },
+  {
+    lyric: "And I'm gonna keep on loving you<br />'Cause it's the only thing I wanna do",
+    song: "Keep On Loving You",
+    album: "Cigarettes After Sex • 2015",
+    cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023c7b93e728351de613fe816b"
+  },
+  {
+    lyric: "Each time you fall in love<br />It's clearly not enough",
+    song: "Each Time You Fall In Love",
+    album: "Cigarettes After Sex • 2017",
+    cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026b701428ed4c6e053902174a"
+  },
+  {
     lyric: "Wish I was good, wish that I could<br />Give you my love now",
     song: "Cry",
     album: "Cry • 2019",
