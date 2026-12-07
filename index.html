@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Press+Start+2P&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
     rel="stylesheet" />
 
   <style>
@@ -45,8 +45,8 @@
       --cyan: #ffadc2;
       --pink: #ff7597;
 
-      --radius: 28px;
-      --shadow: 0 22px 72px rgba(0, 0, 0, .42);
+      --radius: 22px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .52);
 
       --npHeight: 58px;
       --progress: 0%;
@@ -65,16 +65,16 @@
 
     /* 2. CAS Midnight Monochrome (Soft Velvety Film Noir) */
     body.theme-monochrome {
-      --grad-main: linear-gradient(90deg, #f4f4f6 0%, #d4d4d8 38%, #a1a1aa 72%, #f4f4f6 100%);
+      --grad-main: linear-gradient(90deg, #ffffff 0%, #d4d4d8 38%, #a1a1aa 72%, #ffffff 100%);
       --glow-1: rgba(255, 255, 255, .07);
       --glow-2: rgba(200, 200, 210, .05);
       --glow-3: rgba(255, 255, 255, .035);
-      --bg0: #0b0b0e;
-      --bg1: #111116;
-      --bg2: #16161c;
-      --card: rgba(255, 255, 255, .035);
-      --line: rgba(255, 255, 255, .085);
-      --text: rgba(255, 255, 255, .92);
+      --bg0: #060608;
+      --bg1: #0b0b0f;
+      --bg2: #111116;
+      --card: rgba(255, 255, 255, .03);
+      --line: rgba(255, 255, 255, .11);
+      --text: rgba(255, 255, 255, .93);
       --muted: rgba(255, 255, 255, .60);
       --accent: #f4f4f6;
       --strawberry: #e4e4e7;
@@ -82,10 +82,10 @@
       --strawberry-glow: rgba(255, 255, 255, .16);
       --matcha-glow: rgba(255, 255, 255, .14);
       background:
-        radial-gradient(950px 580px at 14% 12%, rgba(255, 255, 255, .055), transparent 62%),
-        radial-gradient(950px 580px at 88% 20%, rgba(210, 210, 225, .045), transparent 62%),
+        radial-gradient(950px 580px at 14% 12%, rgba(255, 255, 255, .05), transparent 62%),
+        radial-gradient(950px 580px at 88% 20%, rgba(210, 210, 225, .04), transparent 62%),
         radial-gradient(850px 540px at 45% 90%, rgba(255, 255, 255, .03), transparent 62%),
-        linear-gradient(165deg, #0b0b0e, #111116 45%, #16161c) !important;
+        linear-gradient(165deg, #060608, #0b0b0f 45%, #111116) !important;
     }
 
     body.theme-monochrome::before {
@@ -155,7 +155,7 @@
 
     /* Soft dreamy grayscale filter on all photos, covers, and spotify embed */
     body.theme-monochrome img {
-      filter: grayscale(100%) contrast(96%) brightness(98%);
+      filter: grayscale(100%) contrast(104%);
     }
 
     body.theme-monochrome #mainSpotifyIframe {
@@ -338,9 +338,9 @@
     }
 
     body.theme-monochrome .nowInner {
-      border-color: rgba(255, 255, 255, .09) !important;
-      background: rgba(18, 18, 22, .76) !important;
-      box-shadow: 0 14px 48px rgba(0, 0, 0, .42) !important;
+      border-color: rgba(255, 255, 255, .12) !important;
+      background: rgba(12, 12, 15, .82) !important;
+      box-shadow: 0 14px 48px rgba(0, 0, 0, .52) !important;
     }
 
     body.theme-monochrome .lyricCard {
@@ -1739,6 +1739,7 @@
     body {
       margin: 0;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 400;
       color: var(--text);
       min-height: 100svh;
 
@@ -2948,14 +2949,14 @@
     }
 
     .mini {
-      padding: 16px;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 255, 255, .07);
+      padding: 15px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, .09);
       background: rgba(255, 255, 255, .028);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .045);
-      transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .3s ease, box-shadow .3s ease;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .05);
+      transition: transform .25s cubic-bezier(.16, 1, .3, 1), border-color .25s ease, box-shadow .25s ease;
     }
 
     .mini:hover {
@@ -3177,13 +3178,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 180, 202, .11);
-      background: rgba(14, 20, 16, .74);
+      padding: 9px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 180, 202, .14);
+      background: rgba(14, 20, 16, .78);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 14px 46px rgba(0, 0, 0, .34);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, .42);
     }
 
     .nowLeft {
@@ -5019,7 +5020,7 @@
       .nowInner {
         padding: 7px 10px;
         gap: 7px;
-        border-radius: 999px;
+        border-radius: 16px;
       }
 
       .disc {
