@@ -298,6 +298,61 @@ if (!savedTheme || savedTheme === "strawberry-matcha" || !themeMeta[savedTheme])
   savedTheme = "monochrome";
   localStorage.setItem("cy_theme_v2", "monochrome");
 }
+function switchThemeWithRipple(theme, event, fallbackEl) {
+  if (theme === activeThemeKey) {
+    themePicker?.classList.remove("open");
+    return;
+  }
+
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+
+  if (event && typeof event.clientX === "number" && (event.clientX || event.clientY)) {
+    x = event.clientX;
+    y = event.clientY;
+  } else {
+    const el = fallbackEl || moodBtn;
+    if (el) {
+      const r = el.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    }
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reducedMotion) {
+    setTheme(theme);
+    themePicker?.classList.remove("open");
+    return;
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const transition = document.startViewTransition(() => {
+    setTheme(theme);
+    themePicker?.classList.remove("open");
+  });
+
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${endRadius}px at ${x}px ${y}px)`
+        ]
+      },
+      {
+        duration: 580,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        pseudoElement: "::view-transition-new(root)"
+      }
+    );
+  }).catch(() => {});
+}
+
 setTheme(savedTheme);
 
 // Toggle dropdown
@@ -318,7 +373,7 @@ themeOptions.forEach(opt => {
   opt.addEventListener("click", (e) => {
     e.stopPropagation();
     const theme = opt.getAttribute("data-theme");
-    setTheme(theme);
+    switchThemeWithRipple(theme, e, opt);
     showToast(themeMeta[theme].toast);
   });
   opt.addEventListener("keydown", (e) => {
@@ -1546,11 +1601,11 @@ const cmdActions = [
   { ico: "🫙", label: "Uncork Midnight Thought", group: "widget", run: () => document.getElementById("openThoughtBtn")?.click() },
   { ico: "♥", label: "Send Love", group: "action", run: () => document.getElementById("loveBtn")?.click() },
   { ico: "📋", label: "Copy Email (cyizzie@email.com)", group: "action", run: () => document.getElementById("copyBtn")?.click() },
-  { ico: "📼", label: "Theme: CAS Monochrome", group: "theme", run: () => setTheme("monochrome") },
-  { ico: "🍓", label: "Theme: Strawberry Matcha", group: "theme", run: () => setTheme("strawberry-matcha") },
-  { ico: "🌧️", label: "Theme: Rainy City", group: "theme", run: () => setTheme("rainy-city") },
-  { ico: "👾", label: "Theme: Pixel Mode", group: "theme", run: () => setTheme("pixel") },
-  { ico: "🧸", label: "Theme: Kidcore", group: "theme", run: () => setTheme("kidcore") },
+  { ico: "📼", label: "Theme: CAS Monochrome", group: "theme", run: () => switchThemeWithRipple("monochrome", null, cmdTrigger) },
+  { ico: "🍓", label: "Theme: Strawberry Matcha", group: "theme", run: () => switchThemeWithRipple("strawberry-matcha", null, cmdTrigger) },
+  { ico: "🌧️", label: "Theme: Rainy City", group: "theme", run: () => switchThemeWithRipple("rainy-city", null, cmdTrigger) },
+  { ico: "👾", label: "Theme: Pixel Mode", group: "theme", run: () => switchThemeWithRipple("pixel", null, cmdTrigger) },
+  { ico: "🧸", label: "Theme: Kidcore", group: "theme", run: () => switchThemeWithRipple("kidcore", null, cmdTrigger) },
   { ico: "↑", label: "Jump to Top", group: "nav", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
   { ico: "🔗", label: "Jump to Social Links", group: "nav", run: () => document.getElementById("social")?.scrollIntoView({ behavior: "smooth" }) },
   { ico: "♪", label: "Jump to Music Gallery", group: "nav", run: () => document.getElementById("music")?.scrollIntoView({ behavior: "smooth" }) },
