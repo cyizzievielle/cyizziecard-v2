@@ -7291,50 +7291,52 @@ body.theme-monochrome #casDeckMini .lyricCard {
   border: 1px solid rgba(255, 255, 255, .08) !important;
 }
 
-/* 4. FAVORITES (CAS): Inverted Ivory Vinyl-Insert Editorial Card (High-Contrast Anchor!) */
+/* 4. FAVORITES (CAS): Brushed Smoked Graphite Vinyl-Sleeve Card (Dark & Distinct) */
 body.theme-monochrome #favoritesCard {
-  background: linear-gradient(160deg, #f5f5f3 0%, #e7e7e3 100%) !important;
-  border: 1px solid rgba(255, 255, 255, .9) !important;
-  color: #111115 !important;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, .55), inset 0 1px 0 #ffffff !important;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, .10), transparent 52%),
+    linear-gradient(155deg, #17171d 0%, #0d0d11 58%, #141419 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  color: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
 }
 
 body.theme-monochrome #favoritesCard .cardHeaderTitle,
 body.theme-monochrome #favoritesCard .cardHeaderTitle b,
 body.theme-monochrome #favoritesCard .headerIco {
-  color: #111115 !important;
-  stroke: #111115 !important;
+  color: rgba(255, 255, 255, .94) !important;
+  stroke: rgba(255, 255, 255, .94) !important;
 }
 
 body.theme-monochrome #favoritesCard .microBadge {
-  background: rgba(17, 17, 21, .08) !important;
-  border-color: rgba(17, 17, 21, .16) !important;
-  color: #27272a !important;
+  background: rgba(255, 255, 255, .07) !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: rgba(255, 255, 255, .74) !important;
 }
 
 body.theme-monochrome #favoritesCard .casSongTag {
-  background: rgba(17, 17, 21, .06) !important;
-  border: 1px solid rgba(17, 17, 21, .14) !important;
-  color: #18181b !important;
+  background: rgba(255, 255, 255, .045) !important;
+  border: 1px solid rgba(255, 255, 255, .13) !important;
+  color: rgba(255, 255, 255, .82) !important;
 }
 
 body.theme-monochrome #favoritesCard .casSongTag:hover {
-  background: rgba(17, 17, 21, .13) !important;
-  border-color: rgba(17, 17, 21, .35) !important;
-  color: #09090b !important;
+  background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .34) !important;
+  color: #ffffff !important;
 }
 
 body.theme-monochrome #favoritesCard .casSongTagFeatured,
 body.theme-monochrome #favoritesCard .casSongTag.active {
-  background: #111115 !important;
-  border-color: #111115 !important;
-  color: #f5f5f3 !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .18) !important;
+  background: rgba(255, 255, 255, .92) !important;
+  border-color: #ffffff !important;
+  color: #111115 !important;
+  box-shadow: 0 6px 20px rgba(255, 255, 255, .14) !important;
 }
 
 body.theme-monochrome #favoritesCard .casFavPrompt {
-  color: rgba(17, 17, 21, .58) !important;
-  border-top: 1px solid rgba(17, 17, 21, .10);
+  color: rgba(255, 255, 255, .48) !important;
+  border-top: 1px solid rgba(255, 255, 255, .09);
   padding-top: 10px;
 }
 
