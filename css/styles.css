@@ -7237,3 +7237,185 @@ body.theme-kidcore .mobileChapterPill {
 #celestial3dCard {
   display: none !important;
 }
+
+/* ==========================================================================
+   Editorial Visual Variety — Distinct Card Personalities & Rhythm
+   Breaks uniform "same box everywhere" look while staying minimalist & rich
+   ========================================================================== */
+
+/* 1. ABOUT CARD: Open Magazine Pull-Quote (no heavy box-inside-box) */
+body.theme-monochrome #aboutCard {
+  background: linear-gradient(155deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .01) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  border-left: 2px solid rgba(255, 255, 255, .55) !important;
+  border-radius: 6px 22px 22px 6px !important;
+}
+
+body.theme-monochrome #aboutCard .aboutQuoteBox {
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 4px 10px !important;
+  box-shadow: none !important;
+}
+
+body.theme-monochrome #aboutCard .aboutQuoteText {
+  font-size: clamp(21px, 2.5vw, 28px) !important;
+  line-height: 1.38 !important;
+  color: rgba(255, 255, 255, .96) !important;
+}
+
+/* 2. LITTLE THINGS: Subtle Architectural Dot-Grid Surface */
+body.theme-monochrome #littleThingsCard {
+  background-color: rgba(255, 255, 255, .022) !important;
+  background-image: radial-gradient(rgba(255, 255, 255, .11) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  border-style: dashed !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+
+body.theme-monochrome #littleThingsCard .tag {
+  background: rgba(8, 8, 11, .76) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+
+/* 3. CAS LYRICS DECK: Deep Cinema Velvet Stage */
+body.theme-monochrome #casDeckMini {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .09), transparent 55%),
+    linear-gradient(180deg, #0d0d12 0%, #070709 100%) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+
+body.theme-monochrome #casDeckMini .lyricCard {
+  background: rgba(255, 255, 255, .028) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+/* 4. FAVORITES (CAS): Inverted Ivory Vinyl-Insert Editorial Card (High-Contrast Anchor!) */
+body.theme-monochrome #favoritesCard {
+  background: linear-gradient(160deg, #f5f5f3 0%, #e7e7e3 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .9) !important;
+  color: #111115 !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .55), inset 0 1px 0 #ffffff !important;
+}
+
+body.theme-monochrome #favoritesCard .cardHeaderTitle,
+body.theme-monochrome #favoritesCard .cardHeaderTitle b,
+body.theme-monochrome #favoritesCard .headerIco {
+  color: #111115 !important;
+  stroke: #111115 !important;
+}
+
+body.theme-monochrome #favoritesCard .microBadge {
+  background: rgba(17, 17, 21, .08) !important;
+  border-color: rgba(17, 17, 21, .16) !important;
+  color: #27272a !important;
+}
+
+body.theme-monochrome #favoritesCard .casSongTag {
+  background: rgba(17, 17, 21, .06) !important;
+  border: 1px solid rgba(17, 17, 21, .14) !important;
+  color: #18181b !important;
+}
+
+body.theme-monochrome #favoritesCard .casSongTag:hover {
+  background: rgba(17, 17, 21, .13) !important;
+  border-color: rgba(17, 17, 21, .35) !important;
+  color: #09090b !important;
+}
+
+body.theme-monochrome #favoritesCard .casSongTagFeatured,
+body.theme-monochrome #favoritesCard .casSongTag.active {
+  background: #111115 !important;
+  border-color: #111115 !important;
+  color: #f5f5f3 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18) !important;
+}
+
+body.theme-monochrome #favoritesCard .casFavPrompt {
+  color: rgba(17, 17, 21, .58) !important;
+  border-top: 1px solid rgba(17, 17, 21, .10);
+  padding-top: 10px;
+}
+
+/* 5. HOBBIES: Sharp Minimalist Hairline Index Pills */
+body.theme-monochrome #hobbiesCard {
+  background: rgba(12, 12, 16, .65) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+}
+
+body.theme-monochrome #hobbiesCard .tag {
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  transition: all .22s ease;
+}
+
+body.theme-monochrome #hobbiesCard .tag:hover {
+  background: #ffffff !important;
+  color: #111115 !important;
+  border-color: #ffffff !important;
+}
+
+/* 6. COMFORT LIST: Soft Editorial Checklist (Minimalist Clean Lines) */
+body.theme-monochrome #comfortCard {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035) 0%, rgba(255, 255, 255, .012) 100%) !important;
+}
+
+body.theme-monochrome #comfortCard .comfortItem {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
+  padding: 9px 4px !important;
+}
+
+body.theme-monochrome #comfortCard .comfortItem:last-child {
+  border-bottom: none !important;
+}
+
+/* 7. SOCIAL DIRECTORY: Open Architectural Frame (Breaks "Box-in-Box" Fatigue) */
+body.theme-monochrome #social {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 20px 2px 6px !important;
+}
+
+body.theme-monochrome #social::after {
+  display: none !important;
+}
+
+body.theme-monochrome #social .app {
+  background: rgba(255, 255, 255, .032) !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+}
+
+body.theme-monochrome #social .app:hover {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+}
+
+/* 8. MIDNIGHT JAR: Warm Glowing Nocturnal Capsule */
+body.theme-monochrome #midnightJarMini {
+  background:
+    radial-gradient(circle at 22% 88%, rgba(255, 255, 255, .11), transparent 58%),
+    linear-gradient(150deg, rgba(255, 255, 255, .03), rgba(8, 8, 12, .82)) !important;
+}
+
+/* 9. CONTACT CARD: Crisp Architectural Monolith */
+body.theme-monochrome #contact {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .055) 0%, rgba(255, 255, 255, .015) 100%) !important;
+  border-top: 2px solid rgba(255, 255, 255, .42) !important;
+}
+
+@media (max-width: 720px) {
+  body.theme-monochrome #aboutCard {
+    border-radius: 6px 18px 18px 6px !important;
+  }
+  body.theme-monochrome #social {
+    padding: 16px 0 4px !important;
+  }
+}
