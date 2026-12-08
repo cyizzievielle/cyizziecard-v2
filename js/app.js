@@ -1729,4 +1729,15 @@ if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers
   attach3DTilt(document.querySelector(".trackCoverBox"), 14);
 }
 
+
+// ===== AMBIENT BACKGROUND CURSOR AURA =====
+const cursorAura = document.getElementById("cursorAura");
+if (cursorAura && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("pointermove", (e) => {
+    cursorAura.classList.add("active");
+    cursorAura.style.setProperty("--ax", `${e.clientX}px`);
+    cursorAura.style.setProperty("--ay", `${e.clientY}px`);
+  }, { passive: true });
+}
+
 })();
