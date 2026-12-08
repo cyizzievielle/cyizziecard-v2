@@ -6465,3 +6465,21 @@ body.theme-monochrome .npRainBtn,
 body.theme-monochrome #npNext {
   filter: grayscale(100%) contrast(108%);
 }
+
+/* Crisp Inline Vector Icon Alignment */
+.uiIco {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.soundBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.npBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

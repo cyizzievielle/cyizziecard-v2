@@ -48,18 +48,18 @@
         <a href="#social" data-nav="social">social</a>
         <a href="#extras" data-nav="extras">extras</a>
         <a href="#music" data-nav="music">music</a>
-        <button class="soundBtn" id="soundBtn" type="button" title="Toggle audio chimes">🔊 sound on</button>
+        <button class="soundBtn" id="soundBtn" type="button" title="Toggle audio chimes"><svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>sound on</span></button>
         <button class="cmdTrigger" id="cmdTrigger" type="button" title="Command Palette (Ctrl+K)">⌘K</button>
       </nav>
 
       <!-- MOBILE ACTIONS -->
       <div class="mActions" aria-label="Mobile actions">
-        <button class="mBtn" id="mSoundBtn" type="button" aria-label="Toggle sound">🔊</button>
-        <button class="mBtn" id="mMoodBtn" type="button" aria-label="Toggle theme">📼</button>
+        <button class="mBtn" id="mSoundBtn" type="button" aria-label="Toggle sound"><svg class="uiIco" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+        <button class="mBtn" id="mMoodBtn" type="button" aria-label="Toggle theme"><svg class="uiIco" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
         <!-- pixel theme indicator dot -->
         <span id="pixelModeDot"
           style="display:none; width:8px; height:8px; background:#00f5ff; box-shadow:0 0 8px #00f5ff; flex:0 0 auto; image-rendering:pixelated;"></span>
-        <button class="mBtn" id="mMenuBtn" type="button" aria-label="Open menu">≡</button>
+        <button class="mBtn" id="mMenuBtn" type="button" aria-label="Open menu"><svg class="uiIco" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg></button>
       </div>
     </header>
 
@@ -885,10 +885,10 @@
       <div class="npRight">
         <span class="npTime" id="npTime">0:00 / 0:00</span>
         <div class="npBtns">
-          <button class="npBtn npRainBtn" id="npRainBtn" type="button" aria-label="Toggle ambient soft rain" aria-pressed="false" title="Soft midnight rain">🌧️</button>
-          <button class="npBtn npPlayMain" id="npPlayBtn" type="button" aria-label="Play or Pause" title="Play / Pause">▶</button>
-          <button class="npBtn" id="npNext" type="button" title="Next track">⏭</button>
-          <button class="npBtn" id="npCollapse" type="button">–</button>
+          <button class="npBtn npRainBtn" id="npRainBtn" type="button" aria-label="Toggle ambient soft rain" aria-pressed="false" title="Soft midnight rain"><svg class="uiIco" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg></button>
+          <button class="npBtn npPlayMain" id="npPlayBtn" type="button" aria-label="Play or Pause" title="Play / Pause"><svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button class="npBtn" id="npNext" type="button" title="Next track"><svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+          <button class="npBtn" id="npCollapse" type="button" aria-label="Collapse player"><svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
         </div>
       </div>
       <div class="npScrubber" id="npScrubber" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">

@@ -266,7 +266,7 @@ function setTheme(theme) {
     themeTriggerDot.style.background = info.accent;
     themeTriggerDot.style.boxShadow = `0 0 10px ${info.accent}`;
   }
-  if (mMoodBtn) mMoodBtn.textContent = info.mobileIcon;
+  if (mMoodBtn) mMoodBtn.title = info.label;
 
   const livePill = document.querySelector(".topline .pill");
   if (livePill) {
@@ -705,17 +705,22 @@ function selectTrack(idx, showNotification = true) {
 renderTracklist();
 selectTrack(currentTrackIdx, false);
 
+const ICON_PLAY_SVG = '<svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const ICON_PAUSE_SVG = '<svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+const ICON_MINUS_SVG = '<svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+const ICON_PLUS_SVG = '<svg class="uiIco" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
 // Sync UI states with native audio events
 bgAudio?.addEventListener("play", () => {
   isPlaying = true;
   nowBar?.classList.remove("paused");
-  if (npPlayBtn) npPlayBtn.textContent = "⏸";
+  if (npPlayBtn) npPlayBtn.innerHTML = ICON_PAUSE_SVG;
 });
 
 bgAudio?.addEventListener("pause", () => {
   isPlaying = false;
   nowBar?.classList.add("paused");
-  if (npPlayBtn) npPlayBtn.textContent = "▶";
+  if (npPlayBtn) npPlayBtn.innerHTML = ICON_PLAY_SVG;
 });
 
 function playAudioTrack(showNotice = true) {
@@ -756,7 +761,7 @@ function playAudioTrack(showNotice = true) {
 function handleNoAudio() {
   isPlaying = false;
   nowBar?.classList.add("paused");
-  if (npPlayBtn) npPlayBtn.textContent = "▶";
+  if (npPlayBtn) npPlayBtn.innerHTML = ICON_PLAY_SVG;
   showToast("Gagal memutar audio ♫");
 }
 
@@ -812,13 +817,13 @@ npNext?.addEventListener("click", () => {
 const collapsed = localStorage.getItem("cy_np_collapsed") === "1";
 if (collapsed) {
   nowBar.classList.add("collapsed");
-  npCollapse.textContent = "+";
+  npCollapse.innerHTML = ICON_PLUS_SVG;
 }
 npCollapse.addEventListener("click", () => {
   nowBar.classList.toggle("collapsed");
   const isC = nowBar.classList.contains("collapsed");
   localStorage.setItem("cy_np_collapsed", isC ? "1" : "0");
-  npCollapse.textContent = isC ? "+" : "–";
+  npCollapse.innerHTML = isC ? ICON_PLUS_SVG : ICON_MINUS_SVG;
   playPop();
 });
 
@@ -910,14 +915,23 @@ function playPop() {
 const soundBtn = document.getElementById("soundBtn");
 const mSoundBtn = document.getElementById("mSoundBtn");
 
+const ICON_VOL_ON = '<svg class="uiIco" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+const ICON_VOL_OFF = '<svg class="uiIco" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+function renderSoundButtons(enabled) {
+  if (soundBtn) soundBtn.innerHTML = enabled ? `${ICON_VOL_ON}<span>sound on</span>` : `${ICON_VOL_OFF}<span>muted</span>`;
+  if (mSoundBtn) mSoundBtn.innerHTML = enabled ? ICON_VOL_ON : ICON_VOL_OFF;
+}
+
 function setSoundState(enabled) {
   soundEnabled = enabled;
   localStorage.setItem("cy_sound", enabled ? "1" : "0");
-  if (soundBtn) soundBtn.textContent = enabled ? "🔊 sound on" : "🔇 muted";
-  if (mSoundBtn) mSoundBtn.textContent = enabled ? "🔊" : "🔇";
+  renderSoundButtons(enabled);
   showToast(enabled ? "sound enabled ♫" : "sound muted");
   if (enabled) playChord();
 }
+
+renderSoundButtons(soundEnabled);
 setSoundState(soundEnabled);
 
 soundBtn?.addEventListener("click", () => setSoundState(!soundEnabled));
