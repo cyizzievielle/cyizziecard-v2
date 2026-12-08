@@ -6825,3 +6825,300 @@ body.is-playing .nowInner {
     filter: none !important;
   }
 }
+
+/* ==========================================================================
+   Cinematic Editorial Layer: Opening Veil, 35mm Grain/Vignette, Strong Type,
+   Obsidian Glass Depth & Chapter Rail
+   ========================================================================== */
+
+/* 1. Cinematic Opening Veil (.cineIntro) */
+.cineIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #131318 0%, #050507 78%);
+  transition:
+    opacity .75s cubic-bezier(.76, 0, .24, 1),
+    transform .85s cubic-bezier(.76, 0, .24, 1),
+    filter .75s ease;
+  cursor: pointer;
+}
+
+.cineIntro.is-leaving {
+  opacity: 0;
+  transform: translateY(-28px) scale(1.03);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.cineIntro.is-gone {
+  display: none;
+}
+
+.cineIntroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.cineIntroMark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(42px, 8vw, 72px);
+  letter-spacing: -.01em;
+  line-height: 1;
+  color: rgba(255, 255, 255, .96);
+  text-shadow: 0 0 36px rgba(255, 255, 255, .20);
+  animation: cineMarkIn .65s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.cineIntroRule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  animation: cineRuleGrow .7s cubic-bezier(.22, 1, .36, 1) .12s forwards;
+}
+
+.cineIntroSub {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .52);
+  animation: cineSubIn .65s ease .18s both;
+}
+
+@keyframes cineMarkIn {
+  0%   { opacity: 0; transform: translateY(14px); filter: blur(8px); letter-spacing: .06em; }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); letter-spacing: -.01em; }
+}
+
+@keyframes cineRuleGrow {
+  0%   { width: 0; opacity: 0; }
+  100% { width: min(220px, 52vw); opacity: 1; }
+}
+
+@keyframes cineSubIn {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. 35mm Film Grain & Soft Cinema Vignette (.filmOverlay) */
+.filmOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 56%,
+    rgba(0, 0, 0, .34) 100%
+  );
+}
+
+.filmOverlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .038;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+body.theme-kidcore .filmOverlay {
+  background: radial-gradient(ellipse at 50% 45%, transparent 68%, rgba(45, 38, 56, .06) 100%);
+}
+body.theme-kidcore .filmOverlay::after {
+  opacity: .018;
+}
+
+/* 3. Strong Editorial Typography & Metallic Silver Shimmer */
+.hero-title {
+  font-size: clamp(32px, 5.2vw, 54px) !important;
+  letter-spacing: -.028em !important;
+  line-height: 1.06 !important;
+}
+
+.hero-title .heroIntro {
+  font-weight: 400;
+  opacity: .84;
+}
+
+.hero-title .grad {
+  background-size: 220% auto !important;
+  animation: metallicFlow 7.5s linear infinite;
+}
+
+@keyframes metallicFlow {
+  0%   { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.aboutQuoteText {
+  font-size: clamp(19px, 2.3vw, 25px) !important;
+  line-height: 1.48 !important;
+  letter-spacing: -.005em;
+}
+
+.sectionDivider {
+  gap: 14px;
+}
+
+.sectionIdx {
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  opacity: .68;
+}
+
+.sectionLine {
+  transform-origin: left center;
+  transform: scaleX(.35);
+  opacity: .35;
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .8s ease;
+}
+
+.sectionDivider.revealVisible .sectionLine {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 4. Smoked Obsidian Glass Rim & Cursor Specular Highlight */
+body.theme-monochrome .card,
+body.theme-monochrome .mini {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    0 20px 56px rgba(0, 0, 0, .44);
+  transition:
+    transform .36s cubic-bezier(.22, 1, .36, 1),
+    border-color .32s ease,
+    box-shadow .36s ease,
+    background-color .32s ease;
+}
+
+body.theme-monochrome .card:hover,
+body.theme-monochrome .mini:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .17),
+    0 26px 68px rgba(0, 0, 0, .56);
+}
+
+.hero {
+  will-change: transform, opacity;
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+/* Scrolled Header Refinement */
+header {
+  transition:
+    background-color .32s ease,
+    border-color .32s ease,
+    box-shadow .32s ease,
+    backdrop-filter .32s ease;
+}
+
+header.is-scrolled {
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+}
+
+/* 5. Floating Editorial Chapter Rail (Desktop Right Margin) */
+.chapterRail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+@media (min-width: 1180px) {
+  .chapterRail {
+    display: flex;
+  }
+}
+
+.chapterRail .railDot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  text-decoration: none;
+  padding: 4px;
+}
+
+.chapterRail .railDot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+  transition:
+    height .32s cubic-bezier(.22, 1, .36, 1),
+    background-color .28s ease,
+    box-shadow .28s ease;
+}
+
+.chapterRail .railDot:hover::after {
+  background: rgba(255, 255, 255, .75);
+}
+
+.chapterRail .railDot.active::after {
+  height: 22px;
+  background: var(--accent, #ffffff);
+  box-shadow: 0 0 12px var(--glow-1, rgba(255, 255, 255, .45));
+}
+
+.chapterRail .railLabel {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted, rgba(255, 255, 255, .62));
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity .24s ease, transform .24s ease, color .24s ease;
+  white-space: nowrap;
+}
+
+.chapterRail .railDot:hover .railLabel,
+.chapterRail .railDot.active .railLabel {
+  opacity: .85;
+  transform: translateX(0);
+}
+
+.chapterRail .railDot.active .railLabel {
+  color: var(--text, #ffffff);
+}
+
+body.theme-kidcore .chapterRail .railDot::after {
+  background: rgba(45, 38, 56, .25);
+}
+
+body.theme-kidcore .chapterRail .railDot.active::after {
+  background: #ff4d6d;
+}
+
+/* Reduced Motion Safeguard for Cinematic Layer */
+@media (prefers-reduced-motion: reduce) {
+  .cineIntro {
+    display: none !important;
+  }
+  .hero-title .grad {
+    animation: none !important;
+  }
+}

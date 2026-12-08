@@ -2141,4 +2141,82 @@ bgAudio?.addEventListener("play", syncPlayingVisuals);
 bgAudio?.addEventListener("pause", syncPlayingVisuals);
 bgAudio?.addEventListener("ended", syncPlayingVisuals);
 
+// ===== CINEMATIC OPENING VEIL DISMISSAL =====
+const cineIntro = document.getElementById("cineIntro");
+function dismissCineIntro() {
+  if (!cineIntro || cineIntro.classList.contains("is-leaving")) return;
+  cineIntro.classList.add("is-leaving");
+  setTimeout(() => cineIntro.classList.add("is-gone"), 820);
+}
+
+if (cineIntro) {
+  if (prefersReducedMotion) {
+    cineIntro.classList.add("is-gone");
+  } else {
+    cineIntro.addEventListener("click", dismissCineIntro, { once: true });
+    window.addEventListener("load", () => {
+      setTimeout(dismissCineIntro, 760);
+    }, { once: true });
+    // Safety fallback in case load already fired
+    setTimeout(dismissCineIntro, 1350);
+  }
+}
+
+// ===== SCROLL DEPTH PARALLAX, HEADER GLASS REFINEMENT & CHAPTER RAIL SYNC =====
+const siteHeader = document.querySelector("header");
+const heroSection = document.querySelector(".hero");
+const railDots = Array.from(document.querySelectorAll(".chapterRail .railDot"));
+const chapterSections = ["top", "aboutCard", "social", "extras", "music"]
+  .map((id) => ({ id, el: document.getElementById(id) }))
+  .filter((item) => item.el);
+
+let scrollRafPending = false;
+function updateScrollChoreography() {
+  scrollRafPending = false;
+  const y = window.scrollY || window.pageYOffset || 0;
+
+  if (siteHeader) {
+    siteHeader.classList.toggle("is-scrolled", y > 24);
+  }
+
+  if (heroSection && !prefersReducedMotion) {
+    const clamped = Math.min(y, 520);
+    const shift = (clamped * 0.06).toFixed(1);
+    const fade = Math.max(0.72, 1 - clamped / 1600).toFixed(3);
+    heroSection.style.transform = y > 2 ? `translate3d(0, ${shift}px, 0)` : "";
+    heroSection.style.opacity = y > 2 ? fade : "";
+  }
+
+  if (railDots.length && chapterSections.length) {
+    const anchor = window.innerHeight * 0.34;
+    let activeId = chapterSections[0].id;
+    for (const s of chapterSections) {
+      const top = s.el.getBoundingClientRect().top;
+      if (top <= anchor) activeId = s.id;
+    }
+    railDots.forEach((dot) => {
+      dot.classList.toggle("active", dot.dataset.rail === activeId);
+    });
+  }
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollRafPending) {
+    scrollRafPending = true;
+    requestAnimationFrame(updateScrollChoreography);
+  }
+}, { passive: true });
+updateScrollChoreography();
+
+// Extend subtle cursor spotlight to hero & music gallery cards
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".hero, #music").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  });
+}
+
 })();
