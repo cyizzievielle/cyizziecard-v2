@@ -7232,3 +7232,8 @@ body.theme-kidcore .mobileChapterPill {
     );
   }
 }
+
+/* Safety guard if stale local editor buffer re-injects removed 3D card */
+#celestial3dCard {
+  display: none !important;
+}
