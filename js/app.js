@@ -2162,18 +2162,29 @@ if (cineIntro) {
   }
 }
 
-// ===== SCROLL DEPTH PARALLAX, HEADER GLASS REFINEMENT & CHAPTER RAIL SYNC =====
+// ===== SCROLL DEPTH PARALLAX, HEADER GLASS REFINEMENT & CHAPTER RAIL / MOBILE PILL SYNC =====
 const siteHeader = document.querySelector("header");
 const heroSection = document.querySelector(".hero");
 const railDots = Array.from(document.querySelectorAll(".chapterRail .railDot"));
+const mobileChapterPill = document.getElementById("mobileChapterPill");
+const mobileChapterText = document.getElementById("mobileChapterText");
+const chapterLabels = {
+  top: "01 / home",
+  aboutCard: "02 / about",
+  social: "03 / social",
+  extras: "04 / extras",
+  music: "05 / music"
+};
 const chapterSections = ["top", "aboutCard", "social", "extras", "music"]
   .map((id) => ({ id, el: document.getElementById(id) }))
   .filter((item) => item.el);
 
+let currentChapterId = "top";
 let scrollRafPending = false;
 function updateScrollChoreography() {
   scrollRafPending = false;
   const y = window.scrollY || window.pageYOffset || 0;
+  const isMobileViewport = window.innerWidth <= 720;
 
   if (siteHeader) {
     siteHeader.classList.toggle("is-scrolled", y > 24);
@@ -2181,24 +2192,44 @@ function updateScrollChoreography() {
 
   if (heroSection && !prefersReducedMotion) {
     const clamped = Math.min(y, 520);
-    const shift = (clamped * 0.06).toFixed(1);
-    const fade = Math.max(0.72, 1 - clamped / 1600).toFixed(3);
+    const factor = isMobileViewport ? 0.032 : 0.06;
+    const shift = (clamped * factor).toFixed(1);
+    const fade = Math.max(0.76, 1 - clamped / 1700).toFixed(3);
     heroSection.style.transform = y > 2 ? `translate3d(0, ${shift}px, 0)` : "";
     heroSection.style.opacity = y > 2 ? fade : "";
   }
 
-  if (railDots.length && chapterSections.length) {
+  if (chapterSections.length) {
     const anchor = window.innerHeight * 0.34;
     let activeId = chapterSections[0].id;
     for (const s of chapterSections) {
       const top = s.el.getBoundingClientRect().top;
       if (top <= anchor) activeId = s.id;
     }
+    currentChapterId = activeId;
+
     railDots.forEach((dot) => {
       dot.classList.toggle("active", dot.dataset.rail === activeId);
     });
+
+    if (mobileChapterPill) {
+      mobileChapterPill.classList.toggle("is-visible", y > 180);
+      if (mobileChapterText && chapterLabels[activeId]) {
+        mobileChapterText.textContent = chapterLabels[activeId];
+      }
+    }
   }
 }
+
+mobileChapterPill?.addEventListener("click", () => {
+  const idx = chapterSections.findIndex((s) => s.id === currentChapterId);
+  const next = chapterSections[(idx + 1) % chapterSections.length];
+  if (next?.el) {
+    if (next.id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    else next.el.scrollIntoView({ behavior: "smooth" });
+    playChime(659.25, 0.22, 0.03);
+  }
+});
 
 window.addEventListener("scroll", () => {
   if (!scrollRafPending) {
@@ -2208,7 +2239,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 updateScrollChoreography();
 
-// Extend subtle cursor spotlight to hero & music gallery cards
+// Extend subtle cursor spotlight to hero & music gallery cards (desktop)
 if (window.matchMedia("(pointer: fine)").matches) {
   document.querySelectorAll(".hero, #music").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
@@ -2217,6 +2248,19 @@ if (window.matchMedia("(pointer: fine)").matches) {
       el.style.setProperty("--my", `${e.clientY - r.top}px`);
     }, { passive: true });
   });
+}
+
+// Mobile touch specular glow feedback on cards
+if (window.matchMedia("(pointer: coarse)").matches && !prefersReducedMotion) {
+  document.addEventListener("pointerdown", (e) => {
+    const card = e.target.closest(".hero, .mini, .app, #music");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    card.classList.add("is-touch-lit");
+    setTimeout(() => card.classList.remove("is-touch-lit"), 420);
+  }, { passive: true });
 }
 
 })();
