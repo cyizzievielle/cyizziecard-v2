@@ -7291,54 +7291,79 @@ body.theme-kidcore .mobileChapterPill {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 
-.relicLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-  margin-top: 12px;
-}
-
-.relicIllusCol {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.illusFrame {
+/* Unified Seamless 3D + Animated Illustration Stage */
+.relicStage {
   position: relative;
+  margin-top: 12px;
+  height: 248px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, .08);
-  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .045), rgba(0, 0, 0, .18));
-  padding: 8px 10px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, .06) 0%, rgba(0, 0, 0, .28) 74%);
+  perspective: 860px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
   overflow: hidden;
   color: var(--accent, #ffffff);
 }
 
+.relicStage.is-dragging {
+  cursor: grabbing;
+  border-color: rgba(255, 255, 255, .24);
+}
+
 .nocturneIllus {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.relicHud {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.relicHud .relicResetBtn {
+  pointer-events: auto;
+}
+
+.relicHud .relicDragHint {
+  position: static;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .36);
 }
 
 /* Living Vector Illustration Keyframes */
-.illusMoon {
-  transform-origin: 130px 64px;
-  animation: illusMoonFloat 5.6s ease-in-out infinite;
-}
-
 .illusOrbit {
-  transform-origin: 130px 76px;
+  transform-origin: 320px 120px;
   animation: illusOrbitPulse 8s ease-in-out infinite;
 }
 
 .illusCloudA {
-  animation: illusDriftA 9s ease-in-out infinite alternate;
+  animation: illusDriftA 10s ease-in-out infinite alternate;
 }
 
 .illusCloudB {
-  animation: illusDriftB 11s ease-in-out infinite alternate;
+  animation: illusDriftB 12s ease-in-out infinite alternate;
 }
 
 .illusStar {
@@ -7351,81 +7376,60 @@ body.theme-kidcore .mobileChapterPill {
 .illusStar.s4 { animation-delay: 2.1s; animation-duration: 4.1s; }
 
 .illusWave {
-  stroke-dasharray: 280;
-  stroke-dashoffset: 0;
-  animation: illusWaveFlow 5.2s ease-in-out infinite alternate;
+  animation: illusWaveFlow 5.4s ease-in-out infinite alternate;
 }
 
 .illusWave2 {
-  animation-duration: 6.4s;
+  animation-duration: 6.6s;
   animation-direction: alternate-reverse;
 }
 
 body.is-playing .illusWave {
-  animation-duration: 2.6s;
-}
-
-@keyframes illusMoonFloat {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50%      { transform: translateY(-5px) rotate(3deg); }
+  animation-duration: 2.8s;
 }
 
 @keyframes illusOrbitPulse {
-  0%, 100% { opacity: .75; }
+  0%, 100% { opacity: .65; }
   50%      { opacity: 1; }
 }
 
 @keyframes illusDriftA {
-  0%   { transform: translateX(-6px); }
-  100% { transform: translateX(10px); }
+  0%   { transform: translateX(-8px); }
+  100% { transform: translateX(12px); }
 }
 
 @keyframes illusDriftB {
-  0%   { transform: translateX(6px); }
-  100% { transform: translateX(-10px); }
+  0%   { transform: translateX(8px); }
+  100% { transform: translateX(-12px); }
 }
 
 @keyframes illusTwinkle {
-  0%, 100% { transform: scale(.78); opacity: .45; }
+  0%, 100% { transform: scale(.78); opacity: .40; }
   50%      { transform: scale(1.22); opacity: 1; }
 }
 
 @keyframes illusWaveFlow {
-  0%   { transform: translateX(-8px); opacity: .55; }
-  100% { transform: translateX(8px); opacity: 1; }
-}
-
-.relicCaption {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--muted, rgba(255, 255, 255, .64));
-}
-
-.relicTelemetry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 4px;
+  0%   { transform: translateX(-10px); opacity: .50; }
+  100% { transform: translateX(10px); opacity: 1; }
 }
 
 .relicCoords {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--muted, rgba(255, 255, 255, .52));
+  color: var(--muted, rgba(255, 255, 255, .48));
 }
 
 .relicResetBtn {
   appearance: none;
   border: 1px solid rgba(255, 255, 255, .14);
-  background: rgba(255, 255, 255, .04);
-  color: var(--text, rgba(255, 255, 255, .84));
+  background: rgba(12, 12, 16, .55);
+  backdrop-filter: blur(8px);
+  color: var(--text, rgba(255, 255, 255, .82));
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 9.5px;
-  letter-spacing: .10em;
+  font-size: 9px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
@@ -7434,40 +7438,17 @@ body.is-playing .illusWave {
 }
 
 .relicResetBtn:hover {
-  background: rgba(255, 255, 255, .12);
-  border-color: rgba(255, 255, 255, .32);
-}
-
-/* Interactive 3D Viewport */
-.relicStage {
-  position: relative;
-  height: 236px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, .09);
-  background:
-    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, .065) 0%, rgba(0, 0, 0, .28) 72%);
-  perspective: 820px;
-  display: grid;
-  place-items: center;
-  cursor: grab;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-  overflow: hidden;
-}
-
-.relicStage.is-dragging {
-  cursor: grabbing;
-  border-color: rgba(255, 255, 255, .24);
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .34);
 }
 
 .relicGlow {
   position: absolute;
-  width: 170px;
-  height: 170px;
+  width: 190px;
+  height: 190px;
   border-radius: 999px;
-  background: radial-gradient(circle, var(--glow-1, rgba(255, 255, 255, .18)) 0%, transparent 72%);
-  filter: blur(22px);
+  background: radial-gradient(circle, var(--glow-1, rgba(255, 255, 255, .16)) 0%, transparent 72%);
+  filter: blur(24px);
   pointer-events: none;
   transition: transform .4s ease, opacity .4s ease;
 }
@@ -7479,18 +7460,6 @@ body.is-playing .relicGlow {
 @keyframes relicGlowPulse {
   0%, 100% { transform: scale(.95); opacity: .7; }
   50%      { transform: scale(1.18); opacity: 1; }
-}
-
-.relicDragHint {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 9px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, .38);
-  pointer-events: none;
 }
 
 .relicPivot {
@@ -7700,14 +7669,14 @@ body.theme-kidcore .r3dAstro .aRing {
 }
 
 @media (max-width: 720px) {
-  .relicLayout {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .relicStage {
+    height: 218px;
   }
 
-  .relicStage {
-    height: 208px;
-    order: -1;
+  .relicHud {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
   }
 
   .relicPivot {

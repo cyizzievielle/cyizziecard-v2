@@ -344,90 +344,76 @@
             </div>
           </div>
 
-          <div class="relicLayout">
-            <!-- Animated Nocturnal Vector Illustration -->
-            <div class="relicIllusCol">
-              <div class="illusFrame" aria-hidden="true">
-                <svg class="nocturneIllus" viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="moonGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="currentColor" stop-opacity="0.95"/>
-                      <stop offset="100%" stop-color="currentColor" stop-opacity="0.25"/>
-                    </linearGradient>
-                    <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
-                      <stop offset="50%" stop-color="currentColor" stop-opacity="0.55"/>
-                      <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- Orbital arc -->
-                  <ellipse class="illusOrbit" cx="130" cy="76" rx="108" ry="38" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 5" />
-                  <!-- Drifting clouds -->
-                  <path class="illusCloudA" d="M22 96 C32 86, 48 86, 56 94 C64 90, 76 92, 82 98" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.3" stroke-linecap="round"/>
-                  <path class="illusCloudB" d="M178 46 C188 38, 204 38, 212 45 C220 42, 232 44, 238 50" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/>
-                  <!-- Crescent Moon -->
-                  <g class="illusMoon">
-                    <path d="M138 38 A26 26 0 1 0 156 84 A20 20 0 1 1 138 38 Z" fill="url(#moonGrad)" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
-                  </g>
-                  <!-- Twinkling 4-point stars -->
-                  <path class="illusStar s1" d="M62 34 L64 40 L70 42 L64 44 L62 50 L60 44 L54 42 L60 40 Z" fill="currentColor" fill-opacity="0.8"/>
-                  <path class="illusStar s2" d="M204 82 L205.5 86.5 L210 88 L205.5 89.5 L204 94 L202.5 89.5 L198 88 L202.5 86.5 Z" fill="currentColor" fill-opacity="0.65"/>
-                  <circle class="illusStar s3" cx="92" cy="54" r="1.6" fill="currentColor" fill-opacity="0.7"/>
-                  <circle class="illusStar s4" cx="174" cy="64" r="1.4" fill="currentColor" fill-opacity="0.55"/>
-                  <!-- Horizon / Soundwave silk ribbon -->
-                  <path class="illusWave" d="M16 124 Q 54 110, 92 124 T 168 124 T 244 124" stroke="url(#waveGrad)" stroke-width="1.5" stroke-linecap="round"/>
-                  <path class="illusWave illusWave2" d="M24 132 Q 62 122, 100 132 T 176 132 T 236 132" stroke="url(#waveGrad)" stroke-width="1" stroke-linecap="round"/>
-                </svg>
+          <!-- Unified Seamless 3D + Animated Illustration Stage -->
+          <div class="relicStage" id="relicStage" aria-label="Interactive 3D object. Drag to rotate.">
+            <div class="relicGlow" aria-hidden="true"></div>
+
+            <!-- Delicate Animated Nocturnal Line-Art Backdrop -->
+            <svg class="nocturneIllus" viewBox="0 0 640 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="currentColor" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <ellipse class="illusOrbit" cx="320" cy="120" rx="230" ry="68" stroke="currentColor" stroke-opacity="0.11" stroke-dasharray="3 6" />
+              <ellipse class="illusOrbit" cx="320" cy="120" rx="150" ry="44" stroke="currentColor" stroke-opacity="0.08" />
+              <path class="illusCloudA" d="M52 152 C70 138, 98 138, 114 148 C128 142, 148 145, 160 155" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+              <path class="illusCloudB" d="M482 78 C500 66, 528 66, 544 76 C558 70, 578 73, 590 82" stroke="currentColor" stroke-opacity="0.20" stroke-width="1.2" stroke-linecap="round"/>
+              <path class="illusStar s1" d="M124 62 L126 68 L132 70 L126 72 L124 78 L122 72 L116 70 L122 68 Z" fill="currentColor" fill-opacity="0.55"/>
+              <path class="illusStar s2" d="M524 142 L525.5 146.5 L530 148 L525.5 149.5 L524 154 L522.5 149.5 L518 148 L522.5 146.5 Z" fill="currentColor" fill-opacity="0.48"/>
+              <circle class="illusStar s3" cx="196" cy="96" r="1.5" fill="currentColor" fill-opacity="0.45"/>
+              <circle class="illusStar s4" cx="456" cy="94" r="1.5" fill="currentColor" fill-opacity="0.42"/>
+              <path class="illusWave" d="M40 198 Q 180 176, 320 198 T 600 198" stroke="url(#waveGrad)" stroke-width="1.2" stroke-linecap="round"/>
+              <path class="illusWave illusWave2" d="M70 208 Q 195 192, 320 208 T 570 208" stroke="url(#waveGrad)" stroke-width="0.9" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Interactive 3D Object -->
+            <div class="relicPivot mode-vinyl" id="relicPivot">
+              <!-- MODE 1: 3D VINYL -->
+              <div class="r3dVinyl">
+                <div class="vRing vRingOuter"></div>
+                <div class="vDisc vFront">
+                  <div class="vGrooves"></div>
+                  <div class="vLabel">
+                    <img src="assets/images/pp.jpg" alt="" />
+                    <span class="vHole"></span>
+                  </div>
+                </div>
+                <div class="vDisc vBack"></div>
+                <span class="vSat vSat1">✦</span>
+                <span class="vSat vSat2">·</span>
               </div>
-              <p class="relicCaption">drag or flick the 3D object to orbit in space — reacts softly with music &amp; theme.</p>
-              <div class="relicTelemetry">
-                <span class="relicCoords" id="relicCoords">X 14° • Y 0°</span>
-                <button class="relicResetBtn" id="relicResetBtn" type="button">reset view</button>
+
+              <!-- MODE 2: 3D ASTROLABE / CRESCENT -->
+              <div class="r3dAstro">
+                <div class="aRing aRing1"></div>
+                <div class="aRing aRing2"></div>
+                <div class="aRing aRing3"></div>
+                <div class="aCore">
+                  <svg viewBox="0 0 36 36" width="32" height="32" fill="currentColor" aria-hidden="true">
+                    <path d="M22.5 6.5A11.5 11.5 0 1 0 30 24.5a9 9 0 1 1-7.5-18Z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- MODE 3: 3D GLASS PRISM CUBE -->
+              <div class="r3dPrism">
+                <div class="pFace pFront"><span>c✦</span></div>
+                <div class="pFace pBack"><span>cas</span></div>
+                <div class="pFace pRight"><span>01</span></div>
+                <div class="pFace pLeft"><span>noir</span></div>
+                <div class="pFace pTop"><span>⟡</span></div>
+                <div class="pFace pBottom"><span>♪</span></div>
               </div>
             </div>
 
-            <!-- Interactive 3D Object Viewport -->
-            <div class="relicStage" id="relicStage" aria-label="Interactive 3D object. Drag to rotate.">
-              <div class="relicGlow" aria-hidden="true"></div>
-              <div class="relicPivot mode-vinyl" id="relicPivot">
-                <!-- MODE 1: 3D VINYL -->
-                <div class="r3dVinyl">
-                  <div class="vRing vRingOuter"></div>
-                  <div class="vDisc vFront">
-                    <div class="vGrooves"></div>
-                    <div class="vLabel">
-                      <img src="assets/images/pp.jpg" alt="" />
-                      <span class="vHole"></span>
-                    </div>
-                  </div>
-                  <div class="vDisc vBack"></div>
-                  <span class="vSat vSat1">✦</span>
-                  <span class="vSat vSat2">·</span>
-                </div>
-
-                <!-- MODE 2: 3D ASTROLABE / CRESCENT -->
-                <div class="r3dAstro">
-                  <div class="aRing aRing1"></div>
-                  <div class="aRing aRing2"></div>
-                  <div class="aRing aRing3"></div>
-                  <div class="aCore">
-                    <svg viewBox="0 0 36 36" width="32" height="32" fill="currentColor" aria-hidden="true">
-                      <path d="M22.5 6.5A11.5 11.5 0 1 0 30 24.5a9 9 0 1 1-7.5-18Z"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- MODE 3: 3D GLASS PRISM CUBE -->
-                <div class="r3dPrism">
-                  <div class="pFace pFront"><span>c✦</span></div>
-                  <div class="pFace pBack"><span>cas</span></div>
-                  <div class="pFace pRight"><span>01</span></div>
-                  <div class="pFace pLeft"><span>noir</span></div>
-                  <div class="pFace pTop"><span>⟡</span></div>
-                  <div class="pFace pBottom"><span>♪</span></div>
-                </div>
-              </div>
-              <span class="relicDragHint" aria-hidden="true">drag 360°</span>
+            <!-- Minimal Floating HUD Footer -->
+            <div class="relicHud">
+              <span class="relicCoords" id="relicCoords">X 16° • Y -22°</span>
+              <span class="relicDragHint">drag 360°</span>
+              <button class="relicResetBtn" id="relicResetBtn" type="button">reset</button>
             </div>
           </div>
         </div>
