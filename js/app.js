@@ -523,7 +523,7 @@ topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smoo
 
 // ===== NAV HIGHLIGHT (SYNC DESKTOP + MOBILE) =====
 const navAll = Array.from(document.querySelectorAll("[data-nav]"));
-const secIds = ["top", "social", "music", "extras"];
+const secIds = ["top", "aboutCard", "social", "extras", "music"];
 const secEls = secIds.map(id => document.getElementById(id)).filter(Boolean);
 
 function setActiveAll(id) {
@@ -1607,9 +1607,10 @@ const cmdActions = [
   { ico: "👾", label: "Theme: Pixel Mode", group: "theme", run: () => switchThemeWithRipple("pixel", null, cmdTrigger) },
   { ico: "🧸", label: "Theme: Kidcore", group: "theme", run: () => switchThemeWithRipple("kidcore", null, cmdTrigger) },
   { ico: "↑", label: "Jump to Top", group: "nav", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
+  { ico: "✦", label: "Jump to About", group: "nav", run: () => document.getElementById("aboutCard")?.scrollIntoView({ behavior: "smooth" }) },
   { ico: "🔗", label: "Jump to Social Links", group: "nav", run: () => document.getElementById("social")?.scrollIntoView({ behavior: "smooth" }) },
-  { ico: "♪", label: "Jump to Music Gallery", group: "nav", run: () => document.getElementById("music")?.scrollIntoView({ behavior: "smooth" }) },
-  { ico: "✎", label: "Jump to Guest Note", group: "nav", run: () => document.getElementById("extras")?.scrollIntoView({ behavior: "smooth" }) }
+  { ico: "✎", label: "Jump to Guest Note & Contact", group: "nav", run: () => document.getElementById("extras")?.scrollIntoView({ behavior: "smooth" }) },
+  { ico: "♪", label: "Jump to Music Gallery", group: "nav", run: () => document.getElementById("music")?.scrollIntoView({ behavior: "smooth" }) }
 ];
 
 let cmdFiltered = cmdActions;
