@@ -1372,12 +1372,71 @@ for (let i = 0; i < 38; i++) {
   particles.push(new AmbientParticle());
 }
 
-function animateParticles() {
+let shootingStars = [];
+let nextShootingStarAt = performance.now() + 2600;
+
+function spawnShootingStar() {
+  if (!canvas || document.body.classList.contains("theme-kidcore")) return;
+  const startX = Math.random() * canvas.width * 0.85 + canvas.width * 0.08;
+  const startY = Math.random() * canvas.height * 0.35;
+  const speed = 5.5 + Math.random() * 4.5;
+  const angle = Math.PI * (0.18 + Math.random() * 0.14);
+  shootingStars.push({
+    x: startX,
+    y: startY,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    len: 55 + Math.random() * 55,
+    life: 1.0,
+    decay: 0.018 + Math.random() * 0.012
+  });
+}
+
+function getShootingStarColor() {
+  if (document.body.classList.contains("theme-strawberry-matcha")) return "255, 173, 194";
+  if (document.body.classList.contains("theme-rainy-city")) return "125, 211, 252";
+  if (document.body.classList.contains("theme-pixel")) return "192, 132, 252";
+  return "255, 255, 255";
+}
+
+function animateParticles(now = performance.now()) {
   if (ctx && canvas) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let p of particles) {
       p.update();
       p.draw();
+    }
+
+    if (now > nextShootingStarAt && !document.hidden) {
+      spawnShootingStar();
+      nextShootingStarAt = now + 4200 + Math.random() * 4800;
+    }
+
+    const rgb = getShootingStarColor();
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const s = shootingStars[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= s.decay;
+      if (s.life <= 0) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+      const mag = Math.hypot(s.vx, s.vy) || 1;
+      const tailX = s.x - (s.vx / mag) * s.len;
+      const tailY = s.y - (s.vy / mag) * s.len;
+      const grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(${rgb}, ${(s.life * 0.78).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      ctx.restore();
     }
   }
   requestAnimationFrame(animateParticles);
@@ -1578,7 +1637,7 @@ if (window.matchMedia("(pointer: fine)").matches) {
 }
 
 // Staggered Scroll Reveal
-const revealTargets = document.querySelectorAll(".mini, .sectionDivider, #music");
+const revealTargets = document.querySelectorAll(".mini, .sectionDivider, #music, .app, .trackItem");
 if ("IntersectionObserver" in window) {
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -2009,5 +2068,77 @@ cmdActions.unshift(
   { ico: "🌧️", label: "Toggle Soft Midnight Rain", group: "audio", run: toggleAmbientRain },
   { ico: "✨", label: "Trigger Midnight Starfall", group: "secret", run: triggerMidnightStarfall }
 );
+
+// ===== TACTILE TAP/CLICK RIPPLE SHOCKWAVE (MOBILE + DESKTOP) =====
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!prefersReducedMotion) {
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(".btn, .app, .trackItem, .mBtn, .npBtn, .tag");
+    if (!target) return;
+    target.classList.add("rippleHost");
+    const r = target.getBoundingClientRect();
+    const size = Math.max(r.width, r.height) * 0.85;
+    const ripple = document.createElement("span");
+    ripple.className = "tapRipple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - r.left}px`;
+    ripple.style.top = `${e.clientY - r.top}px`;
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+  }, { passive: true });
+}
+
+// ===== INTERACTIVE BRAND LOGO & HERO SPARKLE SPIN-POP =====
+function bindSpinPop(el, chimeFreq) {
+  if (!el) return;
+  el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    el.classList.remove("is-spinning-pop");
+    void el.offsetWidth;
+    el.classList.add("is-spinning-pop");
+    const r = el.getBoundingClientRect();
+    addFairyDust(r.left + r.width / 2, r.top + r.height / 2, 0, -0.35, true, 16);
+    playChime(chimeFreq, 0.36, 0.045);
+    setTimeout(() => el.classList.remove("is-spinning-pop"), 650);
+  });
+}
+bindSpinPop(document.querySelector(".heroSparkle"), 880);
+bindSpinPop(document.querySelector(".brandLogo"), 659.25);
+
+// ===== AUDIO-REACTIVE BODY STATE & FLOATING VINYL NOTES =====
+let noteTimer = null;
+const noteGlyphs = ["♪", "♫", "✦", "·"];
+
+function spawnFloatingVinylNote() {
+  if (prefersReducedMotion || document.hidden || !isPlaying) return;
+  const disc = document.querySelector(".nowInner .disc");
+  if (!disc) return;
+  const r = disc.getBoundingClientRect();
+  if (r.width === 0) return;
+  const el = document.createElement("span");
+  el.className = "floatingNote";
+  el.textContent = noteGlyphs[Math.floor(Math.random() * noteGlyphs.length)];
+  el.style.left = `${r.left + r.width * (0.25 + Math.random() * 0.5)}px`;
+  el.style.top = `${r.top + 4}px`;
+  el.style.setProperty("--nx", `${(Math.random() - 0.5) * 34}px`);
+  el.style.setProperty("--nrot", `${(Math.random() - 0.5) * 32}deg`);
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2250);
+}
+
+function syncPlayingVisuals() {
+  document.body.classList.toggle("is-playing", !!isPlaying);
+  if (isPlaying && !noteTimer && !prefersReducedMotion) {
+    noteTimer = setInterval(spawnFloatingVinylNote, 1750);
+  } else if (!isPlaying && noteTimer) {
+    clearInterval(noteTimer);
+    noteTimer = null;
+  }
+}
+
+bgAudio?.addEventListener("play", syncPlayingVisuals);
+bgAudio?.addEventListener("pause", syncPlayingVisuals);
+bgAudio?.addEventListener("ended", syncPlayingVisuals);
 
 })();

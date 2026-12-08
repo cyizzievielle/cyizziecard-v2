@@ -6483,3 +6483,345 @@ body.theme-monochrome #npNext {
   align-items: center;
   justify-content: center;
 }
+
+/* ==========================================================================
+   Enhanced Motion Choreography, Orbs, Shimmer, Ripple & Audio-Reactive Pulse
+   ========================================================================== */
+
+/* 1. Drifting Atmospheric Nebula Orbs (GPU-composited 60fps) */
+.ambientOrbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambientOrbs .orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(78px);
+  opacity: .34;
+  will-change: transform;
+}
+
+.ambientOrbs .orbA {
+  width: min(56vw, 460px);
+  height: min(56vw, 460px);
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .14) 0%, transparent 72%);
+  animation: orbFloatA 18s ease-in-out infinite alternate;
+}
+
+.ambientOrbs .orbB {
+  width: min(60vw, 520px);
+  height: min(60vw, 520px);
+  bottom: -14%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(190, 190, 210, .12) 0%, transparent 72%);
+  animation: orbFloatB 22s ease-in-out infinite alternate;
+}
+
+body.theme-strawberry-matcha .ambientOrbs .orbA {
+  background: radial-gradient(circle, rgba(255, 117, 151, .24) 0%, transparent 72%);
+}
+body.theme-strawberry-matcha .ambientOrbs .orbB {
+  background: radial-gradient(circle, rgba(136, 194, 120, .22) 0%, transparent 72%);
+}
+
+body.theme-rainy-city .ambientOrbs .orbA {
+  background: radial-gradient(circle, rgba(56, 189, 248, .22) 0%, transparent 72%);
+}
+body.theme-rainy-city .ambientOrbs .orbB {
+  background: radial-gradient(circle, rgba(129, 140, 248, .20) 0%, transparent 72%);
+}
+
+body.theme-pixel .ambientOrbs .orbA {
+  background: radial-gradient(circle, rgba(125, 211, 252, .16) 0%, transparent 72%);
+}
+body.theme-pixel .ambientOrbs .orbB {
+  background: radial-gradient(circle, rgba(192, 132, 252, .16) 0%, transparent 72%);
+}
+
+body.theme-kidcore .ambientOrbs .orbA {
+  background: radial-gradient(circle, rgba(255, 209, 102, .24) 0%, transparent 72%);
+  opacity: .42;
+}
+body.theme-kidcore .ambientOrbs .orbB {
+  background: radial-gradient(circle, rgba(255, 107, 139, .20) 0%, transparent 72%);
+  opacity: .38;
+}
+
+@keyframes orbFloatA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+  100% { transform: translate3d(3vw, 14vh, 0) scale(0.95); }
+}
+
+@keyframes orbFloatB {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-9vw, -8vh, 0) scale(1.1); }
+  100% { transform: translate3d(-4vw, -14vh, 0) scale(0.96); }
+}
+
+/* 2. Cinematic Staggered Hero Entrance Choreography */
+@keyframes heroGlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero .topline     { animation: heroGlideIn .65s cubic-bezier(.22, 1, .36, 1) .04s both; }
+.hero .pp          { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .10s both; }
+.hero .hero-title  { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .16s both; }
+.hero .sub         { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .23s both; }
+.hero .statusline  { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .30s both; }
+.hero .actions     { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .37s both; }
+.hero .heroMeta    { animation: heroGlideIn .75s cubic-bezier(.22, 1, .36, 1) .44s both; }
+
+/* 3. Breathing Orbital Halo Ring around Avatar (.pp) */
+.pp {
+  position: relative;
+}
+
+.pp::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, .55) 65deg,
+    transparent 130deg,
+    rgba(255, 255, 255, .28) 235deg,
+    transparent 310deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .55;
+  pointer-events: none;
+  animation: orbitHalo 9s linear infinite;
+  transition: opacity .35s ease;
+}
+
+body.is-playing .pp::before {
+  opacity: .92;
+  animation-duration: 4.5s;
+}
+
+body.theme-strawberry-matcha .pp::before {
+  background: conic-gradient(from 0deg, transparent, #ff7597 80deg, transparent 160deg, #88c278 260deg, transparent);
+}
+
+body.theme-rainy-city .pp::before {
+  background: conic-gradient(from 0deg, transparent, #38bdf8 80deg, transparent 160deg, #818cf8 260deg, transparent);
+}
+
+@keyframes orbitHalo {
+  to { transform: rotate(360deg); }
+}
+
+/* 4. Interactive Hero Sparkle & Brand Logo Spring Spin */
+.heroSparkle {
+  display: inline-block;
+  cursor: pointer;
+  animation: sparkleFloat 3.6s ease-in-out infinite;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease;
+}
+
+.heroSparkle:hover {
+  transform: scale(1.25) rotate(22deg);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .65));
+}
+
+.brandLogo {
+  cursor: pointer;
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .3s ease;
+}
+
+.brandLogo:hover {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.is-spinning-pop {
+  animation: spinPop .62s cubic-bezier(.34, 1.56, .64, 1) !important;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .82; }
+  50%      { transform: translateY(-3px) scale(1.12); opacity: 1; }
+}
+
+@keyframes spinPop {
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.32) rotate(210deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* 5. Shimmering Glass Sheen Sweep on Primary CTA & Featured CAS Tags */
+.btn.primary,
+.casSongTagFeatured {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.primary::after,
+.casSongTagFeatured::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -65%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, .32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: sheenSweep 5.5s ease-in-out infinite;
+}
+
+body.theme-monochrome .btn.primary::after {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(0, 0, 0, .14) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes sheenSweep {
+  0%, 70% { left: -65%; opacity: 0; }
+  75%     { opacity: 1; }
+  95%     { left: 135%; opacity: 1; }
+  100%    { left: 135%; opacity: 0; }
+}
+
+/* 6. Tactile Tap / Click Ripple Shockwave (Mobile + Desktop) */
+.rippleHost {
+  position: relative;
+  overflow: hidden;
+}
+
+.tapRipple {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .36) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: tapRippleAnim .58s cubic-bezier(.22, 1, .36, 1) forwards;
+  z-index: 4;
+}
+
+body.theme-kidcore .tapRipple {
+  background: radial-gradient(circle, rgba(255, 107, 139, .30) 0%, rgba(255, 107, 139, 0) 70%);
+}
+
+@keyframes tapRippleAnim {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .9; }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+
+.btn:active,
+.mBtn:active,
+.npBtn:active,
+.app:active,
+.trackItem:active {
+  transform: scale(0.965) !important;
+  transition-duration: .1s !important;
+}
+
+/* 7. Audio-Reactive Now Playing Dock Pulse & Floating Music Notes */
+body.is-playing .nowInner {
+  box-shadow:
+    0 16px 46px rgba(0, 0, 0, .58),
+    0 0 0 1px rgba(255, 255, 255, .18),
+    0 0 28px var(--glow-1, rgba(255, 255, 255, .10)) !important;
+  animation: dockBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes dockBreathe {
+  0%, 100% { border-color: rgba(255, 255, 255, .16); }
+  50%      { border-color: rgba(255, 255, 255, .32); }
+}
+
+.floatingNote {
+  position: fixed;
+  pointer-events: none;
+  z-index: 95;
+  font-size: 12px;
+  color: var(--text, rgba(255, 255, 255, .85));
+  text-shadow: 0 0 10px rgba(255, 255, 255, .45);
+  will-change: transform, opacity;
+  animation: noteDriftUp 2.2s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes noteDriftUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(.65) rotate(0deg);
+  }
+  18% {
+    opacity: .85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--nx, 14px), -54px, 0) scale(1.1) rotate(var(--nrot, 16deg));
+  }
+}
+
+/* 8. Upgraded Spring Scroll Reveal with Soft Blur-to-Crisp */
+.revealReady {
+  opacity: 0;
+  transform: translateY(20px) scale(0.975);
+  filter: blur(4px);
+  transition:
+    opacity .68s cubic-bezier(.22, 1, .36, 1),
+    transform .68s cubic-bezier(.22, 1, .36, 1),
+    filter .68s cubic-bezier(.22, 1, .36, 1);
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Reduced Motion Safeguard */
+@media (prefers-reduced-motion: reduce) {
+  .ambientOrbs .orb,
+  .pp::before,
+  .heroSparkle,
+  .btn.primary::after,
+  .casSongTagFeatured::after,
+  body.is-playing .nowInner {
+    animation: none !important;
+  }
+  .hero .topline,
+  .hero .pp,
+  .hero .hero-title,
+  .hero .sub,
+  .hero .statusline,
+  .hero .actions,
+  .hero .heroMeta,
+  .revealReady {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
