@@ -5673,3 +5673,107 @@ body.theme-kidcore .cmdTrigger {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   Fluid & Organic Polish (Desktop & Mobile — Soft, Tactile, Anti-Rigid)
+   ========================================================================== */
+@keyframes auraBreathe {
+  0%, 100% {
+    opacity: .72;
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-4px);
+  }
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .card {
+  border-color: rgba(255, 255, 255, .055);
+  border-radius: 26px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .hero::after {
+  animation: auraBreathe 9s ease-in-out infinite;
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .mini {
+  border-color: rgba(255, 255, 255, .05);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .026);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: transform .38s cubic-bezier(.22, 1.4, .36, 1), background .28s ease, border-color .28s ease, box-shadow .32s ease;
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .mini:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, .038);
+  border-color: rgba(255, 255, 255, .11);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .app {
+  border-color: rgba(255, 255, 255, .045);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .022);
+  transition: transform .32s cubic-bezier(.22, 1.4, .36, 1), background .24s ease, border-color .24s ease, box-shadow .28s ease;
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .app:hover {
+  transform: translateY(-2.5px) scale(1.01);
+  background: rgba(255, 255, 255, .055);
+  border-color: rgba(255, 255, 255, .14);
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .app:active,
+body:not(.theme-kidcore):not(.theme-pixel) .btn:active,
+body:not(.theme-kidcore):not(.theme-pixel) .casSongTag:active,
+body:not(.theme-kidcore):not(.theme-pixel) .comfortItem:active {
+  transform: scale(0.96) !important;
+}
+
+/* Soften inner sub-boxes so there is no rigid box-in-box feel */
+body:not(.theme-kidcore):not(.theme-pixel) .aboutQuoteBox,
+body:not(.theme-kidcore):not(.theme-pixel) .lyricCard,
+body:not(.theme-kidcore):not(.theme-pixel) .jarCardInner,
+body:not(.theme-kidcore):not(.theme-pixel) .sipWidget {
+  border-color: rgba(255, 255, 255, .05) !important;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .024);
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .tag,
+body:not(.theme-kidcore):not(.theme-pixel) .aboutMetaPill,
+body:not(.theme-kidcore):not(.theme-pixel) .comfortItem,
+body:not(.theme-kidcore):not(.theme-pixel) .casSongTag,
+body:not(.theme-kidcore):not(.theme-pixel) .status {
+  border-color: rgba(255, 255, 255, .055);
+  background: rgba(255, 255, 255, .035);
+  transition: transform .28s cubic-bezier(.22, 1.4, .36, 1), background .22s ease, border-color .22s ease;
+}
+
+body:not(.theme-kidcore):not(.theme-pixel) .btn {
+  transition: transform .28s cubic-bezier(.22, 1.4, .36, 1), background .22s ease, border-color .22s ease, box-shadow .24s ease;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding-left: max(12px, env(safe-area-inset-left, 12px)) !important;
+    padding-right: max(12px, env(safe-area-inset-right, 12px)) !important;
+  }
+
+  .hero {
+    padding: 18px 16px 20px !important;
+    border-radius: 24px !important;
+  }
+
+  .content {
+    gap: 14px !important;
+  }
+
+  body:not(.theme-kidcore):not(.theme-pixel) .mini {
+    padding: 16px !important;
+    border-radius: 22px !important;
+  }
+}
