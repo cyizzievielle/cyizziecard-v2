@@ -6500,8 +6500,8 @@ body.theme-monochrome #npNext {
 .ambientOrbs .orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(78px);
-  opacity: .34;
+  filter: blur(48px);
+  opacity: .30;
   will-change: transform;
 }
 
@@ -6908,7 +6908,7 @@ body.is-playing .nowInner {
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* 2. 35mm Film Grain & Soft Cinema Vignette (.filmOverlay) */
+/* 2. Soft Cinema Vignette (.filmOverlay — lightweight GPU compositing) */
 .filmOverlay {
   position: fixed;
   inset: 0;
@@ -6917,25 +6917,12 @@ body.is-playing .nowInner {
   background: radial-gradient(
     ellipse at 50% 42%,
     transparent 56%,
-    rgba(0, 0, 0, .34) 100%
+    rgba(0, 0, 0, .32) 100%
   );
-}
-
-.filmOverlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .038;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
 }
 
 body.theme-kidcore .filmOverlay {
   background: radial-gradient(ellipse at 50% 45%, transparent 68%, rgba(45, 38, 56, .06) 100%);
-}
-body.theme-kidcore .filmOverlay::after {
-  opacity: .018;
 }
 
 /* 3. Strong Editorial Typography & Metallic Silver Shimmer */
@@ -7251,12 +7238,6 @@ body.theme-kidcore .mobileChapterPill {
    ========================================================================== */
 
 /* Spring-damped hover & interactive lift */
-.mini,
-.app,
-.trackItem {
-  will-change: transform;
-}
-
 .app {
   transition:
     transform .42s cubic-bezier(.34, 1.56, .64, 1),

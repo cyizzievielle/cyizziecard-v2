@@ -2263,58 +2263,7 @@ if (window.matchMedia("(pointer: coarse)").matches && !prefersReducedMotion) {
   }, { passive: true });
 }
 
-// ===== FRAMER-MOTION / LENIS-STYLE INERTIA SMOOTH SCROLL (DESKTOP) =====
-if (window.matchMedia("(pointer: fine)").matches && !prefersReducedMotion) {
-  let smoothTarget = window.scrollY;
-  let smoothCurrent = window.scrollY;
-  let smoothRunning = false;
-
-  function stepSmoothScroll() {
-    const diff = smoothTarget - smoothCurrent;
-    if (Math.abs(diff) < 0.4) {
-      smoothCurrent = smoothTarget;
-      window.scrollTo(0, smoothCurrent);
-      smoothRunning = false;
-      return;
-    }
-    smoothCurrent += diff * 0.095;
-    window.scrollTo(0, smoothCurrent);
-    requestAnimationFrame(stepSmoothScroll);
-  }
-
-  window.addEventListener("wheel", (e) => {
-    if (e.ctrlKey || e.metaKey) return;
-    if (
-      cmdOverlay?.classList.contains("open") ||
-      zenOverlay?.classList.contains("open") ||
-      mDrawerEl?.classList.contains("open")
-    ) return;
-    const scrollable = e.target.closest(".themeMenu, .cmdList, .mSheet, textarea");
-    if (scrollable && scrollable.scrollHeight > scrollable.clientHeight) return;
-
-    e.preventDefault();
-    if (!smoothRunning) {
-      smoothCurrent = window.scrollY;
-      smoothTarget = window.scrollY;
-    }
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    smoothTarget = Math.min(maxScroll, Math.max(0, smoothTarget + e.deltaY * 1.05));
-    if (!smoothRunning) {
-      smoothRunning = true;
-      requestAnimationFrame(stepSmoothScroll);
-    }
-  }, { passive: false });
-
-  // Sync if user jumps via scrollbar or anchor click
-  window.addEventListener("scroll", () => {
-    if (!smoothRunning) {
-      smoothCurrent = window.scrollY;
-      smoothTarget = window.scrollY;
-    }
-  }, { passive: true });
-}
-
-// ===== INTERACTIVE 3D RELIC ENGINE (DRAG / FLICK INERTIA + AUTO-ORBIT) =====
+// ===== INTERACTIVE 3D RELIC ENGINE (DRAG / FLICK INERTIA + AUTO-ORBIT, VIEWPORT-GATED) =====
 const relicStage = document.getElementById("relicStage");
 const relicPivot = document.getElementById("relicPivot");
 const relicCoords = document.getElementById("relicCoords");
@@ -2330,6 +2279,8 @@ if (relicStage && relicPivot) {
   let lastPX = 0;
   let lastPY = 0;
   let targetReset = false;
+  let relicInView = true;
+  let relicRafId = null;
 
   function applyRelicTransform() {
     relicPivot.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
@@ -2338,6 +2289,10 @@ if (relicStage && relicPivot) {
       const ny = Math.round(((rotY % 360) + 540) % 360 - 180);
       relicCoords.textContent = `X ${nx}° • Y ${ny}°`;
     }
+  }
+
+  function startRelicLoop() {
+    if (!relicRafId) relicRafId = requestAnimationFrame(tickRelic3D);
   }
 
   relicStage.addEventListener("pointerdown", (e) => {
@@ -2349,6 +2304,7 @@ if (relicStage && relicPivot) {
     velY = 0;
     relicStage.classList.add("is-dragging");
     relicStage.setPointerCapture?.(e.pointerId);
+    startRelicLoop();
   });
 
   relicStage.addEventListener("pointermove", (e) => {
@@ -2384,12 +2340,12 @@ if (relicStage && relicPivot) {
       });
       relicPivot.classList.remove("mode-vinyl", "mode-crescent", "mode-prism");
       relicPivot.classList.add(`mode-${mode}`);
-      // Spring spin impulse on morph
       velY = 14;
       velX = 3.5;
       playChime(mode === "prism" ? 784 : mode === "crescent" ? 659.25 : 528, 0.28, 0.04);
       const r = relicStage.getBoundingClientRect();
       addFairyDust(r.left + r.width / 2, r.top + r.height / 2, 0, -0.3, true, 12);
+      startRelicLoop();
     });
   });
 
@@ -2398,9 +2354,12 @@ if (relicStage && relicPivot) {
     velX = 0;
     velY = 0;
     playChime(587.33, 0.22, 0.03);
+    startRelicLoop();
   });
 
   function tickRelic3D() {
+    relicRafId = null;
+    if (!relicInView && !dragging) return;
     if (!document.hidden) {
       if (targetReset) {
         rotX += (16 - rotX) * 0.12;
@@ -2423,10 +2382,21 @@ if (relicStage && relicPivot) {
         applyRelicTransform();
       }
     }
-    requestAnimationFrame(tickRelic3D);
+    if (relicInView || dragging || targetReset) {
+      relicRafId = requestAnimationFrame(tickRelic3D);
+    }
   }
+
+  if ("IntersectionObserver" in window) {
+    const relicObs = new IntersectionObserver((entries) => {
+      relicInView = entries[0]?.isIntersecting ?? true;
+      if (relicInView) startRelicLoop();
+    }, { rootMargin: "120px" });
+    relicObs.observe(relicStage);
+  }
+
   applyRelicTransform();
-  requestAnimationFrame(tickRelic3D);
+  startRelicLoop();
 }
 
 })();
