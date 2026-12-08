@@ -1740,4 +1740,54 @@ if (cursorAura && window.matchMedia("(pointer: fine)").matches) {
   }, { passive: true });
 }
 
+// ===== INTERACTIVE AUDIO SCRUBBER & LIVE TIMER =====
+const npTimeEl = document.getElementById("npTime");
+const npScrubber = document.getElementById("npScrubber");
+const npScrubFill = document.getElementById("npScrubFill");
+
+function fmtAudioTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function updateAudioScrubber() {
+  if (!bgAudio) return;
+  const cur = bgAudio.currentTime || 0;
+  const dur = bgAudio.duration || 0;
+  const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+  if (npScrubFill) npScrubFill.style.width = `${pct.toFixed(2)}%`;
+  if (npScrubber) npScrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
+  if (npTimeEl) npTimeEl.textContent = `${fmtAudioTime(cur)} / ${fmtAudioTime(dur)}`;
+}
+
+bgAudio?.addEventListener("timeupdate", updateAudioScrubber);
+bgAudio?.addEventListener("loadedmetadata", updateAudioScrubber);
+bgAudio?.addEventListener("durationchange", updateAudioScrubber);
+
+function seekAudioFromClientX(clientX) {
+  if (!bgAudio || !npScrubber || !isFinite(bgAudio.duration) || bgAudio.duration <= 0) return;
+  const r = npScrubber.getBoundingClientRect();
+  const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  bgAudio.currentTime = ratio * bgAudio.duration;
+  updateAudioScrubber();
+}
+
+npScrubber?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  seekAudioFromClientX(e.clientX);
+});
+
+npScrubber?.addEventListener("keydown", (e) => {
+  if (!bgAudio || !isFinite(bgAudio.duration)) return;
+  if (e.key === "ArrowRight") {
+    bgAudio.currentTime = Math.min(bgAudio.duration, bgAudio.currentTime + 5);
+    updateAudioScrubber();
+  } else if (e.key === "ArrowLeft") {
+    bgAudio.currentTime = Math.max(0, bgAudio.currentTime - 5);
+    updateAudioScrubber();
+  }
+});
+
 })();

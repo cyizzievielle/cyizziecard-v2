@@ -5886,3 +5886,169 @@ body:not(.theme-pixel):not(.theme-kidcore) .aboutQuoteText {
 .activeTrackCard {
   box-shadow: 0 24px 64px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
+
+/* ==========================================================================
+   Signature Senior Polish: Audio Dock Scrubber, Noir Desaturation, Specular Beams
+   ========================================================================== */
+
+/* Luminous Top-Edge Specular Hairline Beam (Linear/Vercel luxury sheen) */
+body:not(.theme-kidcore) .hero::before,
+body:not(.theme-kidcore) #music::before,
+body:not(.theme-kidcore) .nowInner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.nowInner {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 11px !important;
+}
+
+/* Smoothly hide dead eqBars when audio is paused */
+.now.paused .eqBars {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+  overflow: hidden;
+  transition: width .25s ease, opacity .25s ease;
+}
+
+.now:not(.paused) .eqBars {
+  opacity: 1;
+  transition: width .25s ease, opacity .25s ease;
+}
+
+.npRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.npTime {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, .48);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.npBtn.npPlayMain {
+  background: rgba(255, 255, 255, .92) !important;
+  color: #0b0b0e !important;
+  border-color: rgba(255, 255, 255, .95) !important;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, .18);
+}
+
+.npBtn.npPlayMain:hover {
+  background: #ffffff !important;
+  transform: scale(1.06) translateY(-1px);
+}
+
+body.theme-kidcore .npTime {
+  color: #5e5468;
+}
+
+body.theme-kidcore .npBtn.npPlayMain {
+  background: #ff4d6d !important;
+  color: #ffffff !important;
+  border-color: #2d2638 !important;
+}
+
+/* Interactive Audio Progress Scrubber along bottom of #nowBar */
+.npScrubber {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 1px;
+}
+
+.npScrubber::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .09);
+  transition: height .18s ease;
+}
+
+.npScrubber:hover::before {
+  height: 4px;
+}
+
+.npScrubFill {
+  position: relative;
+  height: 2.5px;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--grad-main, linear-gradient(90deg, #ffffff, #a1a1aa));
+  box-shadow: 0 0 8px var(--glow-1, rgba(255, 255, 255, .35));
+  transition: width .12s linear, height .18s ease;
+  z-index: 1;
+}
+
+.npScrubber:hover .npScrubFill {
+  height: 4px;
+}
+
+body.theme-kidcore .npScrubber::before {
+  background: rgba(45, 38, 56, .14);
+}
+
+@media (max-width: 620px) {
+  .npTime {
+    display: none;
+  }
+
+  .nowInner {
+    padding-bottom: 9px !important;
+  }
+
+  .npScrubber {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+/* True Film-Noir Desaturation on Emojis in CAS Monochrome Mode */
+body.theme-monochrome .headerIcoText,
+body.theme-monochrome .tag,
+body.theme-monochrome .aboutMetaPill,
+body.theme-monochrome .jarBottleBox,
+body.theme-monochrome .themeTriggerIcon,
+body.theme-monochrome .microBadge {
+  filter: grayscale(100%) contrast(105%);
+}
+
+/* Editorial Music Spotlight Title */
+body:not(.theme-pixel):not(.theme-kidcore) #activeTitle {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 28px !important;
+  line-height: 1.12 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Crisp Diagonal Glide for Social Card Arrows */
+.app:hover .arrow {
+  transform: translate(3px, -3px) !important;
+  opacity: 1 !important;
+}

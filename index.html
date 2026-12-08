@@ -873,10 +873,16 @@
           <div class="npSub" id="npSub">Cigarettes After Sex • 2015</div>
         </div>
       </div>
-      <div class="npBtns">
-        <button class="npBtn" id="npPlayBtn" type="button" aria-label="Play or Pause" title="Play / Pause">▶</button>
-        <button class="npBtn" id="npNext" type="button" title="Next track">⏭</button>
-        <button class="npBtn" id="npCollapse" type="button">–</button>
+      <div class="npRight">
+        <span class="npTime" id="npTime">0:00 / 0:00</span>
+        <div class="npBtns">
+          <button class="npBtn npPlayMain" id="npPlayBtn" type="button" aria-label="Play or Pause" title="Play / Pause">▶</button>
+          <button class="npBtn" id="npNext" type="button" title="Next track">⏭</button>
+          <button class="npBtn" id="npCollapse" type="button">–</button>
+        </div>
+      </div>
+      <div class="npScrubber" id="npScrubber" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div class="npScrubFill" id="npScrubFill"></div>
       </div>
     </div>
   </div>
