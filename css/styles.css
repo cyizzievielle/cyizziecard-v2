@@ -1228,399 +1228,350 @@ body.theme-kidcore .mCTA:hover {
   box-shadow: 4px 4px 0 #2d2638 !important;
 }
 
-/* 5. Pixel Theme (Lofi Retro 8-Bit Cyber-Night — Soft, Aesthetic, & Easy on the Eyes) */
+/* 5. Pixel Theme (Cozy 8-Bit Lofi Midnight — Clean, Crisp & Easy on Eyes) */
 body.theme-pixel {
-  --grad-main: linear-gradient(135deg, #7dd3fc 0%, #c084fc 50%, #6ee7b7 100%);
-  --glow-1: rgba(125, 211, 252, .18);
-  --glow-2: rgba(192, 132, 252, .15);
-  --glow-3: rgba(110, 231, 183, .12);
-  --bg0: #0a0e17;
-  --bg1: #0f1422;
-  --bg2: #141b2d;
-  --card: rgba(15, 20, 34, .75);
+  --grad-main: linear-gradient(135deg, #7dd3fc 0%, #c084fc 55%, #6ee7b7 100%);
+  --glow-1: rgba(125, 211, 252, .14);
+  --glow-2: rgba(192, 132, 252, .12);
+  --glow-3: rgba(110, 231, 183, .10);
+  --bg0: #0b101b;
+  --bg1: #101727;
+  --bg2: #151e33;
+  --card: rgba(17, 24, 39, .76);
   --line: rgba(125, 211, 252, .18);
   --pixel-cyan: #38bdf8;
   --pixel-soft-cyan: #7dd3fc;
   --pixel-lavender: #c084fc;
   --pixel-mint: #6ee7b7;
-  --pixel-border: rgba(125, 211, 252, .24);
-  --accent: #38bdf8;
-}
-
-/* Pixel typography: Keep clean readable system font for body & long texts, use Press Start 2P exclusively for retro headings & tags */
-body.theme-pixel {
+  --pixel-border: rgba(125, 211, 252, .20);
+  --accent: #7dd3fc;
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
-body.theme-pixel h1,
-body.theme-pixel h2,
-body.theme-pixel .hero-title,
-body.theme-pixel .brandText small,
-body.theme-pixel .topline .pill,
-body.theme-pixel .microBadge,
-body.theme-pixel #pixelWatermark {
-  font-family: 'Press Start 2P', monospace, sans-serif !important;
-}
-
+/* Balanced Pixel Typography: crisp readable body + retro Press Start 2P only on display accents */
 body.theme-pixel .hero-title {
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-  letter-spacing: .02em !important;
+  font-size: clamp(24px, 4.5vw, 36px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
 }
 
-@media (max-width: 520px) {
-  body.theme-pixel .hero-title {
-    font-size: 13px !important;
-  }
+body.theme-pixel .hero-title .grad {
+  font-family: 'Press Start 2P', monospace !important;
+  font-style: normal !important;
+  font-size: 0.68em !important;
+  letter-spacing: 0.02em !important;
+  vertical-align: baseline;
+  margin-left: 4px;
 }
 
-body.theme-pixel .brandText small {
-  font-size: 8px !important;
-  letter-spacing: .08em;
-}
-
-body.theme-pixel .topline .pill,
-body.theme-pixel .microBadge {
-  font-size: 8px !important;
+body.theme-pixel .brandName {
+  font-family: 'Press Start 2P', monospace !important;
+  font-style: normal !important;
+  font-size: 12px !important;
   letter-spacing: .04em;
 }
 
-/* Soft retro ambient grid (gentle on eyes, no screen vibration or flickering) */
+body.theme-pixel .brandText small,
+body.theme-pixel .microBadge,
+body.theme-pixel .topline .pill,
+body.theme-pixel .status,
+body.theme-pixel .sectionIdx,
+body.theme-pixel #pixelWatermark {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+body.theme-pixel #pixelWatermark {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 7.5px !important;
+  color: rgba(125, 211, 252, .35) !important;
+}
+
+/* Soft dotted pixel matrix background (no harsh scanlines) */
 body.theme-pixel::before {
-  background:
-    linear-gradient(rgba(125, 211, 252, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(192, 132, 252, .035) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: .65;
+  background-image: radial-gradient(rgba(125, 211, 252, .11) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: .55;
   mix-blend-mode: screen;
 }
 
-/* Clean retro card: soft 8px corners, calm cyber border */
+/* Clean Unified 12px Pixel-Soft Geometry */
+body.theme-pixel header {
+  border-radius: 14px !important;
+  border: 1px solid rgba(125, 211, 252, .18) !important;
+  background: rgba(12, 18, 30, .92) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(125, 211, 252, .08) !important;
+}
+
+body.theme-pixel nav.navDesk a {
+  border-radius: 8px !important;
+  color: rgba(226, 232, 240, .68) !important;
+}
+
+body.theme-pixel nav.navDesk a:hover {
+  color: #ffffff !important;
+  background: rgba(125, 211, 252, .10) !important;
+}
+
+body.theme-pixel nav.navDesk a.active {
+  color: #7dd3fc !important;
+  background: rgba(125, 211, 252, .14) !important;
+  border: 1px solid rgba(125, 211, 252, .25) !important;
+}
+
+body.theme-pixel .soundBtn,
+body.theme-pixel .cmdTrigger {
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .22) !important;
+  background: rgba(125, 211, 252, .08) !important;
+  color: #e2e8f0 !important;
+}
+
 body.theme-pixel .card {
-  border: 1.5px solid var(--pixel-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
-  background: rgba(14, 19, 32, .88);
-  backdrop-filter: blur(14px);
+  border: 1px solid var(--pixel-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(125, 211, 252, .08) !important;
+  background: rgba(16, 23, 39, .84) !important;
+  backdrop-filter: blur(18px);
 }
 
 body.theme-pixel .card::after {
-  border-radius: 8px;
+  border-radius: 14px !important;
   background:
-    radial-gradient(500px 200px at 15% 10%, rgba(125, 211, 252, .10), transparent 60%),
-    radial-gradient(500px 200px at 85% 20%, rgba(192, 132, 252, .08), transparent 60%);
+    radial-gradient(560px 220px at 18% 10%, rgba(125, 211, 252, .09), transparent 65%),
+    radial-gradient(520px 220px at 85% 90%, rgba(192, 132, 252, .08), transparent 65%) !important;
 }
 
 body.theme-pixel .mini {
-  border: 1px solid rgba(125, 211, 252, .16);
-  border-radius: 6px;
-  background: rgba(18, 24, 40, .6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+  border: 1px solid rgba(125, 211, 252, .15) !important;
+  border-radius: 12px !important;
+  background: rgba(19, 27, 46, .68) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(125, 211, 252, .06) !important;
 }
 
 body.theme-pixel .mini:hover {
-  border-color: rgba(125, 211, 252, .36);
-  box-shadow: 0 4px 16px rgba(125, 211, 252, .08);
+  border-color: rgba(125, 211, 252, .35) !important;
+  background: rgba(24, 34, 58, .78) !important;
+  transform: translateY(-2px);
 }
 
 body.theme-pixel .app {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .14);
-  background: rgba(18, 24, 40, .45);
+  border-radius: 10px !important;
+  border: 1px solid rgba(125, 211, 252, .14) !important;
+  background: rgba(15, 22, 38, .58) !important;
 }
 
 body.theme-pixel .app:hover {
-  border-color: rgba(125, 211, 252, .38);
-  background: rgba(125, 211, 252, .06);
-  box-shadow: 0 4px 14px rgba(125, 211, 252, .1);
+  border-color: rgba(125, 211, 252, .38) !important;
+  background: rgba(125, 211, 252, .09) !important;
 }
 
-body.theme-pixel .musicTip {
-  font-size: 11px !important;
-  letter-spacing: .02em !important;
-  color: rgba(125, 211, 252, .8) !important;
+body.theme-pixel .tag,
+body.theme-pixel .aboutMetaPill,
+body.theme-pixel .comfortItem,
+body.theme-pixel .casSongTag {
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .18) !important;
+  background: rgba(125, 211, 252, .06) !important;
+  color: rgba(241, 245, 249, .90) !important;
 }
 
-body.theme-pixel .tag {
+body.theme-pixel .tag:hover,
+body.theme-pixel .comfortItem:hover {
+  border-color: rgba(125, 211, 252, .42) !important;
+  background: rgba(125, 211, 252, .13) !important;
+}
+
+body.theme-pixel .comfortItem.checked {
+  background: rgba(110, 231, 183, .10) !important;
+  border-color: rgba(110, 231, 183, .38) !important;
+}
+
+body.theme-pixel .comfortCheck {
   border-radius: 4px !important;
-  font-size: 11.5px !important;
-  border-color: rgba(125, 211, 252, .2) !important;
-  background: rgba(125, 211, 252, .05) !important;
-  color: rgba(255, 255, 255, .88) !important;
+  border-color: rgba(125, 211, 252, .45) !important;
 }
 
-body.theme-pixel .tag:hover {
-  border-color: rgba(125, 211, 252, .45) !important;
-  background: rgba(125, 211, 252, .12) !important;
+body.theme-pixel .comfortItem.checked .comfortCheck {
+  background: var(--pixel-mint) !important;
+  border-color: var(--pixel-mint) !important;
+  color: #0b101b !important;
 }
 
 body.theme-pixel .btn {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .26);
-  background: rgba(18, 24, 40, .75);
-  transition: all .2s cubic-bezier(.16, 1, .3, 1);
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .25) !important;
+  background: rgba(22, 31, 52, .80) !important;
+  color: #f1f5f9 !important;
 }
 
 body.theme-pixel .btn:hover {
-  border-color: var(--pixel-soft-cyan);
-  background: rgba(125, 211, 252, .12);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(125, 211, 252, .15);
-}
-
-body.theme-pixel .btn:active {
-  transform: translateY(0) !important;
-  box-shadow: none !important;
+  border-color: var(--pixel-soft-cyan) !important;
+  background: rgba(56, 189, 248, .15) !important;
 }
 
 body.theme-pixel .btn.primary {
-  border-color: var(--pixel-soft-cyan);
-  background: linear-gradient(135deg, rgba(56, 189, 248, .2), rgba(192, 132, 252, .16));
-  color: #ffffff;
-  box-shadow: 0 2px 10px rgba(56, 189, 248, .2);
+  border-color: rgba(125, 211, 252, .65) !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, .26), rgba(192, 132, 252, .22)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, .20) !important;
 }
 
-body.theme-pixel .btn.primary:hover {
-  background: linear-gradient(135deg, rgba(56, 189, 248, .32), rgba(192, 132, 252, .25));
-  box-shadow: 0 4px 16px rgba(56, 189, 248, .35);
+body.theme-pixel #loveBtn {
+  background: rgba(192, 132, 252, .14) !important;
+  border-color: rgba(192, 132, 252, .35) !important;
 }
 
-body.theme-pixel header {
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, .2);
-  background: rgba(14, 19, 32, .8);
+body.theme-pixel .loveCountBadge {
+  background: rgba(192, 132, 252, .24) !important;
+  color: #f3e8ff !important;
 }
 
-body.theme-pixel .pill {
-  border-radius: 4px;
-  border: 1px solid rgba(125, 211, 252, .25);
-  background: rgba(125, 211, 252, .06);
+body.theme-pixel .pill,
+body.theme-pixel .status,
+body.theme-pixel .microBadge {
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .20) !important;
+  background: rgba(125, 211, 252, .07) !important;
+  color: #cbd5e1 !important;
 }
 
 body.theme-pixel .pp {
-  border-radius: 8px;
-  border: 2px solid var(--pixel-soft-cyan);
-  box-shadow: 0 4px 20px rgba(56, 189, 248, .25);
+  border-radius: 14px !important;
+  border: 2px solid rgba(125, 211, 252, .55) !important;
+  box-shadow: 0 0 0 4px rgba(125, 211, 252, .08), 0 12px 32px rgba(0, 0, 0, .45) !important;
 }
 
-body.theme-pixel .pp:hover {
-  border-color: #ffffff;
-  box-shadow: 0 6px 24px rgba(56, 189, 248, .4);
-  transform: scale(1.02);
+body.theme-pixel .pp img {
+  border-radius: 12px !important;
 }
 
 body.theme-pixel .icon {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .25);
-  background: rgba(125, 211, 252, .08);
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .24) !important;
+  background: rgba(125, 211, 252, .09) !important;
+  color: #e2e8f0 !important;
 }
 
 body.theme-pixel .dot {
-  border-radius: 2px;
-  background: var(--pixel-mint);
-  box-shadow: 0 0 0 3px rgba(110, 231, 183, .2), 0 0 8px var(--pixel-mint);
+  border-radius: 2px !important;
+  background: var(--pixel-mint) !important;
+  box-shadow: 0 0 0 3px rgba(110, 231, 183, .20), 0 0 8px var(--pixel-mint) !important;
 }
 
 body.theme-pixel .cursor {
-  background: var(--pixel-soft-cyan);
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(125, 211, 252, .5);
-  width: 8px;
-  height: 12px;
+  background: var(--pixel-soft-cyan) !important;
+  border-radius: 1px !important;
 }
 
 body.theme-pixel .progress {
-  background: linear-gradient(90deg, #38bdf8, #c084fc, #6ee7b7);
-  box-shadow: 0 0 8px rgba(56, 189, 248, .4);
+  background: linear-gradient(90deg, #38bdf8, #c084fc, #6ee7b7) !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, .4) !important;
 }
 
-body.theme-pixel .disc {
-  border-radius: 50%;
-  border: 2px solid var(--pixel-soft-cyan);
-  box-shadow: 0 0 14px rgba(56, 189, 248, .3);
+body.theme-pixel .aboutQuoteBox,
+body.theme-pixel .lyricCard,
+body.theme-pixel .jarCardInner,
+body.theme-pixel .sipWidget {
+  border-radius: 10px !important;
+  border: 1px solid rgba(125, 211, 252, .16) !important;
+  background: rgba(15, 22, 38, .62) !important;
 }
 
-body.theme-pixel .nowInner {
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, .22);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
-  background: rgba(14, 19, 32, .85);
+body.theme-pixel .aboutQuoteBox {
+  border-left: 3px solid var(--pixel-soft-cyan) !important;
 }
 
-body.theme-pixel .npBtn {
-  border-radius: 6px;
-}
-
-body.theme-pixel .trackItem {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .14);
-  background: rgba(18, 24, 40, .45);
-}
-
-body.theme-pixel .trackItem:hover {
-  border-color: rgba(125, 211, 252, .36);
-  background: rgba(125, 211, 252, .08);
-  transform: translateY(-1px);
-}
-
-body.theme-pixel .trackItem.active {
-  border-color: var(--pixel-soft-cyan);
-  background: rgba(56, 189, 248, .12);
-  box-shadow: 0 2px 10px rgba(56, 189, 248, .2);
-}
-
+body.theme-pixel .jarBottleBox,
+body.theme-pixel .lyricThumb,
+body.theme-pixel .trackCoverBox img,
 body.theme-pixel .trackThumb {
-  border-radius: 4px;
+  border-radius: 8px !important;
+  border: 1px solid rgba(125, 211, 252, .25) !important;
 }
 
 body.theme-pixel .activeTrackCard {
-  border-radius: 8px;
-  border: 1.5px solid rgba(125, 211, 252, .25);
-  background: linear-gradient(135deg, rgba(56, 189, 248, .08), rgba(192, 132, 252, .06));
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  border-radius: 12px !important;
+  border: 1px solid rgba(125, 211, 252, .24) !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, .10), rgba(192, 132, 252, .08)) !important;
 }
 
-body.theme-pixel .trackCoverBox img {
-  border-radius: 6px;
-  border: 1.5px solid rgba(125, 211, 252, .3);
+body.theme-pixel .trackItem {
+  border-radius: 10px !important;
+  border: 1px solid rgba(125, 211, 252, .14) !important;
+  background: rgba(15, 22, 38, .55) !important;
 }
 
-body.theme-pixel .lyricCard {
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, .22);
-  background: linear-gradient(135deg, rgba(56, 189, 248, .06), rgba(192, 132, 252, .04));
+body.theme-pixel .trackItem.active {
+  border-color: var(--pixel-soft-cyan) !important;
+  background: rgba(56, 189, 248, .14) !important;
 }
 
-body.theme-pixel .lyricThumb {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .25);
+body.theme-pixel .nowInner {
+  border-radius: 14px !important;
+  border: 1px solid rgba(125, 211, 252, .22) !important;
+  background: rgba(12, 18, 30, .92) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .55) !important;
 }
 
-body.theme-pixel .jarCardInner {
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, .2);
-  background: rgba(18, 24, 40, .55);
+body.theme-pixel .npBtn,
+body.theme-pixel .topbtn,
+body.theme-pixel .cmdModal {
+  border-radius: 10px !important;
+  border-color: rgba(125, 211, 252, .25) !important;
 }
 
-body.theme-pixel .jarBottleBox {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .28);
-  background: radial-gradient(circle at 35% 35%, rgba(125, 211, 252, .18), rgba(10, 14, 23, .85));
-}
-
-body.theme-pixel .sipWidget {
-  border-radius: 8px;
-  border: 1px solid rgba(125, 211, 252, .2);
-  background: rgba(18, 24, 40, .5);
+body.theme-pixel .cmdModal {
+  background: rgba(14, 20, 34, .96) !important;
 }
 
 body.theme-pixel .sipPreviewCup {
-  border-radius: 6px;
-  background: linear-gradient(90deg, #c084fc var(--straw-pct, 50%), #34d399 var(--straw-pct, 50%));
-  border: 1px solid rgba(125, 211, 252, .3);
+  border-radius: 8px !important;
+  background: linear-gradient(90deg, #c084fc var(--straw-pct, 50%), #34d399 var(--straw-pct, 50%)) !important;
+  border: 1px solid rgba(125, 211, 252, .30) !important;
   color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
-}
-
-body.theme-pixel #strawSlider {
-  accent-color: #c084fc;
-}
-
-body.theme-pixel #matchaSlider {
-  accent-color: #34d399;
 }
 
 body.theme-pixel .eqBar {
-  background: linear-gradient(180deg, var(--pixel-soft-cyan), var(--pixel-lavender));
-}
-
-body.theme-pixel .vinylPeek {
-  border-radius: 50%;
-  background: radial-gradient(circle, #080c14 28%, #141c2e 35%, #0d1220 70%, #162035 100%);
-  border: 1.5px solid var(--pixel-soft-cyan);
-  box-shadow: 0 0 12px rgba(56, 189, 248, .25);
-}
-
-body.theme-pixel .vinylPeek::after {
-  border-radius: 50%;
-  background: var(--pixel-soft-cyan);
+  background: linear-gradient(180deg, var(--pixel-soft-cyan), var(--pixel-lavender)) !important;
 }
 
 body.theme-pixel .mSheet {
-  border-radius: 0;
-  border-left: 1.5px solid rgba(125, 211, 252, .3);
-  box-shadow: -8px 0 32px rgba(0, 0, 0, .6);
-  background: #0d1220 !important;
+  border-left: 1px solid rgba(125, 211, 252, .25) !important;
+  background: #0d1322 !important;
 }
 
-body.theme-pixel .mItem {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .14);
-  background: rgba(18, 24, 40, .4);
+body.theme-pixel .mItem,
+body.theme-pixel .mCTA,
+body.theme-pixel .mBrandCard,
+body.theme-pixel .mClose,
+body.theme-pixel .mGlobe,
+body.theme-pixel .mBtn {
+  border-radius: 10px !important;
+  border-color: rgba(125, 211, 252, .20) !important;
 }
 
 body.theme-pixel .mItem.active {
-  border-color: var(--pixel-soft-cyan);
-  background: rgba(56, 189, 248, .12);
-}
-
-body.theme-pixel .mCTA {
-  border-radius: 6px;
-  border: 1.5px solid var(--pixel-soft-cyan);
-  background: rgba(56, 189, 248, .14);
-  color: #ffffff;
-}
-
-body.theme-pixel .mBrandCard {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .2);
-  background: rgba(18, 24, 40, .6);
-}
-
-body.theme-pixel .mAvatar img,
-body.theme-pixel .mAvatar {
-  border-radius: 6px;
-}
-
-body.theme-pixel .mClose,
-body.theme-pixel .mGlobe {
-  border-radius: 6px !important;
-  border: 1px solid rgba(125, 211, 252, .3) !important;
-  background: rgba(18, 24, 40, .8) !important;
-  color: var(--pixel-soft-cyan) !important;
-}
-
-body.theme-pixel .mDivider {
-  background: rgba(125, 211, 252, .2) !important;
+  border-color: var(--pixel-soft-cyan) !important;
+  background: rgba(56, 189, 248, .14) !important;
 }
 
 body.theme-pixel .mItem .mIco {
-  border-radius: 4px !important;
+  border-radius: 6px !important;
   border: 1px solid rgba(125, 211, 252, .25) !important;
-  background: rgba(125, 211, 252, .08) !important;
+  background: rgba(125, 211, 252, .10) !important;
   color: var(--pixel-soft-cyan) !important;
 }
 
 body.theme-pixel .mItem.active .mIco {
   background: var(--pixel-soft-cyan) !important;
-  color: #0b0e17 !important;
-}
-
-body.theme-pixel .mBottom {
-  border-top: 1px solid rgba(125, 211, 252, .18) !important;
-}
-
-body.theme-pixel .topbtn {
-  border-radius: 6px;
-  border: 1px solid rgba(125, 211, 252, .3);
+  color: #0b101b !important;
 }
 
 body.theme-pixel .grad {
-  background: linear-gradient(135deg, #7dd3fc 0%, #c084fc 60%, #6ee7b7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(125, 211, 252, .25));
+  background: linear-gradient(135deg, #7dd3fc 0%, #c084fc 55%, #6ee7b7 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
 }
 
 * {
