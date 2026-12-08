@@ -128,6 +128,7 @@ cyizziecard-v2/
 │   │   └── touch.mp3
 │   └── images/             # Profile avatars and visual assets
 │       ├── 64062b97f9425c685baeab89ed2e4ffe.jpg
+│       ├── favicon.svg
 │       ├── pp.jpg
 │       └── pp2.jpg
 ├── css/
