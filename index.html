@@ -340,8 +340,12 @@
               <span class="headerIcoText">🎴</span>
               <b>CAS lyrics deck</b>
             </div>
-            <button class="btn" id="drawLyricBtn" type="button"
-              style="padding:4px 10px; font-size:11px; border-radius:999px;">draw lyric</button>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn" id="openZenBtn" type="button" title="Open fullscreen Zen Lyric Mode"
+                style="padding:4px 10px; font-size:11px; border-radius:999px;">✦ zen</button>
+              <button class="btn" id="drawLyricBtn" type="button"
+                style="padding:4px 10px; font-size:11px; border-radius:999px;">draw lyric</button>
+            </div>
           </div>
           <div class="lyricCard" id="lyricCard">
             <div class="lyricCardInner">
@@ -879,6 +883,7 @@
       <div class="npRight">
         <span class="npTime" id="npTime">0:00 / 0:00</span>
         <div class="npBtns">
+          <button class="npBtn npRainBtn" id="npRainBtn" type="button" aria-label="Toggle ambient soft rain" aria-pressed="false" title="Soft midnight rain">🌧️</button>
           <button class="npBtn npPlayMain" id="npPlayBtn" type="button" aria-label="Play or Pause" title="Play / Pause">▶</button>
           <button class="npBtn" id="npNext" type="button" title="Next track">⏭</button>
           <button class="npBtn" id="npCollapse" type="button">–</button>
@@ -899,6 +904,28 @@
         <kbd class="cmdEsc">esc</kbd>
       </div>
       <div class="cmdList" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- ZEN LYRIC FOCUS MODE -->
+  <div class="zenOverlay" id="zenOverlay" aria-hidden="true">
+    <div class="zenStage" role="dialog" aria-modal="true" aria-label="Zen Lyric Focus Mode">
+      <button class="zenClose" id="zenCloseBtn" type="button" aria-label="Close Zen Mode">✕</button>
+      <div class="zenKicker">midnight listening sanctuary</div>
+      <div class="zenVinylWrap paused" id="zenVinylWrap">
+        <div class="zenVinylDisc">
+          <img id="zenCoverImg" src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028324db1ae37be249aed887e7" alt="Album Cover" />
+        </div>
+      </div>
+      <blockquote class="zenQuote" id="zenQuote">“Wish I was good, wish that I could<br />Give you my love now”</blockquote>
+      <div class="zenSong" id="zenSong">— Cry</div>
+      <div class="zenControls">
+        <button class="btn primary" id="zenPlayBtn" type="button">▶ play</button>
+        <button class="btn" id="zenNextTrackBtn" type="button">⏭ next track</button>
+        <button class="btn" id="zenNextLyricBtn" type="button">🎴 new lyric</button>
+        <button class="btn" id="zenRainBtn" type="button" aria-pressed="false">🌧️ soft rain</button>
+      </div>
+      <div class="zenHint">press esc to return • type "cas" anywhere for a secret</div>
     </div>
   </div>
 

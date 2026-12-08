@@ -1790,4 +1790,209 @@ npScrubber?.addEventListener("keydown", (e) => {
   }
 });
 
+// ===== WEB AUDIO API SOFT MIDNIGHT RAIN SYNTH =====
+const npRainBtn = document.getElementById("npRainBtn");
+const zenRainBtn = document.getElementById("zenRainBtn");
+let rainActive = false;
+let rainSource = null;
+let rainGain = null;
+
+function createSoftRainBuffer(ctx) {
+  const sampleRate = ctx.sampleRate || 44100;
+  const length = sampleRate * 3;
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < length; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520;
+    b3 = 0.86650 * b3 + white * 0.3104856;
+    b4 = 0.55000 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.0168980;
+    data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+    b6 = white * 0.115926;
+  }
+  return buffer;
+}
+
+function updateRainButtons() {
+  [npRainBtn, zenRainBtn].forEach((btn) => {
+    if (!btn) return;
+    btn.classList.toggle("active", rainActive);
+    btn.setAttribute("aria-pressed", String(rainActive));
+  });
+}
+
+function toggleAmbientRain() {
+  const ctx = getAudioCtx();
+  if (!ctx) {
+    showToast("audio context unavailable");
+    return;
+  }
+  if (ctx.state === "suspended") ctx.resume();
+
+  if (!rainActive) {
+    const src = ctx.createBufferSource();
+    src.buffer = createSoftRainBuffer(ctx);
+    src.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(850, ctx.currentTime);
+    filter.Q.setValueAtTime(0.6, ctx.currentTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.45);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(0);
+
+    rainSource = src;
+    rainGain = gain;
+    rainActive = true;
+    updateRainButtons();
+    showToast("🌧️ soft midnight rain on");
+  } else {
+    rainActive = false;
+    updateRainButtons();
+    if (rainGain && rainSource) {
+      const stopSrc = rainSource;
+      try {
+        rainGain.gain.cancelScheduledValues(ctx.currentTime);
+        rainGain.gain.setValueAtTime(Math.max(rainGain.gain.value, 0.001), ctx.currentTime);
+        rainGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+        setTimeout(() => {
+          try { stopSrc.stop(); stopSrc.disconnect(); } catch (e) {}
+        }, 380);
+      } catch (e) {}
+    }
+    rainSource = null;
+    rainGain = null;
+    showToast("🌧️ soft rain off");
+  }
+}
+
+npRainBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleAmbientRain();
+});
+
+// ===== ZEN LYRIC FOCUS MODE =====
+const zenOverlay = document.getElementById("zenOverlay");
+const openZenBtn = document.getElementById("openZenBtn");
+const zenCloseBtn = document.getElementById("zenCloseBtn");
+const zenVinylWrap = document.getElementById("zenVinylWrap");
+const zenCoverImg = document.getElementById("zenCoverImg");
+const zenQuote = document.getElementById("zenQuote");
+const zenSong = document.getElementById("zenSong");
+const zenPlayBtn = document.getElementById("zenPlayBtn");
+const zenNextTrackBtn = document.getElementById("zenNextTrackBtn");
+const zenNextLyricBtn = document.getElementById("zenNextLyricBtn");
+
+function syncZenState() {
+  if (zenCoverImg && lyricCoverImg) zenCoverImg.src = lyricCoverImg.src;
+  if (zenQuote && lyricQuote) zenQuote.innerHTML = lyricQuote.innerHTML;
+  if (zenSong && lyricSong) zenSong.textContent = lyricSong.textContent;
+  if (zenVinylWrap) zenVinylWrap.classList.toggle("paused", !isPlaying);
+  if (zenPlayBtn) zenPlayBtn.textContent = isPlaying ? "⏸ pause" : "▶ play";
+  updateRainButtons();
+}
+
+function openZenMode() {
+  if (!zenOverlay) return;
+  syncZenState();
+  zenOverlay.classList.add("open");
+  zenOverlay.setAttribute("aria-hidden", "false");
+  playChime(659.25, 0.4, 0.04);
+}
+
+function closeZenMode() {
+  if (!zenOverlay) return;
+  zenOverlay.classList.remove("open");
+  zenOverlay.setAttribute("aria-hidden", "true");
+}
+
+openZenBtn?.addEventListener("click", openZenMode);
+zenCloseBtn?.addEventListener("click", closeZenMode);
+zenOverlay?.addEventListener("click", (e) => {
+  if (e.target === zenOverlay) closeZenMode();
+});
+zenPlayBtn?.addEventListener("click", () => {
+  npPlayBtn?.click();
+  setTimeout(syncZenState, 40);
+});
+zenNextTrackBtn?.addEventListener("click", () => {
+  npNext?.click();
+  setTimeout(syncZenState, 60);
+});
+zenNextLyricBtn?.addEventListener("click", () => {
+  drawNextLyric();
+  syncZenState();
+});
+zenRainBtn?.addEventListener("click", toggleAmbientRain);
+
+bgAudio?.addEventListener("play", syncZenState);
+bgAudio?.addEventListener("pause", syncZenState);
+
+// ===== MAGNETIC HERO & CMD PILL BUTTONS =====
+if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".hero .btn, .cmdTrigger").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = Math.max(-5, Math.min(5, ((e.clientX - r.left) / r.width - 0.5) * 9));
+      const dy = Math.max(-4, Math.min(4, ((e.clientY - r.top) / r.height - 0.5) * 7));
+      btn.classList.add("is-magnetic");
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    }, { passive: true });
+
+    btn.addEventListener("pointerleave", () => {
+      btn.classList.remove("is-magnetic");
+      btn.style.transform = "";
+    });
+  });
+}
+
+// ===== SECRET MIDNIGHT STARFALL EASTER EGG =====
+function triggerMidnightStarfall() {
+  const waves = 5;
+  for (let w = 0; w < waves; w++) {
+    setTimeout(() => {
+      const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+      const y = window.innerHeight * (0.15 + Math.random() * 0.55);
+      addFairyDust(x, y, 0, -0.4, true, 12);
+    }, w * 130);
+  }
+  playChord();
+  showToast("✦ secret midnight frequency unlocked — enjoy the quiet ♫");
+}
+
+let keyBuffer = "";
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && zenOverlay?.classList.contains("open")) {
+    closeZenMode();
+    return;
+  }
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || cmdOverlay?.classList.contains("open")) return;
+  if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
+    keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-10);
+    if (keyBuffer.endsWith("cas") || keyBuffer.endsWith("midnight")) {
+      keyBuffer = "";
+      triggerMidnightStarfall();
+    }
+  }
+});
+
+// Register new features into ⌘K Command Palette
+cmdActions.unshift(
+  { ico: "🧘", label: "Open Zen Lyric Focus Mode", group: "widget", run: openZenMode },
+  { ico: "🌧️", label: "Toggle Soft Midnight Rain", group: "audio", run: toggleAmbientRain },
+  { ico: "✨", label: "Trigger Midnight Starfall", group: "secret", run: triggerMidnightStarfall }
+);
+
 })();
