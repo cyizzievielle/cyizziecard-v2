@@ -7648,7 +7648,6 @@ body.theme-y2k :is(.card, .mini, header, .themeMenu, .nowInner, .mSheet) {
   border: 2px solid transparent !important; border-radius: 26px;
   background-clip: padding-box !important;
   box-shadow: 0 0 0 1px rgba(229,231,235,.5), inset 0 2px 0 rgba(255,255,255,.35), 0 0 30px rgba(255,122,217,.15) !important;
-  position: relative;
 }
 body.theme-y2k header { border-radius: 999px !important; }
 body.theme-y2k :is(.card, .mini)::after {
