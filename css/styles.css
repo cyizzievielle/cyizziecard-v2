@@ -11137,3 +11137,29 @@ body[class][class] .themeCheck {
   body[class][class] .themeOption { min-height: 48px; }
   body[class][class] .themeMenu { max-height: calc(100dvh - 190px) !important; }
 }
+
+/* ---- Theme menu on phones: 3 compact columns so all 14 fit WITHOUT scrolling ---- */
+@media (max-width: 720px) {
+  body[class][class] .themeMenu {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    width: calc(100vw - 32px) !important;
+    max-height: none !important;            /* never clip on phones */
+    overflow: visible !important;
+    touch-action: pan-y;
+  }
+  body[class][class] .themeOption {
+    flex-direction: column !important;
+    justify-content: center;
+    text-align: center;
+    gap: 5px !important;
+    min-height: 66px;
+    padding: 8px 4px !important;
+  }
+  body[class][class] .themeSwatch { width: 24px !important; height: 24px !important; flex: 0 0 24px !important; }
+  body[class][class] .themeMetaText { align-items: center; }
+  body[class][class] .themeName { font-size: 11px !important; text-align: center; }
+  body[class][class] .themeCheck { top: 3px; right: 5px; }
+  body[class][class] .themeMenuHint { display: none; }
+}
