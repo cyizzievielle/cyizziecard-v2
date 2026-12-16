@@ -7700,7 +7700,6 @@ body.theme-vaporwave :is(.card, .mini, header, .themeMenu, .nowInner, .mSheet) {
   border: 2px solid #01cdfe !important; border-radius: 0 !important;
   box-shadow: 6px 6px 0 #ff71ce, 0 0 24px rgba(1,205,254,.25) !important;
 }
-body.theme-vaporwave :is(.card, .mini) > :first-child { position: relative; }
 body.theme-vaporwave :is(.app, .icon, .tag, .btn) { border-radius: 0 !important; border: 1px solid #ff71ce !important; background: rgba(255,113,206,.10) !important; }
 body.theme-vaporwave .btn.primary { background: #ff71ce !important; color: #1a0033 !important; }
 body.theme-vaporwave .arrow { color: #fffb96; }
