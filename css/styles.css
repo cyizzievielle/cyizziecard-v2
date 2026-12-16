@@ -11405,3 +11405,15 @@ body.themeMenuOpen[class][class] > #themeMenu {
   body[class][class] .mDrawer.open :is(.mItem, .mCTA, .mClose, .mBrandCard), body[class][class] .mBackdrop { animation: none !important; }
   body[class][class] .mItem { transition: none !important; }
 }
+
+/* ---- Menu icons: crisp line SVGs (inherit each theme's color) ---- */
+.mIcoSvg { display: block; flex: 0 0 auto; }
+.mIco, .mGlobe, .mClose { display: inline-grid; place-items: center; }
+.mCTA { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+.mItem .mIco { font-size: 0; line-height: 0; }
+.mItem.active .mIcoSvg { stroke-width: 2.1; }
+.mItem:active .mIcoSvg, .mItem:hover .mIcoSvg { transform: scale(1.1) rotate(-4deg); }
+.mIcoSvg { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+@media (max-width: 720px) {
+  body[class][class] .mCTA { padding: 0 20px !important; white-space: nowrap; }
+}
