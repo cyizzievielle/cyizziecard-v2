@@ -1025,6 +1025,7 @@ function openDrawer() {
   if (!mDrawerEl) return;
   mDrawerEl.classList.add("open");
   mDrawerEl.setAttribute("aria-hidden", "false");
+  document.body.classList.add("menuOpen");
   document.body.style.overflow = "hidden";
   playPop();
 }
@@ -1032,6 +1033,7 @@ function closeDrawer() {
   if (!mDrawerEl) return;
   mDrawerEl.classList.remove("open");
   mDrawerEl.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("menuOpen");
   document.body.style.overflow = "";
 }
 

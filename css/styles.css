@@ -11417,3 +11417,28 @@ body.themeMenuOpen[class][class] > #themeMenu {
 @media (max-width: 720px) {
   body[class][class] .mCTA { padding: 0 20px !important; white-space: nowrap; }
 }
+
+/* ---- Mobile menu fixes: even pills, icon flush right, nothing overlapping ---- */
+@media (max-width: 720px) {
+  body[class][class] .mItem {
+    justify-content: flex-start !important;          /* row-reverse: start = right edge */
+    width: 210px !important; min-width: 0 !important; /* every pill the same width */
+    padding: 7px 8px 7px 20px !important;
+  }
+  body[class][class] .mItem.active {
+    width: 210px !important; min-width: 0 !important;
+    transform: none !important;                      /* no more sticking out */
+    border-color: var(--accent, currentColor) !important;
+  }
+  body[class][class] .mItem span:not(.mIco) { flex: 1; text-align: left; }
+  body[class][class] .mCTA { width: 210px !important; }
+  body[class][class] .mBrandCard { width: 210px !important; justify-content: flex-start; }
+
+  /* hide floating chips while the menu is open */
+  body.menuOpen .mobileChapterPill,
+  body.menuOpen .topbtn { opacity: 0 !important; pointer-events: none !important; visibility: hidden; }
+}
+@media (max-width: 340px) {
+  body[class][class] .mItem, body[class][class] .mItem.active,
+  body[class][class] .mCTA, body[class][class] .mBrandCard { width: 180px !important; }
+}
