@@ -11163,3 +11163,64 @@ body[class][class] .themeCheck {
   body[class][class] .themeCheck { top: 3px; right: 5px; }
   body[class][class] .themeMenuHint { display: none; }
 }
+
+/* ==========================================================================
+   THEME MENU v3 — lives on <body>: desktop popover / mobile bottom sheet
+   ========================================================================== */
+#themeBackdrop {
+  position: fixed; inset: 0; z-index: 10040;
+  background: rgba(0, 0, 0, .5);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+body.themeMenuOpen #themeBackdrop { opacity: 1; pointer-events: auto; }
+
+body[class][class] > #themeMenu {
+  position: fixed !important;
+  top: 76px !important; right: 20px !important; left: auto !important; bottom: auto !important;
+  width: min(460px, calc(100vw - 32px)) !important;
+  max-height: calc(100dvh - 170px) !important;
+  overflow-y: auto !important; overflow-x: hidden !important;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  z-index: 10050 !important;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-8px) scale(.97) !important;
+  transition: opacity .22s ease, transform .25s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .25s !important;
+}
+body.themeMenuOpen[class][class] > #themeMenu {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: none !important;
+  transition-delay: 0s !important;
+}
+
+.themeMenuClose { display: none; }
+
+@media (max-width: 720px) {
+  body.themeMenuOpen { overflow: hidden; }
+  body[class][class] > #themeMenu {
+    top: auto !important; left: 0 !important; right: 0 !important;
+    bottom: 0 !important; width: 100% !important;
+    max-height: 82dvh !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 18px 10px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    transform: translateY(100%) !important;
+  }
+  body.themeMenuOpen[class][class] > #themeMenu { transform: none !important; }
+  #themeMenu::before {                    /* grabber */
+    content: ""; position: absolute; top: 7px; left: 50%; translate: -50% 0;
+    width: 42px; height: 4px; border-radius: 4px; background: currentColor; opacity: .25;
+  }
+  body[class][class] #themeMenu .themeMenuHeader { padding: 6px 4px 10px !important; position: static; }
+  .themeMenuClose {
+    display: inline-grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid rgba(128, 128, 128, .45); background: rgba(128, 128, 128, .12);
+    color: inherit; font-size: 15px; cursor: pointer; touch-action: manipulation;
+  }
+  body[class][class] #themeMenu .themeOption { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[class][class] > #themeMenu, #themeBackdrop { transition: none !important; }
+}

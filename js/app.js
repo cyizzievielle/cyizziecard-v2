@@ -2578,3 +2578,40 @@ if (window.matchMedia("(pointer: coarse)").matches && !prefersReducedMotion) {
     }
   });
 })();
+
+/* ---- Theme menu: lift to <body> so nothing can overlap or clip it ---- */
+(() => {
+  const picker = document.getElementById("themePicker");
+  const menu = document.getElementById("themeMenu");
+  if (!picker || !menu) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "themeBackdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  document.body.append(backdrop);
+  document.body.append(menu);                       // out of the hero card
+
+  const header = menu.querySelector(".themeMenuHeader");
+  if (header && !header.querySelector(".themeMenuClose")) {
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "themeMenuClose";
+    x.setAttribute("aria-label", "Close themes");
+    x.textContent = "✕";
+    header.append(x);
+    x.addEventListener("click", (e) => { e.stopPropagation(); picker.classList.remove("open"); });
+  }
+
+  const sync = () => {
+    const open = picker.classList.contains("open");
+    document.body.classList.toggle("themeMenuOpen", open);
+    menu.setAttribute("aria-hidden", open ? "false" : "true");
+  };
+  new MutationObserver(sync).observe(picker, { attributes: true, attributeFilter: ["class"] });
+  sync();
+
+  backdrop.addEventListener("click", () => picker.classList.remove("open"));
+  menu.addEventListener("click", (e) => e.stopPropagation());
+  // keep wheel / touch scrolling inside the menu (page smooth-scroll must not hijack it)
+  ["wheel", "touchmove"].forEach((t) => menu.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+})();
