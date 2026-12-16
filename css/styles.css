@@ -10854,3 +10854,22 @@ body.theme-y2k :is(.card, .mini) {
 @media (prefers-reduced-motion: reduce) {
   body.theme-y2k .hero-title .grad { animation: none; }
 }
+
+/* ---- Fix: with 14 themes the menu ran under the fixed music bar, making the
+   last options (bauhaus, manga…) hard to tap. Shorter menu + 2 columns. ---- */
+.themeMenu {
+  max-height: calc(100svh - 230px - var(--npHeight, 58px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.themeOption { min-height: 44px; cursor: pointer; }
+@media (min-width: 640px) {
+  .themeMenu {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 4px;
+    min-width: 500px !important;
+  }
+  .themeMenuHeader { grid-column: 1 / -1; }
+}
