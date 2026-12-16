@@ -11068,3 +11068,72 @@ body.theme-y2k :is(.card, .mini) {
 @media (max-width: 720px) and (prefers-reduced-motion: reduce) {
   body[class][class] .mSheet { animation: none; }
 }
+
+/* ==========================================================================
+   THEME MENU v2 — compact 2-column card grid, fits on screen, no clipping.
+   Layout only (colors still come from each theme).
+   ========================================================================== */
+body[class][class] .themeMenu {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px !important;
+  padding: 8px !important;
+  width: min(460px, calc(100vw - 48px)) !important;
+  min-width: 0 !important;
+  max-height: calc(100dvh - 150px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, .45) transparent;
+  border-radius: 20px !important;
+}
+body[class][class] .themeMenu::-webkit-scrollbar { width: 6px; }
+body[class][class] .themeMenu::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, .45); border-radius: 6px; }
+body[class][class] .themeMenu::-webkit-scrollbar-track { background: transparent; }
+
+body[class][class] .themeMenuHeader {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+  padding: 6px 6px 8px !important;
+}
+
+body[class][class] .themeOption {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 52px;
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid transparent;
+  background: rgba(128, 128, 128, .08);
+  transform: none !important;
+  transition: background .16s ease, border-color .16s ease, transform .12s ease !important;
+}
+body[class][class] .themeOption:hover { background: rgba(128, 128, 128, .18) !important; }
+body[class][class] .themeOption:active { transform: scale(.97) !important; }
+body[class][class] .themeOption.active {
+  border-color: var(--accent, currentColor) !important;
+  background: rgba(128, 128, 128, .16) !important;
+}
+
+body[class][class] .themeSwatch {
+  width: 28px !important; height: 28px !important; flex: 0 0 28px !important;
+  border-radius: 50%;
+}
+body[class][class] .themeMetaText { min-width: 0; gap: 1px; }
+body[class][class] .themeName {
+  font-size: 12.5px !important; line-height: 1.2; white-space: normal !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+body[class][class] .themeBadge {
+  font-size: 10px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body[class][class] .themeCheck {
+  position: absolute; top: 5px; right: 7px; font-size: 10px !important;
+}
+
+@media (max-width: 720px) {
+  body[class][class] .themeBadge { display: none; }       /* names only on phones */
+  body[class][class] .themeOption { min-height: 48px; }
+  body[class][class] .themeMenu { max-height: calc(100dvh - 190px) !important; }
+}
