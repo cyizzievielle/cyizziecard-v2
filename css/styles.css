@@ -11442,3 +11442,43 @@ body.themeMenuOpen[class][class] > #themeMenu {
   body[class][class] .mItem, body[class][class] .mItem.active,
   body[class][class] .mCTA, body[class][class] .mBrandCard { width: 180px !important; }
 }
+
+/* ---- Mobile menu v6: icon left · label · editorial index right ---- */
+@media (max-width: 720px) {
+  body[class][class] .mSheet { width: min(244px, calc(100vw - 28px)) !important; }
+  body[class][class] .mItem,
+  body[class][class] .mItem.active,
+  body[class][class] .mCTA,
+  body[class][class] .mBrandCard { width: 100% !important; }
+
+  body[class][class] .mItem {
+    flex-direction: row !important;                  /* icon on the left again */
+    justify-content: flex-start !important;
+    padding: 7px 16px 7px 8px !important;
+    gap: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .01em;
+  }
+  body[class][class] .mItem::after {                 /* 01 … 05 */
+    margin-left: auto;
+    font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+    font-size: 10.5px; letter-spacing: .12em; opacity: .45;
+  }
+  .mNav .mItem:nth-child(1)::after { content: "01"; }
+  .mNav .mItem:nth-child(2)::after { content: "02"; }
+  .mNav .mItem:nth-child(3)::after { content: "03"; }
+  .mNav .mItem:nth-child(4)::after { content: "04"; }
+  .mNav .mItem:nth-child(5)::after { content: "05"; }
+  body[class][class] .mItem.active::after { opacity: 1; color: var(--accent, currentColor); }
+
+  body[class][class] .mBrandCard { justify-content: flex-start !important; padding: 5px 16px 5px 5px !important; }
+  body[class][class] .mCTA {
+    font-family: 'DM Sans', system-ui, sans-serif !important;
+    font-weight: 700 !important; letter-spacing: .01em;
+    justify-content: center; padding: 0 16px !important;
+  }
+  body[class][class] .mItem { transform-origin: right center; }
+}
+@media (max-width: 340px) {
+  body[class][class] .mSheet { width: min(220px, calc(100vw - 24px)) !important; }
+}
