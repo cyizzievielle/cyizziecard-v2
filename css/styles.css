@@ -11287,3 +11287,19 @@ body.theme-manga .ico { color: #000 !important; }
 body.theme-manga .btn.primary { background: #e10600 !important; color: #fff !important; border: 3px solid #000 !important; }
 body.theme-manga .btn:active { transform: scale(.94) rotate(-2deg) !important; }
 @media (prefers-reduced-motion: reduce) { body.theme-manga::before, body.theme-manga *, body.theme-manga *::after { animation: none !important; } }
+
+/* ---- Fix: menus inside a blurred header can't blur the page behind them
+   (nested backdrop-filter), so glass-style themes get a near-solid menu ---- */
+body.theme-liquid-glass :is(.themeMenu, .mSheet) {
+  background: linear-gradient(160deg, rgba(30, 38, 66, .97), rgba(22, 20, 48, .97)) !important;
+}
+body.theme-glassmorph :is(.themeMenu, .mSheet) {
+  background: linear-gradient(160deg, rgba(58, 24, 104, .97), rgba(20, 36, 82, .97)) !important;
+}
+body.theme-y2k :is(.themeMenu, .mSheet) { background: rgba(16, 16, 60, .97) !important; }
+body.theme-vaporwave :is(.themeMenu, .mSheet) { background: rgba(26, 0, 51, .97) !important; }
+body.theme-terminal :is(.themeMenu, .mSheet) { background: #050805 !important; }
+body:is(.theme-liquid-glass, .theme-glassmorph, .theme-y2k, .theme-vaporwave) .themeOption:hover,
+body:is(.theme-liquid-glass, .theme-glassmorph, .theme-y2k, .theme-vaporwave) .themeOption.active {
+  background: rgba(255, 255, 255, .12) !important;
+}
