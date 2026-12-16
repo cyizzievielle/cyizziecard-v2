@@ -11303,3 +11303,22 @@ body:is(.theme-liquid-glass, .theme-glassmorph, .theme-y2k, .theme-vaporwave) .t
 body:is(.theme-liquid-glass, .theme-glassmorph, .theme-y2k, .theme-vaporwave) .themeOption.active {
   background: rgba(255, 255, 255, .12) !important;
 }
+
+/* ---- Fix(y2k): holo ring via ::after + mask covered card content in some
+   browsers. Use the layered-background gradient border instead (no overlay). ---- */
+body.theme-y2k :is(.card, .mini)::after { display: none !important; }
+body.theme-y2k :is(.card, .mini) {
+  border: 2px solid transparent !important;
+  background:
+    linear-gradient(160deg, #1b1a52, #120f3a 55%, #1e1150) padding-box,
+    linear-gradient(120deg, #ff7ad9, #7dd3fc, #e5e7eb, #c4b5fd, #ff7ad9) border-box !important;
+  background-size: 100% 100%, 300% 300% !important;
+  animation: y2kHoloBorder 6s linear infinite;
+}
+@keyframes y2kHoloBorder {
+  from { background-position: 0 0, 0% 50%; }
+  to   { background-position: 0 0, 300% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-y2k :is(.card, .mini) { animation: none; }
+}
