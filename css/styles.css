@@ -11283,3 +11283,11 @@ body.themeMenuOpen[class][class] > #themeMenu {
   body[class][class] #themeMenu .themeOption { min-height: 62px !important; }
   .themeMenuClose { width: 34px; height: 34px; font-size: 13px; }
 }
+
+/* ---- Mobile menu: one item per row ---- */
+@media (max-width: 720px) {
+  body[class][class] .mNav { grid-template-columns: 1fr !important; gap: 6px !important; padding-bottom: 10px !important; }
+  body[class][class] .mItem { min-height: 48px !important; padding: 6px 10px !important; }
+  body[class][class] .mItem .mIco { width: 30px !important; height: 30px !important; flex: 0 0 30px !important; }
+  .mNav .mItem:last-child:nth-child(odd) { grid-column: auto; }
+}
