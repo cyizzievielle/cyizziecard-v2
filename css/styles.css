@@ -7621,7 +7621,7 @@ body.theme-terminal :is(.hero-title .grad) { background: none !important; -webki
 body.theme-terminal .btn.primary { background: #33ff66 !important; color: #050805 !important; text-shadow: none; }
 body.theme-terminal .ico, body.theme-terminal .arrow { color: #33ff66 !important; }
 body.theme-terminal ::selection { background: #33ff66; color: #050805; }
-body.theme-terminal #social .app::after { content: "[" var(--tag, "featured") "]"; text-transform: lowercase; }
+body.theme-terminal #social .app:is(:nth-child(7), :nth-child(8))::after { content: "[" var(--tag, "featured") "]"; text-transform: lowercase; font-size: 10px; }
 @media (prefers-reduced-motion: reduce) { body.theme-terminal::before, body.theme-terminal *, body.theme-terminal *::after { animation: none !important; } }
 
 /* ---------- THEME: Y2K CHROME ---------- */
