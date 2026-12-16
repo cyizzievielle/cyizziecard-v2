@@ -11262,3 +11262,24 @@ body.themeMenuOpen[class][class] > #themeMenu {
   body[class][class] .mItem .mIco { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
   body[class][class] .mCTA { min-height: 46px !important; font-size: 13px !important; }
 }
+
+/* ==========================================================================
+   THEME MENU v4 — always a top-right floating card (no bottom sheet, no clipping)
+   ========================================================================== */
+@media (max-width: 720px) {
+  body[class][class] > #themeMenu {
+    top: calc(max(8px, env(safe-area-inset-top, 8px)) + 62px) !important;
+    right: 12px !important; left: auto !important; bottom: auto !important;
+    width: min(340px, calc(100vw - 24px)) !important;
+    max-height: calc(100dvh - 150px) !important;
+    padding: 12px 10px 10px !important;
+    border-radius: 22px !important;
+    transform: translateY(-8px) scale(.96) !important;
+    transform-origin: top right;
+  }
+  body.themeMenuOpen[class][class] > #themeMenu { transform: none !important; }
+  #themeMenu::before { display: none !important; }       /* no grabber */
+  body[class][class] #themeMenu .themeMenuHeader { padding: 2px 4px 8px !important; }
+  body[class][class] #themeMenu .themeOption { min-height: 62px !important; }
+  .themeMenuClose { width: 34px; height: 34px; font-size: 13px; }
+}
