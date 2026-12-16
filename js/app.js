@@ -69,7 +69,7 @@ const themeTriggerIcon = document.getElementById("themeTriggerIcon");
 const themeOptions = document.querySelectorAll(".themeOption");
 const mMoodBtn = document.getElementById("mMoodBtn");
 
-const themes = ["monochrome", "strawberry-matcha", "rainy-city", "pixel", "kidcore"];
+const themes = ["monochrome", "strawberry-matcha", "aurora", "pixel", "kidcore", "liquid-glass", "glassmorph", "terminal", "y2k", "vaporwave", "material", "handdrawn", "bauhaus", "manga"];
 const themeMeta = {
   "strawberry-matcha": {
     label: "strawberry matcha 🍓🍵",
@@ -113,27 +113,6 @@ const themeMeta = {
       toast: "warm midnight coffee sip... ☕🖤"
     }
   },
-  "rainy-city": {
-    label: "rainy city 🌧️🏙️",
-    shortName: "rainy city",
-    mobileIcon: "🌧️",
-    triggerIcon: "🌧️🏙️",
-    pillText: "calm nights • rain",
-    toast: "theme: rainy city 🌧️🏙️",
-    accent: "#38bdf8",
-    sip: {
-      title: "rainy cafe 🌧️🫖",
-      drink: "blue mist earl grey",
-      slider1: "🌧️ Blue Mist Tea",
-      slider2: "🫖 Lavender Steam",
-      color1: "#38bdf8",
-      color2: "#818cf8",
-      glowColor1: "rgba(56, 189, 248",
-      glowColor2: "rgba(129, 140, 248",
-      emojis: ["🌧️", "🫖", "🏙️", "💧", "☕"],
-      toast: "comforting rainy cafe sip 🌧️🫖"
-    }
-  },
   "pixel": {
     label: "pixel mode 👾",
     shortName: "pixel mode",
@@ -160,6 +139,216 @@ const themeMeta = {
       glowColor2: "rgba(56, 189, 248",
       emojis: ["🧪", "👾", "✨", "⚡", "🕹️"],
       toast: "8-bit mana potion consumed! +100 HP 👾🧪"
+    }
+  },
+  "aurora": {
+    label: "aurora peaks 🏔️🌌",
+    shortName: "aurora peaks",
+    mobileIcon: "🌌",
+    triggerIcon: "🏔️🌌",
+    pillText: "calm nights • aurora",
+    toast: "theme: aurora peaks 🏔️🌌",
+    accent: "#5eead4",
+    sip: {
+      title: "summit thermos 🏔️🍵",
+      drink: "glacier mint cocoa",
+      slider1: "🌌 Aurora Mint",
+      slider2: "🍫 Warm Cocoa",
+      color1: "#5eead4",
+      color2: "#a78bfa",
+      glowColor1: "rgba(94, 234, 212",
+      glowColor2: "rgba(167, 139, 250",
+      emojis: ["🌌", "🏔️", "✨", "🌲", "🍵"],
+      toast: "warm cocoa under the northern lights 🌌🍵"
+    }
+  },
+  "liquid-glass": {
+    label: "liquid glass 💧✨",
+    shortName: "liquid glass",
+    mobileIcon: "💧",
+    triggerIcon: "💧✨",
+    pillText: "calm nights • liquid",
+    toast: "theme: liquid glass 💧✨",
+    accent: "#7dd3fc",
+    sip: {
+      title: "glass bottle 💧🫧",
+      drink: "sparkling yuzu water",
+      slider1: "💧 Sparkle",
+      slider2: "🍋 Yuzu",
+      color1: "#7dd3fc",
+      color2: "#fde68a",
+      glowColor1: "rgba(125, 211, 252",
+      glowColor2: "rgba(253, 230, 138",
+      emojis: ["💧","🫧","✨","🧊","🌊"],
+      toast: "crisp, cold, glassy sip 💧🫧"
+    }
+  },
+  "glassmorph": {
+    label: "glassmorphism 🔮🫧",
+    shortName: "glassmorphism",
+    mobileIcon: "🔮",
+    triggerIcon: "🔮🫧",
+    pillText: "calm nights • frosted",
+    toast: "theme: glassmorphism 🔮🫧",
+    accent: "#f0abfc",
+    sip: {
+      title: "frosted bar 🔮🍸",
+      drink: "butterfly pea lemonade",
+      slider1: "🔮 Butterfly Pea",
+      slider2: "🍋 Lemon",
+      color1: "#8b5cf6",
+      color2: "#f472b6",
+      glowColor1: "rgba(139, 92, 246",
+      glowColor2: "rgba(244, 114, 182",
+      emojis: ["🔮","🫧","💜","✨","🍸"],
+      toast: "it changed color! magic sip 🔮✨"
+    }
+  },
+  "terminal": {
+    label: "terminal >_",
+    shortName: "terminal",
+    mobileIcon: "💻",
+    triggerIcon: ">_",
+    pillText: "user@cyizzie:~$ online",
+    toast: "theme: terminal >_",
+    accent: "#33ff66",
+    sip: {
+      title: "$ brew --coffee",
+      drink: "black coffee.exe",
+      slider1: "☕ caffeine_level",
+      slider2: "🔋 uptime",
+      color1: "#33ff66",
+      color2: "#0f3d1a",
+      glowColor1: "rgba(51, 255, 102",
+      glowColor2: "rgba(15, 61, 26",
+      emojis: ["☕","💾","⌨️","🟩","0️⃣"],
+      toast: "> coffee loaded. compiling feelings... done ✓"
+    }
+  },
+  "y2k": {
+    label: "y2k chrome 💿🦋",
+    shortName: "y2k chrome",
+    mobileIcon: "💿",
+    triggerIcon: "💿🦋",
+    pillText: "online • 2000 vibes",
+    toast: "theme: y2k chrome 💿🦋",
+    accent: "#ff7ad9",
+    sip: {
+      title: "juice bar 💿🧃",
+      drink: "bubblegum slushie",
+      slider1: "🦋 Bubblegum",
+      slider2: "💎 Blue Ice",
+      color1: "#ff7ad9",
+      color2: "#7dd3fc",
+      glowColor1: "rgba(255, 122, 217",
+      glowColor2: "rgba(125, 211, 252",
+      emojis: ["💿","🦋","💖","⭐","📟"],
+      toast: "sooo fetch slushie sip 💿💖"
+    }
+  },
+  "vaporwave": {
+    label: "vaporwave 🌴🌅",
+    shortName: "vaporwave",
+    mobileIcon: "🌴",
+    triggerIcon: "🌴🌅",
+    pillText: "ａｅｓｔｈｅｔｉｃ • online",
+    toast: "theme: vaporwave 🌴🌅",
+    accent: "#ff71ce",
+    sip: {
+      title: "mall food court 🌴🥤",
+      drink: "arizona tea (99¢)",
+      slider1: "🌴 Peach",
+      slider2: "🐬 Ice",
+      color1: "#ff71ce",
+      color2: "#01cdfe",
+      glowColor1: "rgba(255, 113, 206",
+      glowColor2: "rgba(1, 205, 254",
+      emojis: ["🌴","🐬","🗿","🌅","💾"],
+      toast: "ｓｉｐ ｓｉｐ ｓｉｐ 🌴🐬"
+    }
+  },
+  "material": {
+    label: "material you 🎨🌸",
+    shortName: "material you",
+    mobileIcon: "🎨",
+    triggerIcon: "🎨🌸",
+    pillText: "calm days • material",
+    toast: "theme: material you 🎨🌸",
+    accent: "#6750a4",
+    sip: {
+      title: "café 🎨☕",
+      drink: "lavender oat latte",
+      slider1: "💜 Lavender",
+      slider2: "🥛 Oat Milk",
+      color1: "#6750a4",
+      color2: "#ffd8e4",
+      glowColor1: "rgba(103, 80, 164",
+      glowColor2: "rgba(255, 216, 228",
+      emojis: ["🎨","💜","🌸","☕","✨"],
+      toast: "smooth lavender latte 💜☕"
+    }
+  },
+  "handdrawn": {
+    label: "hand drawn ✏️📒",
+    shortName: "hand drawn",
+    mobileIcon: "✏️",
+    triggerIcon: "✏️📒",
+    pillText: "doodling • online",
+    toast: "theme: hand drawn ✏️📒",
+    accent: "#e4572e",
+    sip: {
+      title: "sketchbook ✏️🧃",
+      drink: "crayon fruit punch",
+      slider1: "🖍️ Crayon Red",
+      slider2: "🖊️ Ballpoint Blue",
+      color1: "#e4572e",
+      color2: "#2d6cdf",
+      glowColor1: "rgba(228, 87, 46",
+      glowColor2: "rgba(45, 108, 223",
+      emojis: ["✏️","📒","🖍️","⭐","💭"],
+      toast: "scribbled a happy sip ✏️💭"
+    }
+  },
+  "bauhaus": {
+    label: "bauhaus 🔴🟦🔺",
+    shortName: "bauhaus",
+    mobileIcon: "🔺",
+    triggerIcon: "🔴🟦🔺",
+    pillText: "form • function • online",
+    toast: "theme: bauhaus 🔴🟦🔺",
+    accent: "#d62828",
+    sip: {
+      title: "studio canteen 🔺☕",
+      drink: "black tea, no sugar",
+      slider1: "🔴 Strong",
+      slider2: "🟦 Hot",
+      color1: "#d62828",
+      color2: "#1d3c8f",
+      glowColor1: "rgba(214, 40, 40",
+      glowColor2: "rgba(29, 60, 143",
+      emojis: ["🔴","🟦","🔺","⬛","🟡"],
+      toast: "geometric sip. perfectly balanced 🔺"
+    }
+  },
+  "manga": {
+    label: "manga 💥📖",
+    shortName: "manga",
+    mobileIcon: "💥",
+    triggerIcon: "💥📖",
+    pillText: "next chapter • online",
+    toast: "theme: manga 💥📖",
+    accent: "#e10600",
+    sip: {
+      title: "konbini 💥🥤",
+      drink: "melon soda",
+      slider1: "🍈 Melon",
+      slider2: "🧊 Fizz",
+      color1: "#3fbf5f",
+      color2: "#ffffff",
+      glowColor1: "rgba(63, 191, 95",
+      glowColor2: "rgba(255, 255, 255",
+      emojis: ["💥","📖","⚡","💢","✨"],
+      toast: "ＳＩＰ！ドン！💥"
     }
   },
   "kidcore": {
@@ -249,10 +438,9 @@ sipBtn?.addEventListener("click", () => {
 function setTheme(theme) {
   if (!themeMeta[theme]) theme = "monochrome";
   activeThemeKey = theme;
-  document.body.classList.remove(
-    "theme-strawberry-matcha", "theme-monochrome", "theme-rainy-city",
-    "theme-pixel", "theme-kidcore", "mood-green"
-  );
+  [...document.body.classList]
+    .filter((c) => c.startsWith("theme-") || c === "mood-green")
+    .forEach((c) => document.body.classList.remove(c));
   document.body.classList.add(`theme-${theme}`);
   document.body.style.removeProperty("--glow-1");
   document.body.style.removeProperty("--glow-2");
@@ -1255,6 +1443,7 @@ class AmbientParticle {
     const isRain = document.body.classList.contains("theme-rainy-city");
     const isMono = document.body.classList.contains("theme-monochrome");
     const isKid = document.body.classList.contains("theme-kidcore");
+    const isAurora = document.body.classList.contains("theme-aurora");
 
     this.x = Math.random() * (canvas?.width || window.innerWidth);
     this.y = init ? Math.random() * (canvas?.height || window.innerHeight) : -20;
@@ -1271,6 +1460,10 @@ class AmbientParticle {
       this.size = Math.random() * 4 + 2.5;
       this.speedY = Math.random() * 0.35 + 0.15;
       this.speedX = (Math.random() - 0.5) * 0.25;
+    } else if (isAurora) {
+      this.size = Math.random() * 3 + 1.5;
+      this.speedY = Math.random() * 0.25 + 0.08;
+      this.speedX = (Math.random() - 0.5) * 0.3;
     } else if (isKid) {
       this.size = Math.random() * 5 + 3.5;
       this.speedY = Math.random() * 0.45 + 0.25;
@@ -1302,11 +1495,14 @@ class AmbientParticle {
     const isRain = document.body.classList.contains("theme-rainy-city");
     const isMono = document.body.classList.contains("theme-monochrome");
     const isKid = document.body.classList.contains("theme-kidcore");
+    const isAurora = document.body.classList.contains("theme-aurora");
 
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(isPixel || isRain ? 0 : this.rot);
     ctx.globalAlpha = this.opacity;
+    const themeFx = activeThemeFx();
+    if (themeFx) { drawThemeFx(themeFx, this); ctx.restore(); return; }
 
     if (isPixel) {
       // Soft lofi pixel stars (gentle on eyes)
@@ -1325,6 +1521,16 @@ class AmbientParticle {
       ctx.fillStyle = monoColors[this.type % monoColors.length];
       ctx.beginPath();
       ctx.arc(0, 0, this.size * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (isAurora) {
+      // Glowing aurora motes
+      const auroraColors = ["#5eead4", "#a78bfa", "#86efac", "#e0f2fe"];
+      const c = auroraColors[this.type % auroraColors.length];
+      ctx.fillStyle = c;
+      ctx.shadowColor = c;
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size * 0.6, 0, Math.PI * 2);
       ctx.fill();
     } else if (isKid) {
       // Playful pastel confetti & candy stars
@@ -1372,11 +1578,58 @@ for (let i = 0; i < 38; i++) {
   particles.push(new AmbientParticle());
 }
 
+/* per-theme particle styling for the theme pack */
+const THEME_FX = {"liquid-glass":{"colors":["#ffffff","#e0f2fe","#c4b5fd","#7dd3fc"],"shape":"bubble"},"glassmorph":{"colors":["#f0abfc","#a78bfa","#67e8f9","#ffffff"],"shape":"bubble"},"terminal":{"colors":["#33ff66","#1fbf4a","#a3ffb8"],"shape":"glyph"},"y2k":{"colors":["#ff7ad9","#7dd3fc","#e5e7eb","#c4b5fd"],"shape":"sparkle"},"vaporwave":{"colors":["#ff71ce","#01cdfe","#b967ff","#fffb96"],"shape":"square"},"material":{"colors":["#6750a4","#7d5260","#eaddff","#ffd8e4"],"shape":"dot"},"handdrawn":{"colors":["#e4572e","#2d6cdf","#222222","#f4c430"],"shape":"scribble"},"bauhaus":{"colors":["#d62828","#f2b705","#1d3c8f","#111111"],"shape":"geo"},"manga":{"colors":["#000000","#e10600","#555555"],"shape":"speed"}};
+const LIGHT_THEMES = ["kidcore", "material", "handdrawn", "bauhaus", "manga"];
+function activeThemeFx() {
+  for (const k in THEME_FX) if (document.body.classList.contains("theme-" + k)) return THEME_FX[k];
+  return null;
+}
+function drawThemeFx(fx, p) {
+  const c = fx.colors[p.type % fx.colors.length];
+  const s = p.size;
+  ctx.fillStyle = c; ctx.strokeStyle = c;
+  switch (fx.shape) {
+    case "bubble":
+      ctx.lineWidth = 1; ctx.globalAlpha *= .8;
+      ctx.beginPath(); ctx.arc(0, 0, s * .8, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-s * .25, -s * .25, s * .18, 0, Math.PI * 2); ctx.fill();
+      break;
+    case "glyph":
+      ctx.font = `${Math.round(s * 2.2)}px JetBrains Mono, monospace`;
+      ctx.fillText("01$>_{}#"[p.type % 8], 0, 0);
+      break;
+    case "sparkle":
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) { const r = i % 2 ? s * .25 : s; const a = i * Math.PI / 4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill();
+      break;
+    case "square":
+      ctx.fillRect(-s / 2, -s / 2, s, s);
+      break;
+    case "scribble":
+      ctx.lineWidth = 1.6; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-s, 0);
+      ctx.quadraticCurveTo(-s / 2, -s, 0, 0); ctx.quadraticCurveTo(s / 2, s, s, 0); ctx.stroke();
+      break;
+    case "geo":
+      if (p.type % 3 === 0) { ctx.beginPath(); ctx.arc(0, 0, s * .7, 0, Math.PI * 2); ctx.fill(); }
+      else if (p.type % 3 === 1) ctx.fillRect(-s * .6, -s * .6, s * 1.2, s * 1.2);
+      else { ctx.beginPath(); ctx.moveTo(0, -s * .8); ctx.lineTo(s * .8, s * .6); ctx.lineTo(-s * .8, s * .6); ctx.closePath(); ctx.fill(); }
+      break;
+    case "speed":
+      ctx.globalAlpha *= .55; ctx.fillRect(-s * 3, -0.6, s * 6, 1.2);
+      break;
+    default:
+      ctx.beginPath(); ctx.arc(0, 0, s * .55, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
 let shootingStars = [];
 let nextShootingStarAt = performance.now() + 2600;
 
 function spawnShootingStar() {
-  if (!canvas || document.body.classList.contains("theme-kidcore")) return;
+  if (!canvas || LIGHT_THEMES.some((k) => document.body.classList.contains("theme-" + k))) return;
   const startX = Math.random() * canvas.width * 0.85 + canvas.width * 0.08;
   const startY = Math.random() * canvas.height * 0.35;
   const speed = 5.5 + Math.random() * 4.5;
@@ -1396,6 +1649,7 @@ function getShootingStarColor() {
   if (document.body.classList.contains("theme-strawberry-matcha")) return "255, 173, 194";
   if (document.body.classList.contains("theme-rainy-city")) return "125, 211, 252";
   if (document.body.classList.contains("theme-pixel")) return "192, 132, 252";
+  if (document.body.classList.contains("theme-aurora")) return "94, 234, 212";
   return "255, 255, 255";
 }
 
@@ -1460,6 +1714,8 @@ window.addEventListener("resize", resizeFairyCanvas);
 resizeFairyCanvas();
 
 function getThemeFairyColors() {
+  const themeFx = activeThemeFx();
+  if (themeFx) return themeFx.colors;
   if (document.body.classList.contains("theme-monochrome")) {
     return ["#ffffff", "#f5f5f5", "#e5e5e5", "#d4d4d4", "#a3a3a3"];
   }
@@ -1469,6 +1725,9 @@ function getThemeFairyColors() {
   if (document.body.classList.contains("theme-pixel")) {
     return ["#00f5ff", "#ff00aa", "#aaff00", "#ffee00"];
     return ["#7dd3fc", "#c084fc", "#6ee7b7", "#38bdf8", "#e0f2fe"];
+  }
+  if (document.body.classList.contains("theme-aurora")) {
+    return ["#5eead4", "#a78bfa", "#86efac", "#e0f2fe", "#ffffff"];
   }
   if (document.body.classList.contains("theme-kidcore")) {
     return ["#ffd166", "#ff4d6d", "#00c48c", "#ff8fab", "#7209b7", "#4cc9f0"];
@@ -1676,9 +1935,18 @@ const cmdActions = [
   { ico: "📋", label: "Copy Email (cyizzie@email.com)", group: "action", run: () => document.getElementById("copyBtn")?.click() },
   { ico: "📼", label: "Theme: CAS Monochrome", group: "theme", run: () => switchThemeWithRipple("monochrome", null, cmdTrigger) },
   { ico: "🍓", label: "Theme: Strawberry Matcha", group: "theme", run: () => switchThemeWithRipple("strawberry-matcha", null, cmdTrigger) },
-  { ico: "🌧️", label: "Theme: Rainy City", group: "theme", run: () => switchThemeWithRipple("rainy-city", null, cmdTrigger) },
+  { ico: "🌌", label: "Theme: Aurora Peaks", group: "theme", run: () => switchThemeWithRipple("aurora", null, cmdTrigger) },
   { ico: "👾", label: "Theme: Pixel Mode", group: "theme", run: () => switchThemeWithRipple("pixel", null, cmdTrigger) },
   { ico: "🧸", label: "Theme: Kidcore", group: "theme", run: () => switchThemeWithRipple("kidcore", null, cmdTrigger) },
+  { ico: "💧", label: "Theme: Liquid Glass", group: "theme", run: () => switchThemeWithRipple("liquid-glass", null, cmdTrigger) },
+  { ico: "🔮", label: "Theme: Glassmorphism", group: "theme", run: () => switchThemeWithRipple("glassmorph", null, cmdTrigger) },
+  { ico: "💻", label: "Theme: Terminal", group: "theme", run: () => switchThemeWithRipple("terminal", null, cmdTrigger) },
+  { ico: "💿", label: "Theme: Y2K Chrome", group: "theme", run: () => switchThemeWithRipple("y2k", null, cmdTrigger) },
+  { ico: "🌴", label: "Theme: Vaporwave", group: "theme", run: () => switchThemeWithRipple("vaporwave", null, cmdTrigger) },
+  { ico: "🎨", label: "Theme: Material You", group: "theme", run: () => switchThemeWithRipple("material", null, cmdTrigger) },
+  { ico: "✏️", label: "Theme: Hand Drawn", group: "theme", run: () => switchThemeWithRipple("handdrawn", null, cmdTrigger) },
+  { ico: "🔺", label: "Theme: Bauhaus", group: "theme", run: () => switchThemeWithRipple("bauhaus", null, cmdTrigger) },
+  { ico: "💥", label: "Theme: Manga", group: "theme", run: () => switchThemeWithRipple("manga", null, cmdTrigger) },
   { ico: "↑", label: "Jump to Top", group: "nav", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
   { ico: "✦", label: "Jump to About", group: "nav", run: () => document.getElementById("aboutCard")?.scrollIntoView({ behavior: "smooth" }) },
   { ico: "🔗", label: "Jump to Social Links", group: "nav", run: () => document.getElementById("social")?.scrollIntoView({ behavior: "smooth" }) },
@@ -2263,4 +2531,50 @@ if (window.matchMedia("(pointer: coarse)").matches && !prefersReducedMotion) {
   }, { passive: true });
 }
 
+})();
+
+/* ---- Social links: reveal, tilt, spotlight, ink ripple ---- */
+(() => {
+  const box = document.getElementById("social");
+  if (!box) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const apps = [...box.querySelectorAll(".app")];
+  apps.forEach((a, i) => a.style.setProperty("--i", i));
+
+  if (!reduce && "IntersectionObserver" in window) {
+    box.classList.add("socialReady");
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { box.classList.add("socialIn"); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(box);
+  }
+
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  apps.forEach((a) => {
+    if (fine && !reduce) {
+      a.addEventListener("pointermove", (e) => {
+        const r = a.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        a.style.setProperty("--mx", `${x * 100}%`);
+        a.style.setProperty("--my", `${y * 100}%`);
+        a.style.setProperty("--ry", `${(x - 0.5) * 8}deg`);
+        a.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+      });
+      a.addEventListener("pointerleave", () => {
+        a.style.setProperty("--rx", "0deg");
+        a.style.setProperty("--ry", "0deg");
+      });
+    }
+    if (!reduce) {
+      a.addEventListener("pointerdown", (e) => {
+        const r = a.getBoundingClientRect();
+        const d = document.createElement("span");
+        d.className = "inkDrop";
+        d.style.left = `${e.clientX - r.left}px`;
+        d.style.top = `${e.clientY - r.top}px`;
+        a.appendChild(d);
+        d.addEventListener("animationend", () => d.remove());
+      });
+    }
+  });
 })();
