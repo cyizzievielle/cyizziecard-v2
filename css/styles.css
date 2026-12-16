@@ -10976,3 +10976,95 @@ body.theme-y2k :is(.card, .mini) {
   /* themes that hide the player/pill rely on their own rules; tap feedback: */
   .npBtn:active, .mBtn:active, .mobileChapterPill:active { transform: scale(.92) !important; }
 }
+
+/* ==========================================================================
+   MOBILE v2 (≤720px): bottom-sheet menu + themed bars that actually apply.
+   `body[class][class]` raises specificity so these layout rules beat the
+   per-theme rules (e.g. body.theme-manga .nowInner) without touching colors.
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* ---------- header + dock: beat theme overrides ---------- */
+  body[class][class] header { border-radius: 18px !important; }
+  body[class][class] .mBtn {
+    width: 42px !important; height: 42px !important; border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+  body[class][class] .now {
+    left: 8px !important; right: 8px !important; width: auto !important; transform: none !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
+  }
+  body[class][class] .nowInner {
+    border-radius: 20px !important; min-height: 62px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18) !important;
+  }
+  body[class][class] .npBtn {
+    width: 40px !important; height: 40px !important; border-radius: 50% !important;
+    box-shadow: none !important; transform: none !important;
+  }
+  body[class][class] .npBtn.npPlayMain { width: 48px !important; height: 48px !important; }
+
+  /* chip on the right, "top" on the left — no more overlap */
+  body[class][class] .mobileChapterPill {
+    top: auto !important; left: auto !important; right: 12px !important;
+    bottom: calc(max(8px, env(safe-area-inset-bottom, 8px)) + 78px) !important;
+    box-shadow: none !important;
+  }
+  body[class][class] .topbtn {
+    right: auto !important; left: 12px !important;
+    bottom: calc(max(8px, env(safe-area-inset-bottom, 8px)) + 78px) !important;
+    box-shadow: none !important; padding: 8px 12px !important; font-size: 12px !important;
+  }
+
+  /* ---------- menu: bottom sheet ---------- */
+  body[class][class] .mSheet {
+    top: auto !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100% !important; height: auto !important; max-height: 88dvh;
+    border: 0 !important; border-top: 2px solid currentColor !important;
+    border-radius: 26px 26px 0 0 !important;
+    padding: 22px 16px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, .35) !important;
+    animation: mSheetUp .38s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .mSheet::before {            /* grabber */
+    content: ""; position: absolute; top: 8px; left: 50%; translate: -50% 0;
+    width: 44px; height: 4px; border-radius: 4px; background: currentColor; opacity: .25;
+  }
+  @keyframes mSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+
+  body[class][class] .mSheetHeader { margin-bottom: 10px !important; }
+  body[class][class] .mClose {
+    width: 40px !important; height: 40px !important; box-shadow: none !important;
+    border-width: 1.5px !important;
+  }
+
+  /* compact brand row */
+  body[class][class] .mBrandCard {
+    padding: 10px 12px !important; border-radius: 18px !important; box-shadow: none !important;
+  }
+  body[class][class] .mAvatar { width: 44px !important; height: 44px !important; }
+  body[class][class] .mGlobe {
+    width: 42px !important; height: 42px !important; box-shadow: none !important;
+  }
+  body[class][class] .mDivider { margin: 12px 0 !important; }
+
+  /* nav: 2-column tiles, thumb-friendly */
+  body[class][class] .mNav {
+    grid-template-columns: 1fr 1fr !important; gap: 10px !important; padding: 0 0 12px !important;
+  }
+  body[class][class] .mItem {
+    min-height: 62px; padding: 10px 12px !important; border-radius: 18px !important;
+    box-shadow: none !important; border-width: 1.5px !important; transform: none !important;
+    font-size: 15px;
+  }
+  body[class][class] .mItem:active { transform: scale(.97) !important; }
+  .mNav .mItem:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body[class][class] .mItem .mIco { width: 36px !important; height: 36px !important; flex: 0 0 36px; }
+
+  body[class][class] .mBottom { padding-top: 4px !important; border-top: 0 !important; }
+  body[class][class] .mCTA {
+    min-height: 52px; width: 100%; border-radius: 16px !important; box-shadow: none !important;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  body[class][class] .mSheet { animation: none; }
+}
